@@ -183,7 +183,7 @@
     }).join("");
     const best = V.bestScore();
     const tip = best >= 70 ? "" : `<p class="muted sk-vtip">💡 Trình duyệt này chưa có giọng đọc tự nhiên. Để có giọng hay hơn: mở web bằng <strong>Microsoft Edge</strong> (có sẵn các giọng "Natural" rất giống người thật, miễn phí) hoặc <strong>Google Chrome</strong> (giọng "Google UK English"). Trên Mac/iPhone có thể tải giọng chất lượng cao: <em>Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói hệ thống → Quản lý giọng nói → Tiếng Anh</em>, chọn giọng có chữ <strong>(Premium)</strong> hoặc <strong>(Nâng cao/Enhanced)</strong>, rồi mở lại Safari.</p>`;
-    const nCur = V.current("N");
+    const nCur = V.current(roles ? roles[0] : "N");
     return `<details class="sk-voices" ${voicesOpen ? "open" : ""}><summary data-sk-vtoggle>🔊 Giọng đọc${nCur ? ": " + esc(nCur.name) + stars(nCur) : ""} – bấm để đổi giọng</summary>
       <div class="sk-vbody">${list.length ? rows : `<p class="muted">Không tìm thấy giọng tiếng Anh nào trên thiết bị này.</p>`}
       <p class="muted sk-vtip">Giọng được xếp theo độ tự nhiên (★★ là tốt nhất). Lựa chọn được lưu trên máy này và dùng cho mọi đề.</p>${tip}</div></details>`;
@@ -548,9 +548,16 @@
       const st = [];
       st.push({ part: 1, say: "Good morning. In this first part of the test, I'd like to ask you some questions about yourself.", wait: 0 });
       d.part1.forEach(q => st.push({ part: 1, say: q, wait: 20, label: q }));
-      d.part2.forEach((t, i) => {
-        st.push({ part: 2, say: (i === 0 ? "In this part of the test, I'm going to give you two photographs. I'd like you to talk about them on your own for about a minute. " : "Now, here are two more photographs. ") + t.task, wait: 60, label: t.task, photos: t.photos, question: t.question });
-        st.push({ part: 2, say: t.followup, wait: 25, label: t.followup, photos: t.photos, question: t.question });
+      // Part 2 thi theo cặp: A nói 1 phút về bộ ảnh 1 → B trả lời câu hỏi về ảnh của A;
+      // rồi đổi sang bộ ảnh 2: B nói 1 phút → A trả lời câu hỏi về ảnh của B.
+      const ask = (who, q) => "Candidate " + who + ", " + (/^I\b/.test(q) ? q : q.charAt(0).toLowerCase() + q.slice(1));
+      d.part2.slice(0, 2).forEach((t, i) => {
+        const speaker = i === 0 ? "A" : "B", partner = i === 0 ? "B" : "A";
+        const lead = i === 0
+          ? "In this part of the test, I'm going to give each of you two photographs. I'd like you to talk about your photographs on your own for about a minute, and also to answer a question about your partner's photographs. Candidate A, it's your turn first. Here are your photographs. "
+          : "Thank you. Now, Candidate B, here are your photographs. ";
+        st.push({ part: 2, turn: speaker, kind: "long", set: i + 1, say: lead + t.task, wait: 60, label: "Thí sinh " + speaker + " – nói về bộ ảnh " + (i + 1), photos: t.photos, question: t.question });
+        st.push({ part: 2, turn: partner, kind: "short", set: i + 1, say: "Thank you. " + ask(partner, t.followup), wait: 30, label: "Thí sinh " + partner + " – " + t.followup, photos: t.photos, question: t.followup });
       });
       st.push({ part: 3, say: "Now, I'd like you to talk about something together for about two minutes. Here are some ideas and a question for you to discuss. First, you have some time to look at the task.", wait: 15, label: "Đọc đề (15 giây)", mind: true, noRec: true });
       st.push({ part: 3, say: "Now, talk to each other about this question. " + d.part3.question, wait: 120, label: d.part3.question, mind: true });
@@ -623,7 +630,8 @@
       const actions = s.submitted ? "" : `<button class="btn btn-success" data-sk="sp-done">Kết thúc & tự chấm</button>`;
       let stage = "";
       if (st) {
-        const extra = st.photos ? `<div class="sp-q">${esc(st.question)}</div><div class="sp-photos">${st.photos.map((ph, k) => `<div class="sp-photo"><div class="em">${esc(ph.icon)}</div><div><strong>Photo ${k + 1}</strong><br>${esc(ph.text)}</div></div>`).join("")}</div>`
+        const turn = st.turn ? `<div class="sp-turn ${st.turn === "A" ? "a" : "b"}">👤 <strong>Thí sinh ${st.turn}</strong> – ${st.kind === "long" ? "so sánh hai bức ảnh và trả lời câu hỏi phía trên ảnh (khoảng 1 phút)" : "trả lời câu hỏi về ảnh của bạn thi (khoảng 30 giây)"}<span class="muted"> • Bộ ảnh ${st.set}/2</span></div>` : "";
+        const extra = st.photos ? `${turn}<div class="sp-q">${esc(st.question)}</div>${Speak.photos(st.photos)}`
           : st.mind ? Speak.mindmap(d.part3) : "";
         stage = `<div class="sk-card sp-stage">
           <div class="sp-head"><span class="badge spk">PART ${st.part}</span><span class="muted">Bước ${Speak.idx + 1}/${Speak.steps.length}</span>
@@ -636,7 +644,7 @@
       }
       const partsList = [1, 2, 3, 4].map(n => {
         const info = { 1: ["Phỏng vấn", "~2 phút", "Giám khảo hỏi về bản thân bạn: sở thích, học tập, kế hoạch… Trả lời 2–3 câu, có lý do hoặc ví dụ."],
-          2: ["Nói một mình về 2 bức ảnh", "~4 phút", "So sánh 2 ảnh và trả lời câu hỏi in phía trên trong 1 phút, rồi trả lời ngắn một câu hỏi phụ."],
+          2: ["Thi theo cặp: mỗi người nói về 2 bức ảnh", "~4 phút", "Thí sinh A so sánh 2 ảnh trong 1 phút, thí sinh B trả lời ngắn (~30 giây) một câu hỏi về ảnh của A. Sau đó đổi sang 2 ảnh khác: B nói 1 phút, A trả lời câu hỏi. Luyện một mình: tự đóng cả hai vai, hoặc rủ một người bạn."],
           3: ["Thảo luận cùng bạn thi", "~4 phút", "Bàn về 5 gợi ý trong 2 phút rồi thống nhất lựa chọn trong 1 phút. Luyện một mình: tự nói cả hai phía, hoặc rủ một người bạn."],
           4: ["Thảo luận mở rộng", "~4 phút", "Trả lời các câu hỏi rộng hơn liên quan đến chủ đề Part 3, nêu ý kiến và lý do."] }[n];
         return `<div class="sp-part"><div><strong>Part ${n}: ${info[0]}</strong> <span class="muted">${info[1]}</span><p class="muted">${info[2]}</p>
@@ -654,6 +662,12 @@
           ${Speak.running ? "" : `<button class="btn btn-success" data-sk="sp-all" ${s.submitted ? "disabled" : ""}>▶ ${exam ? "Bắt đầu thi Speaking" : "Chạy cả 4 phần"}</button>`}
         </div></div>`;
       return toolbar(actions) + `<div class="sk-body">${stage}${intro}${Speak.running ? "" : `<div class="sk-card">${partsList}</div>`}${recList}${s.answers.done || s.submitted ? Speak.assess() : ""}</div>`;
+    },
+    // Ảnh phóng lớn, không kèm chữ miêu tả. Dữ liệu có thể dùng ảnh thật: photos: [{ img: "img/ten-anh.jpg", icon, text }]
+    photos(list) {
+      return `<div class="sp-photos">${list.map((ph, k) => `<figure class="sp-photo" role="img" aria-label="Photo ${k + 1}${ph.text ? ": " + esc(ph.text) : ""}">
+        ${ph.img ? `<img src="${esc(ph.img)}" alt="" loading="lazy">` : `<span class="em">${esc(ph.icon || "🖼️")}</span>`}
+        <span class="sp-ph-tag">Photo ${k + 1}</span></figure>`).join("")}</div>`;
     },
     mindmap(p3) {
       return `<div class="mindmap"><div class="mm-center">${esc(p3.question)}</div>${p3.prompts.map(x => `<div class="mm-item">${esc(x)}</div>`).join("")}</div>`;

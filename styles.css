@@ -539,9 +539,14 @@ body.booting > * { visibility: hidden; }
 .sp-say { margin-top: 10px; font-weight: 700; color: var(--primary); }
 .sp-text { font-size: 18px; line-height: 1.5; margin: 6px 0 12px; }
 .sp-q { font-weight: 700; margin-bottom: 8px; }
-.sp-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-.sp-photo { display: flex; gap: 12px; align-items: center; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 14px; line-height: 1.45; }
-.sp-photo .em { font-size: 40px; }
+.sp-photos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 2vw, 14px); margin-bottom: 14px; }
+.sp-photo { container-type: inline-size; position: relative; margin: 0; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 16px; border: 1px solid var(--border); background: linear-gradient(145deg, var(--bg-soft), var(--primary-soft)); }
+.sp-photo .em { font-size: clamp(64px, 13vw, 170px); font-size: 58cqw; line-height: 1; }
+.sp-photo img { width: 100%; height: 100%; object-fit: cover; }
+.sp-ph-tag { position: absolute; top: 10px; left: 10px; background: rgba(15, 23, 42, .72); color: #fff; font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.sp-turn { display: flex; flex-wrap: wrap; gap: 4px; align-items: baseline; padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; font-size: 14.5px; }
+.sp-turn.a { background: #eef2ff; color: #3730a3; }
+.sp-turn.b { background: #fff7ed; color: #9a3412; }
 .sp-timer { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; font-variant-numeric: tabular-nums; font-weight: 700; }
 .sp-bar { flex: 1; height: 8px; background: var(--bg-soft); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
 .sp-bar > div { height: 100%; width: 0; background: var(--primary); transition: width .25s linear; }
@@ -570,7 +575,6 @@ body.booting > * { visibility: hidden; }
   .skill-pane { display: block; }
   .sk-body { overflow: visible; padding: 16px 12px 32px; }
   .sk-toolbar, .paper-tabs { padding-left: 16px; padding-right: 16px; }
-  .sp-photos { grid-template-columns: 1fr; }
   .mindmap { grid-template-columns: 1fr 1fr; }
 }
 
