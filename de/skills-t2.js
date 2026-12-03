@@ -150,11 +150,11 @@
     part2: [
       { task: "Your photographs show people on different kinds of holiday. I'd like you to compare the photographs, and say what the people might enjoy about these holidays.",
         question: "What might the people enjoy about these holidays?",
-        photos: [{ icon: "🏕️", text: "A family camping next to a lake in a forest" }, { icon: "🏙️", text: "A couple sightseeing in a busy city full of famous buildings" }],
+        photos: [{ icon: "🏕️", text: "A family camping next to a lake in a forest", img: "https://images.unsplash.com/photo-1674230316788-d9c8b92f0d63?auto=format&fit=crop&w=900&q=70" }, { icon: "🏙️", text: "A couple sightseeing in a busy city full of famous buildings", img: "https://images.unsplash.com/photo-1781439943579-7a4e198c52e9?auto=format&fit=crop&w=900&q=70" }],
         followup: "Which of these holidays would you prefer? Why?" },
       { task: "Your photographs show people doing jobs outdoors. I'd like you to compare the photographs, and say what might be difficult about doing these jobs.",
         question: "What might be difficult about doing these jobs?",
-        photos: [{ icon: "🚜", text: "A farmer working in a field early in the morning" }, { icon: "🏗️", text: "A builder working high up on a tall building" }],
+        photos: [{ icon: "🚜", text: "A farmer working in a field early in the morning", img: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=900&q=70" }, { icon: "🏗️", text: "A builder working high up on a tall building", img: "https://images.unsplash.com/photo-1587582423116-ec07293f0395?auto=format&fit=crop&w=900&q=70" }],
         followup: "Would you like to have a job outdoors? Why, or why not?" }
     ],
     part3: {

@@ -149,11 +149,11 @@
     part2: [
       { task: "Your photographs show people playing music in different situations. I'd like you to compare the photographs, and say what the people might enjoy about playing music in these situations.",
         question: "What might the people enjoy about playing music in these situations?",
-        photos: [{ icon: "🎻", text: "A teenage girl practising the violin alone in her bedroom" }, { icon: "🎸", text: "A band playing to a crowd at an outdoor festival" }],
+        photos: [{ icon: "🎻", text: "A teenage girl practising the violin alone in her bedroom", img: "https://images.unsplash.com/photo-1725215956940-91f616b95443?auto=format&fit=crop&w=900&q=70" }, { icon: "🎸", text: "A band playing to a crowd at an outdoor festival", img: "https://images.unsplash.com/photo-1565035010268-a3816f98589a?auto=format&fit=crop&w=900&q=70" }],
         followup: "Would you like to learn a musical instrument? Why, or why not?" },
       { task: "Your photographs show people waiting in different places. I'd like you to compare the photographs, and say how the people might be feeling.",
         question: "How might the people be feeling?",
-        photos: [{ icon: "✈️", text: "Passengers waiting at an airport for a delayed flight" }, { icon: "🏥", text: "People waiting to see a doctor in a clinic" }],
+        photos: [{ icon: "✈️", text: "Passengers waiting at an airport for a delayed flight", img: "https://images.unsplash.com/photo-1532968899863-5b52ef155913?auto=format&fit=crop&w=900&q=70" }, { icon: "🏥", text: "People waiting to see a doctor in a clinic", img: "https://images.unsplash.com/photo-1758654860024-9e352f70d1f9?auto=format&fit=crop&w=900&q=70" }],
         followup: "How do you pass the time when you have to wait?" }
     ],
     part3: {

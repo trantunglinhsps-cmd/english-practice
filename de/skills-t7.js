@@ -149,11 +149,11 @@
     part2: [
       { task: "Your photographs show families spending time together. I'd like you to compare the photographs, and say why the families might have chosen these activities.",
         question: "Why might the families have chosen these activities?",
-        photos: [{ icon: "🎲", text: "A family playing a board game at the kitchen table" }, { icon: "🚴", text: "A family cycling together along a country path" }],
+        photos: [{ icon: "🎲", text: "A family playing a board game at the kitchen table", img: "https://images.unsplash.com/photo-1577896849786-738ed6c78bd3?auto=format&fit=crop&w=900&q=70" }, { icon: "🚴", text: "A family cycling together along a country path", img: "https://images.unsplash.com/photo-1717753045265-fa6ab160384a?auto=format&fit=crop&w=900&q=70" }],
         followup: "What do you like to do with your family?" },
       { task: "Your photographs show people learning in different places. I'd like you to compare the photographs, and say what the people might be learning in these places.",
         question: "What might the people be learning in these places?",
-        photos: [{ icon: "🦕", text: "Schoolchildren looking at dinosaur bones in a museum" }, { icon: "🧪", text: "Students doing an experiment in a science lab" }],
+        photos: [{ icon: "🦕", text: "Schoolchildren looking at an exhibition in a museum", img: "https://images.unsplash.com/photo-1764032758859-634187751c5d?auto=format&fit=crop&w=900&q=70" }, { icon: "🧪", text: "Students doing an experiment in a science lab", img: "https://images.unsplash.com/photo-1707944746058-4da338d0f827?auto=format&fit=crop&w=900&q=70" }],
         followup: "Where do you think you learn best?" }
     ],
     part3: {

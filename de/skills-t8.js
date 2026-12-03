@@ -149,11 +149,11 @@
     part2: [
       { task: "Your photographs show people cooking in different situations. I'd like you to compare the photographs, and say why the people might be cooking in these situations.",
         question: "Why might the people be cooking in these situations?",
-        photos: [{ icon: "👨‍🍳", text: "A chef cooking in a busy restaurant kitchen" }, { icon: "🔥", text: "Friends cooking food on a barbecue in a garden" }],
+        photos: [{ icon: "👨‍🍳", text: "A chef cooking in a busy restaurant kitchen", img: "https://images.unsplash.com/photo-1622021142947-da7dedc7c39a?auto=format&fit=crop&w=900&q=70" }, { icon: "🔥", text: "Friends cooking food on a barbecue in a garden", img: "https://images.unsplash.com/photo-1782500161728-3920566cd907?auto=format&fit=crop&w=900&q=70" }],
         followup: "Who does the cooking in your home?" },
       { task: "Your photographs show people playing games. I'd like you to compare the photographs, and say what the people might be enjoying about playing these games.",
         question: "What might the people be enjoying about playing these games?",
-        photos: [{ icon: "♟️", text: "Two old men playing chess in a park" }, { icon: "🎮", text: "Teenagers playing a video game together" }],
+        photos: [{ icon: "♟️", text: "Two old men playing chess in a park", img: "https://images.unsplash.com/photo-1752250135835-0b3640b7c559?auto=format&fit=crop&w=900&q=70" }, { icon: "🎮", text: "Teenagers playing a video game together", img: "https://images.unsplash.com/photo-1714646184215-f7af62f72f80?auto=format&fit=crop&w=900&q=70" }],
         followup: "What games did you play when you were younger?" }
     ],
     part3: {

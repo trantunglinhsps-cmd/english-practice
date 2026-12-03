@@ -149,11 +149,11 @@
     part2: [
       { task: "Your photographs show people watching sport. I'd like you to compare the photographs, and say what the people might be enjoying about watching sport in these ways.",
         question: "What might the people be enjoying about watching sport in these ways?",
-        photos: [{ icon: "🏟️", text: "Fans cheering in a crowded football stadium" }, { icon: "📺", text: "A family watching a tennis match on TV at home" }],
+        photos: [{ icon: "🏟️", text: "Fans cheering in a crowded football stadium", img: "https://images.unsplash.com/photo-1665413811870-5b29a250f64a?auto=format&fit=crop&w=900&q=70" }, { icon: "📺", text: "A family watching a tennis match on TV at home", img: "https://images.unsplash.com/photo-1758687125866-6b9d86d41cc5?auto=format&fit=crop&w=900&q=70" }],
         followup: "Do you prefer watching sport live or on TV? Why?" },
       { task: "Your photographs show people working in different places. I'd like you to compare the photographs, and say what might be good about working in these places.",
         question: "What might be good about working in these places?",
-        photos: [{ icon: "🏠", text: "A woman working on her laptop at her kitchen table" }, { icon: "🏢", text: "Colleagues having a meeting in a modern office" }],
+        photos: [{ icon: "🏠", text: "A woman working on her laptop at her kitchen table", img: "https://images.unsplash.com/photo-1758522484755-93e3286fdfc4?auto=format&fit=crop&w=900&q=70" }, { icon: "🏢", text: "Colleagues having a meeting in a modern office", img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=70" }],
         followup: "Would you rather work at home or in an office? Why?" }
     ],
     part3: {

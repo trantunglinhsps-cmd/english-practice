@@ -149,11 +149,11 @@
     part2: [
       { task: "Your photographs show people celebrating in different ways. I'd like you to compare the photographs, and say why the people might be celebrating like this.",
         question: "Why might the people be celebrating like this?",
-        photos: [{ icon: "🎂", text: "A family having a birthday dinner at home" }, { icon: "🎆", text: "A large crowd watching fireworks in a city square" }],
+        photos: [{ icon: "🎂", text: "A family having a birthday dinner at home", img: "https://images.unsplash.com/photo-1662496165488-e991adef3ac7?auto=format&fit=crop&w=900&q=70" }, { icon: "🎆", text: "A large crowd watching fireworks in a city square", img: "https://images.unsplash.com/photo-1567351344506-b2e8a94e273b?auto=format&fit=crop&w=900&q=70" }],
         followup: "How do you like to celebrate your birthday?" },
       { task: "Your photographs show people working in teams. I'd like you to compare the photographs, and say how important it is for these people to work well together.",
         question: "How important is it for these people to work well together?",
-        photos: [{ icon: "🏀", text: "A basketball team planning tactics during a match" }, { icon: "🧑‍⚕️", text: "Doctors and nurses working together in a hospital" }],
+        photos: [{ icon: "🏀", text: "A basketball team planning tactics during a match", img: "https://images.unsplash.com/photo-1759694384846-fe2e5c46e76e?auto=format&fit=crop&w=900&q=70" }, { icon: "🧑‍⚕️", text: "Doctors and nurses working together in a hospital", img: "https://images.unsplash.com/photo-1638598124048-10c5b3f2f964?auto=format&fit=crop&w=900&q=70" }],
         followup: "Do you enjoy working in a team? Why, or why not?" }
     ],
     part3: {

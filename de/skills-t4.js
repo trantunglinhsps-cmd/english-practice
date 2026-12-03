@@ -149,11 +149,11 @@
     part2: [
       { task: "Your photographs show people shopping in different places. I'd like you to compare the photographs, and say why the people might have chosen to shop in these places.",
         question: "Why might the people have chosen to shop in these places?",
-        photos: [{ icon: "🧺", text: "People buying fruit and vegetables at a busy outdoor market" }, { icon: "🛒", text: "A young man shopping online on his laptop at home" }],
+        photos: [{ icon: "🧺", text: "People buying fruit and vegetables at a busy outdoor market", img: "https://images.unsplash.com/photo-1761839257664-ecba169506c1?auto=format&fit=crop&w=900&q=70" }, { icon: "🛒", text: "A young man shopping online on his laptop at home", img: "https://images.unsplash.com/photo-1661870139279-95fecab7c53a?auto=format&fit=crop&w=900&q=70" }],
         followup: "Where do you prefer to buy clothes? Why?" },
       { task: "Your photographs show people helping others. I'd like you to compare the photographs, and say how the people might be feeling.",
         question: "How might the people be feeling?",
-        photos: [{ icon: "🧓", text: "A teenager helping an elderly man carry shopping" }, { icon: "📚", text: "A student helping a classmate with homework" }],
+        photos: [{ icon: "🧓", text: "A teenager helping an elderly man carry shopping", img: "https://images.unsplash.com/photo-1764006145420-df3006edf060?auto=format&fit=crop&w=900&q=70" }, { icon: "📚", text: "A student helping a classmate with homework", img: "https://images.unsplash.com/photo-1664382953647-5c6c76dd63b9?auto=format&fit=crop&w=900&q=70" }],
         followup: "When did you last help someone? What happened?" }
     ],
     part3: {

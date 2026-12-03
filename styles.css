@@ -542,8 +542,9 @@ body.booting > * { visibility: hidden; }
 .sp-photos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 2vw, 14px); margin-bottom: 14px; }
 .sp-photo { container-type: inline-size; position: relative; margin: 0; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 16px; border: 1px solid var(--border); background: linear-gradient(145deg, var(--bg-soft), var(--primary-soft)); }
 .sp-photo .em { font-size: clamp(64px, 13vw, 170px); font-size: 58cqw; line-height: 1; }
-.sp-photo img { width: 100%; height: 100%; object-fit: cover; }
-.sp-ph-tag { position: absolute; top: 10px; left: 10px; background: rgba(15, 23, 42, .72); color: #fff; font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.sp-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sp-photo.has-img .em { visibility: hidden; }
+.sp-ph-tag { position: absolute; z-index: 1; top: 10px; left: 10px; background: rgba(15, 23, 42, .72); color: #fff; font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
 .sp-turn { display: flex; flex-wrap: wrap; gap: 4px; align-items: baseline; padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; font-size: 14.5px; }
 .sp-turn.a { background: #eef2ff; color: #3730a3; }
 .sp-turn.b { background: #fff7ed; color: #9a3412; }

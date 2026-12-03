@@ -52,6 +52,8 @@ Thêm một đề mới thành file riêng: tạo `de/de9.js` (chép cấu trúc
 
 Thêm Listening/Writing/Speaking cho đề khác: tạo `de/skills-t9.js` (chép cấu trúc từ `de/skills-t8.js`, đổi `.t8` thành `.t9`), rồi thêm vào `MODULES` trong `auth.js` trước `"skills.js"`.
 
+Ảnh Speaking Part 2: ảnh miễn phí từ [Unsplash](https://unsplash.com) (Unsplash License, dùng tự do, không cần xin phép), nhúng trực tiếp qua `img: "https://images.unsplash.com/photo-…"` trong `part2.photos`. Nếu ảnh không tải được (mất mạng), web tự hiện emoji `icon` thay thế. Đổi ảnh: tìm ảnh trên Unsplash (tránh ảnh "Unsplash+"), mở ảnh, chép mã sau `photo-` vào đường dẫn.
+
 ## Xem thử trên máy
 
 Mở Terminal trong thư mục này và chạy `ruby -run -e httpd . -p 8000`, rồi vào http://localhost:8000/.

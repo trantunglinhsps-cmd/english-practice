@@ -749,8 +749,9 @@
     },
     // Ảnh phóng lớn, không kèm chữ miêu tả. Dữ liệu có thể dùng ảnh thật: photos: [{ img: "img/ten-anh.jpg", icon, text }]
     photos(list) {
-      return `<div class="sp-photos">${list.map((ph, k) => `<figure class="sp-photo" role="img" aria-label="Photo ${k + 1}${ph.text ? ": " + esc(ph.text) : ""}">
-        ${ph.img ? `<img src="${esc(ph.img)}" alt="" loading="lazy">` : `<span class="em">${esc(ph.icon || "🖼️")}</span>`}
+      // Ảnh thật (Unsplash) kèm emoji dự phòng: ảnh lỗi/mất mạng → gỡ <img>, emoji hiện lại (xem onImgError)
+      return `<div class="sp-photos">${list.map((ph, k) => `<figure class="sp-photo${ph.img ? " has-img" : ""}" role="img" aria-label="Photo ${k + 1}${ph.text ? ": " + esc(ph.text) : ""}">
+        <span class="em">${esc(ph.icon || "🖼️")}</span>${ph.img ? `<img src="${esc(ph.img)}" alt="" referrerpolicy="no-referrer">` : ""}
         <span class="sp-ph-tag">Photo ${k + 1}</span></figure>`).join("")}</div>`;
     },
     mindmap(p3) {
@@ -911,6 +912,13 @@
         root.addEventListener("click", onClick);
         root.addEventListener("input", onInput);
         root.addEventListener("change", onChange);
+        // sự kiện error của <img> không nổi bọt → bắt ở pha capture
+        root.addEventListener("error", e => {
+          const img = e.target;
+          if (img.tagName !== "IMG" || !img.parentElement || !img.parentElement.classList.contains("sp-photo")) return;
+          img.parentElement.classList.remove("has-img");
+          img.remove();
+        }, true);
       }
       if (cur.testId !== testId || cur.paper !== paper) { L.halt(); if (Speak.running) Speak.stop(); }
       cur.root = root; cur.testId = testId; cur.paper = paper;

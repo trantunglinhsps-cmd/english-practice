@@ -152,11 +152,11 @@
     part2: [
       { task: "Your photographs show people learning in different ways. I'd like you to compare the photographs, and say what the advantages of learning in these ways might be.",
         question: "What are the advantages of learning in these ways?",
-        photos: [{ icon: "👩‍🏫", text: "A group of students working together on a project in a classroom" }, { icon: "💻", text: "A young man studying alone with a laptop in his bedroom" }],
+        photos: [{ icon: "👩‍🏫", text: "A group of students working together on a project in a classroom", img: "https://images.unsplash.com/photo-1758270705518-b61b40527e76?auto=format&fit=crop&w=900&q=70" }, { icon: "💻", text: "A young man studying alone with a laptop in his bedroom", img: "https://images.unsplash.com/photo-1758612214848-04e700d192ce?auto=format&fit=crop&w=900&q=70" }],
         followup: "Do you prefer studying alone or with other people? Why?" },
       { task: "Your photographs show people eating in different places. I'd like you to compare the photographs, and say why the people might have chosen to eat in these places.",
         question: "Why have the people chosen to eat in these places?",
-        photos: [{ icon: "🧺", text: "A family having a picnic in a park on a sunny day" }, { icon: "🍝", text: "A group of friends having dinner in a busy restaurant" }],
+        photos: [{ icon: "🧺", text: "A family having a picnic in a park on a sunny day", img: "https://images.unsplash.com/photo-1561049527-9743861dce35?auto=format&fit=crop&w=900&q=70" }, { icon: "🍝", text: "A group of friends having dinner in a busy restaurant", img: "https://images.unsplash.com/photo-1765582870011-ff3cfdb06700?auto=format&fit=crop&w=900&q=70" }],
         followup: "Where do you most like to eat with your friends? Why?" }
     ],
     part3: {
