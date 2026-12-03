@@ -469,3 +469,12 @@ body.booting > * { visibility: hidden; }
 .user { position: relative; }
 .user.sync-warn .avatar::after { content: ""; position: absolute; left: 30px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; border: 2px solid var(--header); }
 .menu-head .muted { line-height: 1.45; margin-top: 2px; }
+
+/* ---------- Chấm điểm: Part 4 đúng một phần, quy đổi thang Cambridge ---------- */
+.gap.partial { border-style: solid; border-color: #d97706; background: rgba(217, 119, 6, .12); color: #b45309; }
+.input.partial { border-color: #d97706; background: rgba(217, 119, 6, .12); }
+.feedback.half { background: rgba(217, 119, 6, .12); color: #b45309; }
+.res-table + .res-table, .res-note + .res-table { margin-top: 14px; }
+.res-note { font-size: 12.5px; line-height: 1.5; margin: 8px 0 0; }
+.sec-row td { font-weight: 600; }
+.chip.scale { background: var(--primary-soft, rgba(99, 102, 241, .12)); font-weight: 700; }
