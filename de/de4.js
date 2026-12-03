@@ -68,12 +68,12 @@ Laughing also has a number of [[19]] effects. It reduces stress and may even imp
       title: "Key word transformation",
       instructions: "For questions 25–30, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
       questions: [
-        { n: 25, s1: "I last went swimming two years ago.", key: "BEEN", before: "I", after: "two years.", ans: ["haven't been swimming for", "have not been swimming for"], ex: "Hiện tại hoàn thành phủ định + for + khoảng thời gian." },
-        { n: 26, s1: "\"I'll call you tomorrow,\" Anna said to me.", key: "PROMISED", before: "Anna", after: "me the next day.", ans: ["promised to call", "promised she would call", "promised that she would call"], ex: "promise to do sth = hứa làm gì." },
-        { n: 27, s1: "It's possible that Mark missed the bus.", key: "MIGHT", before: "Mark", after: "the bus.", ans: ["might have missed"], ex: "Suy đoán về quá khứ: might have + V3." },
-        { n: 28, s1: "I didn't go to the concert because I didn't have enough money.", key: "IF", before: "I would have gone to the concert", after: "enough money.", ans: ["if i had had", "if i'd had"], ex: "Câu điều kiện loại 3: if + had + V3." },
-        { n: 29, s1: "They are building a new hospital in our town.", key: "BUILT", before: "A new hospital", after: "in our town.", ans: ["is being built"], ex: "Bị động hiện tại tiếp diễn: is being + V3." },
-        { n: 30, s1: "She is too young to drive a car.", key: "OLD", before: "She is", after: "to drive a car.", ans: ["not old enough"], ex: "too + adj = not + adj trái nghĩa + enough." }
+        { n: 25, s1: "I last went swimming two years ago.", key: "BEEN", before: "I", after: "two years.", marks: "haven't been/have not been | swimming for", ans: ["haven't been swimming for", "have not been swimming for"], ex: "Hiện tại hoàn thành phủ định + for + khoảng thời gian." },
+        { n: 26, s1: "\"I'll call you tomorrow,\" Anna said to me.", key: "PROMISED", before: "Anna", after: "me the next day.", marks: "promised | to call/she would call/that she would call", ans: ["promised to call", "promised she would call", "promised that she would call"], ex: "promise to do sth = hứa làm gì." },
+        { n: 27, s1: "It's possible that Mark missed the bus.", key: "MIGHT", before: "Mark", after: "the bus.", marks: "might have | missed", ans: ["might have missed"], ex: "Suy đoán về quá khứ: might have + V3." },
+        { n: 28, s1: "I didn't go to the concert because I didn't have enough money.", key: "IF", before: "I would have gone to the concert", after: "enough money.", marks: "if i had/if i'd | had", ans: ["if i had had", "if i'd had"], ex: "Câu điều kiện loại 3: if + had + V3." },
+        { n: 29, s1: "They are building a new hospital in our town.", key: "BUILT", before: "A new hospital", after: "in our town.", marks: "is being | built", ans: ["is being built"], ex: "Bị động hiện tại tiếp diễn: is being + V3." },
+        { n: 30, s1: "She is too young to drive a car.", key: "OLD", before: "She is", after: "to drive a car.", marks: "not old | enough", ans: ["not old enough"], ex: "too + adj = not + adj trái nghĩa + enough." }
       ]
     },
     {
