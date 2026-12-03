@@ -64,23 +64,88 @@
     const v = sess().answers[q.n];
     return v !== undefined && v !== null && String(v).trim() !== "";
   }
+  // Câu trả lời đã chuẩn hoá; Part 4: bỏ phần đầu/cuối câu nếu học viên chép lại (vd "I'd rather…" khi đề có sẵn "I")
+  function answerText(p, q) {
+    let a = norm(sess().answers[q.n]);
+    if (p.type === "transform") {
+      const b = norm(q.before), af = norm(q.after);
+      if (b && a.startsWith(b + " ")) a = a.slice(b.length + 1);
+      else if (b && a.startsWith(b + "'")) a = a.slice(b.length);
+      if (af && a.endsWith(" " + af)) a = a.slice(0, -af.length - 1);
+    }
+    return a;
+  }
   function isCorrect(p, q) {
     const v = sess().answers[q.n];
     if (!hasAnswer(q)) return false;
     if (p.type === "mc-cloze" || p.type === "mc-reading") return Number(v) === q.ans;
     if (p.type === "gapped" || p.type === "matching") return v === q.ans;
-    let a = norm(v);
-    if (p.type === "transform") {
-      const b = norm(q.before), af = norm(q.after);
-      if (b && a.startsWith(b + " ")) a = a.slice(b.length + 1);
-      if (af && a.endsWith(" " + af)) a = a.slice(0, -af.length - 1);
-    }
+    const a = answerText(p, q);
     return q.ans.some(x => norm(x) === a);
   }
+  /* Part 4 chấm như Cambridge: mỗi câu 2 điểm, chia làm 2 phần (q.marks = "phần 1 | phần 2", các cách viết
+     cách nhau bằng "/"). Sai cả câu nhưng đúng trọn một phần thì được 1 điểm. Quá 5 từ thì không có điểm. */
+  function halfMark(p, q) {
+    if (p.type !== "transform" || !q.marks || !hasAnswer(q) || p.points < 2) return false;
+    const a = answerText(p, q);
+    if (wordCount(a) > 5) return false;
+    const [first, second] = String(q.marks).split("|").map(s => s.split("/").map(norm).filter(Boolean));
+    return (first || []).some(x => a === x || a.startsWith(x + " ")) || (second || []).some(x => a === x || a.endsWith(" " + x));
+  }
+  function qPoints(p, q) {
+    if (isCorrect(p, q)) return p.points;
+    return halfMark(p, q) ? p.points / 2 : 0;
+  }
+  // "ok" | "half" | "bad"
+  const qStatus = (p, q) => isCorrect(p, q) ? "ok" : halfMark(p, q) ? "half" : "bad";
+  const STATUS_CLS = { ok: " correct", half: " partial", bad: " wrong" };
   function partScore(p) {
-    let correct = 0;
-    p.questions.forEach(q => { if (isCorrect(p, q)) correct++; });
-    return { n: p.n, correct, total: p.questions.length, pts: correct * p.points, max: p.questions.length * p.points };
+    let correct = 0, partial = 0, pts = 0;
+    p.questions.forEach(q => {
+      const s = qStatus(p, q);
+      if (s === "ok") correct++; else if (s === "half") partial++;
+      pts += qPoints(p, q);
+    });
+    return { n: p.n, section: p.section, correct, partial, total: p.questions.length, pts, max: p.questions.length * p.points };
+  }
+
+  /* ---------- Quy đổi sang thang điểm Cambridge English Scale ----------
+     Mốc theo bảng quy đổi đề luyện tập B2 First của Cambridge (Reading tối đa 42, Use of English tối đa 28).
+     Giữa các mốc tính nội suy tuyến tính; dưới mốc 122 kéo dài đoạn đầu (chỉ để tính trung bình,
+     khi hiển thị ghi "dưới 122" vì Cambridge không báo điểm thấp hơn). */
+  const SCALE = {
+    READING: { max: 42, pts: [[10, 122], [16, 140], [24, 160], [37, 180], [42, 190]] },
+    UOE: { max: 28, pts: [[7, 122], [11, 140], [18, 160], [24, 180], [28, 190]] }
+  };
+  function toScale(section, raw) {
+    const t = SCALE[section].pts;
+    if (raw < t[0][0]) return Math.round(t[0][1] - (t[0][0] - raw) * (t[1][1] - t[0][1]) / (t[1][0] - t[0][0]));
+    for (let i = 1; i < t.length; i++) {
+      const [x0, y0] = t[i - 1], [x1, y1] = t[i];
+      if (raw <= x1) return Math.round(y0 + (raw - x0) * (y1 - y0) / (x1 - x0));
+    }
+    return t[t.length - 1][1];
+  }
+  const fmtScale = s => s == null ? "–" : s < 122 ? "dưới 122" : String(s);
+  function gradeOf(score) {
+    if (score == null || score < 122) return { g: "–", text: "Dưới 122 – không được báo điểm", cls: "bad" };
+    if (score >= 180) return { g: "A", text: "Grade A – đạt trình độ C1", cls: "ok" };
+    if (score >= 173) return { g: "B", text: "Grade B – đạt B2", cls: "ok" };
+    if (score >= 160) return { g: "C", text: "Grade C – đạt B2", cls: "ok" };
+    if (score >= 140) return { g: "B1", text: "Chưa đạt B2 – nhận chứng chỉ B1", cls: "mid" };
+    return { g: "–", text: "122–139: chỉ có phiếu điểm, không có chứng chỉ", cls: "bad" };
+  }
+  /* Điểm Reading / Use of English và quy đổi. Chỉ quy đổi khi đề đủ phần và đúng thang điểm chuẩn (42 + 28). */
+  function sectionScores(parts) {
+    const sum = sec => parts.filter(x => x.section === sec).reduce((a, x) => ({ pts: a.pts + x.pts, max: a.max + x.max }), { pts: 0, max: 0 });
+    const r = sum("READING"), u = sum("UOE");
+    const standard = r.max === SCALE.READING.max && u.max === SCALE.UOE.max;
+    if (standard) {
+      r.scale = toScale("READING", r.pts); u.scale = toScale("UOE", u.pts);
+      // Điểm tổng thật là trung bình 5 kỹ năng; ở đây chỉ có 2 kỹ năng của bài Reading & Use of English
+      return { reading: r, uoe: u, overall: Math.round((r.scale + u.scale) / 2), standard };
+    }
+    return { reading: r, uoe: u, overall: null, standard };
   }
   const answeredCount = p => p.questions.filter(hasAnswer).length;
   const isChecked = p => sess().submitted || !!sess().checked[p.n];
@@ -152,7 +217,7 @@
       else if (p.type === "gapped") { txt = v + " – " + p.sentences[v]; cls += " sentence"; }
       else txt = v;
     }
-    if (isChecked(p)) cls += isCorrect(p, q) ? " correct" : " wrong";
+    if (isChecked(p)) cls += STATUS_CLS[qStatus(p, q)];
     if (state.focusQ === q.n) cls += " focus";
     const stem = p.type === "word-formation" ? ` <span class="stem">${esc(q.stem)}</span>` : "";
     return `<button class="${cls}" data-gap="${q.n}"><span class="gn">(${q.n})</span><span class="gv">${esc(txt)}</span></button>${stem}`;
@@ -212,9 +277,9 @@
 
   function feedbackHTML(p, q) {
     if (!isChecked(p)) return "";
-    const ok = isCorrect(p, q);
-    const head = ok ? "✓ Chính xác" : (hasAnswer(q) ? "✗ Chưa đúng" : "— Chưa trả lời");
-    return `<div class="feedback ${ok ? "ok" : "bad"}"><strong>${head}.</strong> Đáp án: <strong>${esc(correctText(p, q))}</strong>${q.ex ? `<span class="ex">${esc(q.ex)}</span>` : ""}</div>`;
+    const st = qStatus(p, q);
+    const head = st === "ok" ? "✓ Chính xác" : st === "half" ? `◐ Đúng một phần (${qPoints(p, q)}/${p.points} điểm)` : (hasAnswer(q) ? "✗ Chưa đúng" : "— Chưa trả lời");
+    return `<div class="feedback ${st}"><strong>${head}.</strong> Đáp án: <strong>${esc(correctText(p, q))}</strong>${q.ex ? `<span class="ex">${esc(q.ex)}</span>` : ""}</div>`;
   }
   function optButtons(p, q, labels, stack) {
     const v = sess().answers[q.n], locked = isChecked(p);
@@ -239,7 +304,7 @@
 
   function cardHTML(p, q) {
     const v = sess().answers[q.n] || "", locked = isChecked(p);
-    const inputCls = "input" + (locked ? (isCorrect(p, q) ? " correct" : " wrong") : "");
+    const inputCls = "input" + (locked ? STATUS_CLS[qStatus(p, q)] : "");
     let inner = "";
     switch (p.type) {
       case "mc-cloze":
@@ -274,7 +339,7 @@
     let html = `<h2 class="rp-title">${RP_TITLES[p.type]} (Câu ${range(p)} • ${p.points}đ/câu)</h2>`;
     if (isChecked(p)) {
       const sc = partScore(p);
-      html += `<div class="part-result"><span>Part ${p.n}: ${sc.correct}/${sc.total} câu đúng</span><span>${sc.pts}/${sc.max} điểm</span></div>`;
+      html += `<div class="part-result"><span>Part ${p.n}: ${sc.correct}/${sc.total} câu đúng${sc.partial ? ` • ${sc.partial} câu đúng một phần` : ""}</span><span>${sc.pts}/${sc.max} điểm</span></div>`;
     }
     if (p.type === "gapped") {
       const usedSet = new Set(p.questions.map(q => sess().answers[q.n]).filter(Boolean));
@@ -528,7 +593,7 @@
       durationSec: Math.round((s.finishedAt - s.startedAt) / 1000),
       pts: parts.reduce((a, x) => a + x.pts, 0), max: parts.reduce((a, x) => a + x.max, 0),
       correct: parts.reduce((a, x) => a + x.correct, 0), total: parts.reduce((a, x) => a + x.total, 0),
-      parts
+      parts, sec: sectionScores(parts)
     };
     state.history.unshift(entry);
     state.history = state.history.slice(0, 200);
@@ -543,22 +608,40 @@
     if (pct >= 45) return "Gần đạt B2 – luyện thêm nhé";
     return "Cần củng cố thêm ngữ pháp & từ vựng";
   }
+  function historyScale(r) {
+    // Bài nộp trước khi có quy đổi không có r.sec nhưng parts có số Part → suy ra kỹ năng
+    const parts = r.parts.map(x => ({ ...x, section: x.section || ([1, 5, 6, 7].includes(x.n) ? "READING" : "UOE") }));
+    const sec = r.sec || sectionScores(parts);
+    if (!sec.standard) return "";
+    return `<span class="chip scale">Cambridge ${fmtScale(sec.overall)} • ${gradeOf(sec.overall).g}</span><span class="chip">Reading ${sec.reading.pts}/42</span><span class="chip">UoE ${sec.uoe.pts}/28</span>`;
+  }
+  const GRADE_COLOR ={ ok: "var(--success)", mid: "#d97706", bad: "var(--danger)" };
   function showResult(r, auto) {
     const pct = Math.round(r.pts / r.max * 100);
-    const color = pct >= 60 ? "var(--success)" : pct >= 45 ? "#d97706" : "var(--danger)";
     const t = TESTS.find(x => x.id === r.testId);
+    const sec = r.sec || sectionScores(r.parts);
+    const grade = sec.standard ? gradeOf(sec.overall) : null;
+    const color = grade ? GRADE_COLOR[grade.cls] : pct >= 60 ? "var(--success)" : pct >= 45 ? "#d97706" : "var(--danger)";
+    const partial = r.parts.reduce((a, x) => a + (x.partial || 0), 0);
+    const secRow = (name, s, parts) => s.max ? `<tr class="sec-row"><td>${name} <span class="muted">(${parts})</span></td><td>${s.pts}/${s.max}</td><td>${sec.standard ? `<strong>${fmtScale(s.scale)}</strong>` : "–"}</td></tr>` : "";
     el.resultBody.innerHTML = `
       ${auto ? `<p class="muted" data-css="margin-top:-8px">Hết giờ – bài đã được nộp tự động.</p>` : ""}
       <div class="score-big">
-        <div class="ring" data-css="background:conic-gradient(${color} ${pct * 3.6}deg, var(--border) 0)"><div>${pct}%</div></div>
+        <div class="ring" data-css="background:conic-gradient(${color} ${pct * 3.6}deg, var(--border) 0)"><div>${grade ? fmtScale(sec.overall).replace("dưới ", "<") : pct + "%"}</div></div>
         <div>
           <div data-css="font-size:24px;font-weight:800">${r.pts}/${r.max} điểm</div>
-          <div class="muted">${r.correct}/${r.total} câu đúng • ${fmtTime(r.durationSec)}</div>
-          <div data-css="font-weight:600;margin-top:6px;color:${color}">${levelText(pct)}</div>
+          <div class="muted">${r.correct}/${r.total} câu đúng${partial ? ` • ${partial} câu đúng một phần` : ""} • ${fmtTime(r.durationSec)}</div>
+          <div data-css="font-weight:600;margin-top:6px;color:${color}">${grade ? `${grade.text} (thang Cambridge ${fmtScale(sec.overall)})` : levelText(pct)}</div>
         </div>
       </div>
+      ${sec.standard ? `<table class="res-table"><thead><tr><th>Kỹ năng</th><th>Điểm thô</th><th>Thang Cambridge</th></tr></thead><tbody>
+        ${secRow("Reading", sec.reading, "Part 1, 5, 6, 7")}
+        ${secRow("Use of English", sec.uoe, "Part 2, 3, 4")}
+      </tbody></table>
+      <p class="muted res-note">Quy đổi theo bảng của Cambridge cho đề luyện tập B2 First. Điểm thật là trung bình cả 5 kỹ năng (thêm Writing, Listening, Speaking); ở đây chỉ tính 2 kỹ năng của bài Reading &amp; Use of English. Mức đạt B2 (160): Reading 24/42, Use of English 18/28.</p>`
+      : `<p class="muted res-note">Đề này chưa đủ 7 phần nên chưa quy đổi sang thang điểm Cambridge.</p>`}
       <table class="res-table"><thead><tr><th>Phần</th><th>Câu đúng</th><th>Điểm</th></tr></thead><tbody>
-      ${r.parts.map(x => { const p = t.parts.find(pp => pp.n === x.n); return `<tr><td>Part ${x.n} – ${esc(p.heading.split(": ")[1])}</td><td>${x.correct}/${x.total}</td><td>${x.pts}/${x.max}</td></tr>`; }).join("")}
+      ${r.parts.map(x => { const p = t.parts.find(pp => pp.n === x.n); return `<tr><td>Part ${x.n} – ${esc(p.heading.split(": ")[1])}</td><td>${x.correct}/${x.total}${x.partial ? ` <span class="muted">(+${x.partial} một phần)</span>` : ""}</td><td>${x.pts}/${x.max}</td></tr>`; }).join("")}
       </tbody></table>`;
     el.modal.hidden = false;
   }
@@ -603,7 +686,7 @@
           <div class="meta">${d.toLocaleDateString("vi-VN")} ${d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })} • ${fmtTime(r.durationSec)} • ${r.correct}/${r.total} câu đúng</div>
         </div>
         <div class="sc" data-css="color:${pct >= 60 ? "var(--success)" : "var(--danger)"}">${r.pts}/${r.max}<div class="meta" data-css="text-align:right">${pct}%</div></div>
-        <div class="parts">${r.parts.map(x => `<span class="chip">P${x.n}: ${x.pts}/${x.max}</span>`).join("")}</div>
+        <div class="parts">${historyScale(r)}${r.parts.map(x => `<span class="chip">P${x.n}: ${x.pts}/${x.max}</span>`).join("")}</div>
       </div>`;
     }).join("");
   }
