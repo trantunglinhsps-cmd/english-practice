@@ -28,6 +28,7 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `index.html`, `styles.css` | Giao diện |
 | `auth.js` | Đăng nhập, menu tài khoản, xuất/nhập tiến độ |
 | `app.js` | Practice đề, thi thử, chấm điểm, lịch sử |
+| `grader.js` | Chấm sơ bộ Writing/Speaking ngay trên trình duyệt (không dùng AI) |
 | `skills.js` | Bài Listening, Writing, Speaking (giọng đọc của trình duyệt, ghi âm, tự chấm) |
 | `de/skills-t1.js` … `de/skills-t8.js` | Nội dung Listening/Writing/Speaking của Đề 1–8 |
 | `data.js` | Đề 1–3 |
@@ -45,8 +46,8 @@ Thêm một đề mới thành file riêng: tạo `de/de9.js` (chép cấu trúc
 - Part 4 đúng một trong hai phần (`marks: "phần 1 | phần 2"`) được 1 điểm.
 - Reading = Part 1, 5, 6, 7 (42 điểm); Use of English = Part 2, 3, 4 (28 điểm); quy đổi sang Cambridge English Scale theo bảng của Cambridge cho đề luyện tập B2 First.
 - Listening: 30 câu, mỗi câu 1 điểm (tối đa 30).
-- Writing: 2 bài × 4 tiêu chí × 0–5 điểm (tối đa 40), học viên/giáo viên tự chấm.
-- Speaking: 5 tiêu chí (Global Achievement tính ×4, các tiêu chí khác ×2), tối đa 60, tự chấm.
+- Writing: 2 bài × 4 tiêu chí × 0–5 điểm (tối đa 40). Nút *Chấm sơ bộ* đưa ra điểm gợi ý và nhận xét (độ dài, bố cục, từ nối, từ vựng, cấu trúc, lỗi thường gặp, đặc điểm thể loại); học viên/giáo viên quyết định điểm cuối.
+- Speaking: 5 tiêu chí (Global Achievement tính ×4, các tiêu chí khác ×2), tối đa 60. Khi bật ghi âm, trình duyệt chuyển lời nói thành chữ (Chrome/Edge/Safari) để web chấm sơ bộ; học viên tự chỉnh điểm cuối.
 - Điểm tổng = trung bình điểm Cambridge của 5 kỹ năng; Grade A ≥ 180, B 173–179, C 160–172.
 
 Thêm Listening/Writing/Speaking cho đề khác: tạo `de/skills-t9.js` (chép cấu trúc từ `de/skills-t8.js`, đổi `.t8` thành `.t9`), rồi thêm vào `MODULES` trong `auth.js` trước `"skills.js"`.

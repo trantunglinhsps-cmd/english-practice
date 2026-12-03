@@ -452,7 +452,7 @@
   const W = {
     render() {
       const d = data(), s = sess(), exam = s.mode === "exam";
-      const actions = `<button class="btn btn-ghost" data-sk="download">⬇️ Tải bài viết</button>` +
+      const actions = (exam && !s.submitted ? "" : `<button class="btn btn-primary" data-sk="w-analyze">🔍 Chấm sơ bộ</button>`) + `<button class="btn btn-ghost" data-sk="download">⬇️ Tải bài viết</button>` +
         `<button class="btn btn-success" data-sk="submit" ${s.submitted ? "disabled" : ""}>${s.submitted ? "Đã nộp bài" : "Nộp bài Writing"}</button>`;
       const choice = s.answers.choice;
       const p2 = d.part2.find(x => x.id === choice);
@@ -463,17 +463,50 @@
         <div class="task-box"><p>${esc(t1.context)}</p><p class="task-q">${esc(t1.question)}</p>
           <p><strong>Notes</strong> – Write about:</p><ol>${t1.notes.map(n => `<li>${esc(n)}</li>`).join("")}<li>…………… (your own idea)</li></ol>
           <p class="muted">Write your essay using all the notes and giving reasons for your point of view.</p></div>
-        ${W.editor("p1")}
+        ${W.editor("p1")}${W.analysis("p1")}
         ${showHelp ? `<details class="sk-script"><summary>📗 Bài mẫu tham khảo (Part 1)</summary>${t1.model.split(/\n\n+/).map(x => `<p>${esc(x)}</p>`).join("")}<p class="muted">${words(t1.model)} từ</p></details>` : ""}
       </div>
       <div class="sk-card">
         <h2 class="rp-title">Part 2 – Chọn 1 trong ${d.part2.length} đề <span class="muted">• 140–190 từ</span></h2>
         <div class="w-choices">${d.part2.map((x, i) => `<button class="w-choice ${x.id === choice ? "active" : ""}" data-sk-choose="${x.id}" ${s.submitted ? "disabled" : ""}>
           <span class="w-type">${i + 2}. ${esc(x.type)}</span><span>${esc(x.prompt)}</span></button>`).join("")}</div>
-        ${p2 ? `${W.editor("p2")}${showHelp ? `<details class="sk-script"><summary>💡 Gợi ý dàn ý (${esc(p2.type)})</summary><ul>${p2.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>` : ""}` : `<p class="muted">Bấm chọn một đề ở trên để bắt đầu viết.</p>`}
+        ${p2 ? `${W.editor("p2")}${W.analysis("p2")}${showHelp ? `<details class="sk-script"><summary>💡 Gợi ý dàn ý (${esc(p2.type)})</summary><ul>${p2.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>` : ""}` : `<p class="muted">Bấm chọn một đề ở trên để bắt đầu viết.</p>`}
       </div>`;
       if (s.submitted) html += W.assess();
       return toolbar(actions) + `<div class="sk-body">${html}</div>`;
+    },
+    showAn: false,
+    ctx(k) {
+      const d = data(), s = sess();
+      if (k === "p1") return { genre: "essay", question: d.part1.question, notes: d.part1.notes };
+      const p2 = d.part2.find(x => x.id === s.answers.choice); if (!p2) return null;
+      const g = ["essay", "article", "email", "letter", "report", "review"].find(x => x === p2.id || new RegExp("^" + x, "i").test(p2.type)) || "article";
+      return { genre: g, prompt: p2.prompt };
+    },
+    grade(k) {
+      const G = window.FCEGrader, c = W.ctx(k), txt = sess().answers[k];
+      return G && c && txt && txt.trim() ? G.writing(txt, c) : null;
+    },
+    analysis(k) {
+      const s = sess();
+      if (!(W.showAn || s.submitted)) return "";
+      const r = W.grade(k);
+      if (!r) return "";
+      const names = { content: "Content", comm: "Communicative Achievement", org: "Organisation", lang: "Language" };
+      const st = r.stats;
+      return `<div class="an-card">
+        <div class="an-head"><strong>🔍 Chấm sơ bộ ${k === "p1" ? "Part 1" : "Part 2"}</strong><span class="an-total">Điểm gợi ý: <strong>${r.total}/20</strong></span></div>
+        <div class="an-scores">${Object.entries(names).map(([c, n]) => `<span class="an-sc"><span>${n}</span><strong>${r.scores[c]}/5</strong></span>`).join("")}</div>
+        <div class="chips an-stats"><span class="chip">${st.words} từ</span><span class="chip">${st.paragraphs} đoạn</span><span class="chip">${st.sentences} câu • TB ${st.avgSent} từ/câu</span><span class="chip">${st.linkers} từ nối</span><span class="chip">${st.structures} dạng cấu trúc</span><span class="chip">Đa dạng từ vựng ${st.guiraud}</span></div>
+        <ul class="an-list">${r.items.map(x => `<li class="${x.ok ? "ok" : "warn"}">${x.ok ? "✅" : "⚠️"} ${esc(x.text)}</li>`).join("")}</ul>
+        ${r.errors.length ? `<div class="an-errs"><strong>Lỗi cần sửa:</strong><ul>${r.errors.map(e => `<li><span class="bad">${esc(e.text)}</span>${e.n > 1 ? ` (${e.n} chỗ)` : ""} → ${esc(e.fix)}</li>`).join("")}</ul></div>` : ""}
+        <p class="muted an-note">Điểm do web tự đo (độ dài, bố cục, từ nối, từ vựng, cấu trúc, một số lỗi phổ biến), chỉ để tham khảo – web không hiểu hết ý nghĩa bài viết. ${s.submitted ? "" : "Sửa bài xong bấm lại <strong>🔍 Chấm sơ bộ</strong> để cập nhật."}</p>
+      </div>`;
+    },
+    useSuggest() {
+      const s = sess();
+      ["p1", "p2"].forEach(k => { const r = W.grade(k); W_CRITERIA.forEach(([c]) => { s.scores[k + "." + c] = r ? r.scores[c] : 0; }); });
+      saveSessions(); render(); toast("Đã điền điểm gợi ý – bạn có thể chỉnh lại trước khi lưu.");
     },
     editor(k) {
       const s = sess(), v = s.answers[k] || "", n = words(v);
@@ -487,7 +520,8 @@
       const all = ["p1", "p2"].every(t => W_CRITERIA.every(([c]) => typeof sc[t + "." + c] === "number"));
       const total = tot("p1") + tot("p2");
       return `<div class="sk-card sk-result"><h3>Tự chấm bài Writing</h3>
-        <p class="muted">Đọc lại bài, so với bài mẫu/gợi ý rồi cho điểm 0–5 mỗi tiêu chí (theo thang của Cambridge). Tốt nhất hãy nhờ giáo viên chấm: bấm <strong>Tải bài viết</strong> để gửi.</p>
+        <p class="muted">Đọc lại bài, so với bài mẫu/gợi ý và phần chấm sơ bộ, rồi cho điểm 0–5 mỗi tiêu chí (theo thang của Cambridge). Tốt nhất hãy nhờ giáo viên chấm: bấm <strong>Tải bài viết</strong> để gửi.</p>
+        ${window.FCEGrader ? `<button class="btn btn-ghost" data-sk="use-suggest">✨ Dùng điểm gợi ý của web</button>` : ""}
         <table class="res-table"><thead><tr><th>Tiêu chí</th><th>Part 1</th><th>Part 2</th></tr></thead><tbody>
         ${W_CRITERIA.map(([c, name, help]) => `<tr><td><details><summary>${esc(name)}</summary><span class="muted">${esc(help)}</span></details></td><td>${sel("p1", c)}</td><td>${sel("p2", c)}</td></tr>`).join("")}
         <tr class="sec-row"><td>Tổng</td><td>${tot("p1")}/20</td><td>${tot("p2")}/20</td></tr></tbody></table>
@@ -587,11 +621,56 @@
         r.start(); Speak.recorder = r;
       } catch (e) { /* bỏ qua */ }
     },
-    stopRec() { if (Speak.recorder && Speak.recorder.state !== "inactive") Speak.recorder.stop(); Speak.recorder = null; },
+    stopRec() { if (Speak.recorder && Speak.recorder.state !== "inactive") Speak.recorder.stop(); Speak.recorder = null; Speak.stopTrans(); },
+    /* Chuyển lời nói thành chữ (Web Speech API) để chấm sơ bộ. Chrome/Edge gửi âm thanh lên máy chủ nhận dạng giọng nói
+       của Google/Microsoft; Safari xử lý trên máy. Bản chữ được lưu trong bài làm. */
+    SR: window.SpeechRecognition || window.webkitSpeechRecognition || null,
+    trOn: true,
+    tr: null,          // { i, rec, parts: [], confs: [], startAt, active }
+    startTrans(i) {
+      if (!Speak.SR || !Speak.trOn || !Speak.micOn) return;
+      const st = Speak.steps[i]; if (!st) return;
+      const t = { i, parts: [], confs: [], startAt: Date.now(), active: true, rec: null };
+      const begin = () => {
+        if (!t.active) return;
+        let rec;
+        try { rec = new Speak.SR(); } catch (e) { return; }
+        rec.lang = "en-GB"; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+        rec.onresult = ev => {
+          let interim = "";
+          for (let k = ev.resultIndex; k < ev.results.length; k++) {
+            const r = ev.results[k];
+            if (r.isFinal) { t.parts.push(r[0].transcript.trim()); if (r[0].confidence > 0) t.confs.push(r[0].confidence); }
+            else interim += r[0].transcript;
+          }
+          t.interim = interim;
+          const el = document.getElementById("spLive"); if (el) el.textContent = (t.parts.join(" ") + " " + interim).trim() || "…";
+        };
+        rec.onerror = ev => { if (ev.error === "not-allowed" || ev.error === "service-not-allowed") { t.active = false; Speak.trOn = false; toast("Trình duyệt không cho dùng nhận dạng giọng nói – vẫn ghi âm bình thường nhưng không chấm sơ bộ được."); } };
+        rec.onend = () => { if (t.active) setTimeout(begin, 150); };   // Chrome tự dừng khi im lặng → bật lại
+        try { rec.start(); t.rec = rec; } catch (e) { /* bỏ qua */ }
+      };
+      Speak.tr = t; begin();
+    },
+    stopTrans() {
+      const t = Speak.tr; if (!t) return;
+      t.active = false; Speak.tr = null;
+      try { if (t.rec) t.rec.stop(); } catch (e) { /* bỏ qua */ }
+      const st = Speak.steps[t.i]; if (!st) return;
+      const text = (t.parts.join(" ") + " " + (t.interim || "")).replace(/\s+/g, " ").trim();
+      const s = sess(); s.answers.tr = s.answers.tr || {};
+      s.answers.tr[t.i] = { part: st.part, kind: st.kind || null, turn: st.turn || null, label: st.label || "", text,
+        sec: Math.round((Date.now() - t.startAt) / 1000), conf: t.confs.length ? t.confs.reduce((a, b) => a + b, 0) / t.confs.length : null };
+      saveSessions();
+    },
     run(from, onlyPart) {
       Speak.stop();
       const d = data();
       Speak.steps = Speak.build(d);
+      // Làm lại phần nào thì xoá bản chữ cũ của phần đó
+      const s = sess(); s.answers.tr = s.answers.tr || {};
+      Object.keys(s.answers.tr).forEach(k => { if (!onlyPart || s.answers.tr[k].part === onlyPart) delete s.answers.tr[k]; });
+      saveSessions();
       Speak.running = true; Speak.onlyPart = onlyPart || null;
       Speak.go(from);
     },
@@ -605,7 +684,7 @@
           if (Speak.idx !== i || !Speak.running) return;
           if (!st[i].wait) { Speak.go(i + 1); return; }
           Speak.phase = "answer"; Speak.endAt = Date.now() + st[i].wait * 1000;
-          if (!st[i].noRec) Speak.startRec(i);
+          if (!st[i].noRec) { Speak.startRec(i); Speak.startTrans(i); }
           render();
           Speak.timer = setInterval(() => {
             const left = (Speak.endAt - Date.now()) / 1000;
@@ -639,6 +718,7 @@
           <div class="sp-say">${Speak.phase === "say" ? "🗣️ Giám khảo đang nói…" : "🎙️ Đến lượt bạn"}</div>
           <p class="sp-text">${esc(st.say)}</p>${extra}
           ${Speak.phase === "answer" ? `<div class="sp-timer"><div class="sp-bar"><div id="spBar"></div></div><span id="spLeft">${fmtTime((Speak.endAt - Date.now()) / 1000)}</span></div>` : ""}
+          ${Speak.phase === "answer" && Speak.tr ? `<div class="sp-live"><span class="muted">📝 Máy nghe được:</span> <span id="spLive">${esc((Speak.tr.parts.join(" ") + " " + (Speak.tr.interim || "")).trim() || "…")}</span></div>` : ""}
           <div class="ed-row"><button class="btn btn-primary" data-sk="sp-next">Tiếp ⏭</button><button class="btn btn-ghost" data-sk="sp-stop">Dừng</button></div>
         </div>`;
       }
@@ -657,8 +737,12 @@
         <h2 class="rp-title">Speaking – 4 phần (~14 phút)</h2>
         <p class="muted">Giám khảo (giọng máy) đọc câu hỏi, sau đó đồng hồ đếm thời gian để bạn <strong>nói to</strong> câu trả lời. Bật ghi âm để nghe lại và tự đánh giá. ${exam ? "<strong>Thi thử:</strong> 4 phần chạy liên tục, không quay lại được." : ""}</p>
         ${voicePanel(["F"])}
+        <p class="muted sp-trnote">${Speak.SR
+          ? (Speak.micOn && Speak.trOn ? "📝 Web sẽ chuyển lời bạn nói thành chữ để <strong>chấm sơ bộ</strong> (Chrome/Edge gửi âm thanh tới dịch vụ nhận dạng giọng nói của Google/Microsoft để chuyển thành chữ; Safari xử lý trên máy)." : "📝 Bấm <strong>Bật ghi âm</strong> để web nghe và <strong>chấm sơ bộ</strong> phần nói của bạn.")
+          : "📝 Trình duyệt này không hỗ trợ chuyển giọng nói thành chữ nên không chấm sơ bộ được – hãy dùng Chrome, Edge hoặc Safari."}</p>
         <div class="ed-row">
           <button class="btn ${Speak.micOn ? "btn-ghost" : "btn-primary"}" data-sk="sp-mic">${Speak.micOn ? "🎙️ Tắt ghi âm" : "🎙️ Bật ghi âm"}</button>
+          ${Speak.SR ? `<button class="btn btn-ghost" data-sk="sp-tr" title="Chuyển lời nói thành chữ để web chấm sơ bộ">📝 Chấm sơ bộ: ${Speak.trOn ? "Bật" : "Tắt"}</button>` : ""}
           ${Speak.running ? "" : `<button class="btn btn-success" data-sk="sp-all" ${s.submitted ? "disabled" : ""}>▶ ${exam ? "Bắt đầu thi Speaking" : "Chạy cả 4 phần"}</button>`}
         </div></div>`;
       return toolbar(actions) + `<div class="sk-body">${stage}${intro}${Speak.running ? "" : `<div class="sk-card">${partsList}</div>`}${recList}${s.answers.done || s.submitted ? Speak.assess() : ""}</div>`;
@@ -677,8 +761,10 @@
       const opts = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
       const all = S_CRITERIA.every(([c]) => typeof sc[c] === "number");
       const total = S_CRITERIA.reduce((a, [c, , w]) => a + (Number(sc[c]) || 0) * w, 0);
-      return `<div class="sk-card sk-result"><h3>Tự chấm bài Speaking</h3>
+      const an = Speak.analysis();
+      return an + `<div class="sk-card sk-result"><h3>Tự chấm bài Speaking</h3>
         <p class="muted">Nghe lại bản ghi, cho điểm 0–5 (được cho nửa điểm). 4 tiêu chí đầu nhân 2, đánh giá chung nhân 4 – giống cách giám khảo Cambridge tính, tổng tối đa 60.</p>
+        ${Speak.grade() ? `<button class="btn btn-ghost" data-sk="use-suggest">✨ Dùng điểm gợi ý của web</button>` : ""}
         <table class="res-table"><thead><tr><th>Tiêu chí</th><th>Điểm</th><th>Hệ số</th></tr></thead><tbody>
         ${S_CRITERIA.map(([c, name, w, help]) => `<tr><td><details><summary>${esc(name)}</summary><span class="muted">${esc(help)}</span></details></td>
           <td><select data-sk-score="${c}"><option value="">–</option>${opts.map(x => `<option value="${x}" ${sc[c] === x ? "selected" : ""}>${x}</option>`).join("")}</select></td><td>×${w}</td></tr>`).join("")}
@@ -686,6 +772,30 @@
         <div class="sk-total">Tổng: <strong>${total}/60</strong>${all ? scaleLine(total) : ""}</div>
         <p class="muted res-note">Mức đạt B2 (160): 36/60 • C1 (180): 54/60.</p>
         <button class="btn btn-primary" data-sk="save-score" ${all ? "" : "disabled"}>${s.saved ? "Cập nhật điểm vào lịch sử" : "Lưu điểm vào lịch sử"}</button></div>`;
+    },
+    grade() {
+      const s = sess(), trs = s.answers.tr ? Object.keys(s.answers.tr).sort((a, b) => a - b).map(k => s.answers.tr[k]) : [];
+      return window.FCEGrader && trs.length ? window.FCEGrader.speaking(trs) : null;
+    },
+    analysis() {
+      const s = sess(), r = Speak.grade();
+      if (!r) return `<div class="sk-card an-card"><strong>🔍 Chấm sơ bộ</strong><p class="muted">Chưa có bản chữ lời nói để chấm. ${Speak.SR ? "Hãy bấm <strong>🎙️ Bật ghi âm</strong> (và để <strong>📝 Chấm sơ bộ: Bật</strong>) rồi luyện lại – web sẽ nghe và chấm sơ bộ." : "Trình duyệt này không hỗ trợ nhận dạng giọng nói – hãy dùng Chrome, Edge hoặc Safari."}</p></div>`;
+      const names = { gv: "Grammar & Vocabulary", dm: "Discourse Management", pr: "Pronunciation", ic: "Interactive Communication", ga: "Global Achievement" };
+      const st = r.stats, trs = Object.keys(s.answers.tr).sort((a, b) => a - b).map(k => s.answers.tr[k]);
+      return `<div class="sk-card an-card">
+        <div class="an-head"><strong>🔍 Chấm sơ bộ Speaking</strong><span class="an-total">Điểm gợi ý: <strong>${r.total}/60</strong></span></div>
+        <div class="an-scores">${Object.entries(names).map(([c, n]) => `<span class="an-sc"><span>${n}</span><strong>${r.scores[c]}/5</strong></span>`).join("")}</div>
+        <div class="chips an-stats"><span class="chip">${st.words} từ</span><span class="chip">${st.answered}/${st.turns} lượt có nói</span>${st.wpm ? `<span class="chip">${st.wpm} từ/phút</span>` : ""}<span class="chip">${st.linkers} từ nối</span><span class="chip">${st.structures} dạng cấu trúc</span><span class="chip">Đa dạng từ vựng ${st.guiraud}</span>${st.conf != null ? `<span class="chip">Độ rõ ${st.conf}%</span>` : ""}</div>
+        <ul class="an-list">${r.items.map(x => `<li class="${x.ok ? "ok" : "warn"}">${x.ok ? "✅" : "⚠️"} ${esc(x.text)}</li>`).join("")}</ul>
+        ${r.errors.length ? `<div class="an-errs"><strong>Lỗi cần sửa:</strong><ul>${r.errors.map(e => `<li><span class="bad">${esc(e.text)}</span> → ${esc(e.fix)}</li>`).join("")}</ul></div>` : ""}
+        <details class="sk-script"><summary>📜 Lời bạn nói (máy nghe được)</summary>${trs.map(t => `<p><span class="badge spk">P${t.part}</span> <span class="muted">${esc(t.label)}</span><br>${t.text ? esc(t.text) : "<em class=\"muted\">(không nghe được)</em>"}</p>`).join("")}</details>
+        <p class="muted an-note">Điểm do web tự đo từ bản chữ máy nghe được (độ dài, tốc độ, từ nối, từ vựng, cấu trúc, câu tương tác…). Máy có thể nghe sai, và không đánh giá được ngữ điệu – hãy nghe lại bản ghi để chỉnh điểm.</p>
+      </div>`;
+    },
+    useSuggest() {
+      const s = sess(), r = Speak.grade(); if (!r) return;
+      S_CRITERIA.forEach(([c]) => { s.scores[c] = r.scores[c]; });
+      saveSessions(); render(); toast("Đã điền điểm gợi ý – bạn có thể chỉnh lại trước khi lưu.");
     },
     save() {
       const s = sess(), sc = s.scores;
@@ -734,8 +844,16 @@
       case "check": { const p = data().parts[s.part]; s.checked[p.n] = true; saveSessions(); render(); return; }
       case "submit": return MOD[cur.paper].submit();
       case "download": return W.download();
+      case "w-analyze": {
+        W.showAn = true; render();
+        const a = cur.root.querySelector(".an-card");
+        if (a) a.scrollIntoView({ behavior: "smooth", block: "center" }); else toast("Hãy viết bài (và chọn đề Part 2) rồi bấm Chấm sơ bộ.");
+        return;
+      }
+      case "use-suggest": return MOD[cur.paper].useSuggest();
       case "save-score": return MOD[cur.paper].save();
       case "sp-mic": return Speak.mic(!Speak.micOn);
+      case "sp-tr": Speak.trOn = !Speak.trOn; render(); return;
       case "sp-all": return Speak.run(0, null);
       case "sp-next": return Speak.go(Speak.idx + 1);
       case "sp-stop": Speak.stop(); render(); return;

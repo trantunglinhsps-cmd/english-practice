@@ -589,3 +589,23 @@ body.booting > * { visibility: hidden; }
 .sk-vlabel { min-width: 104px; font-size: 13.5px; font-weight: 600; }
 .sk-vrow select { flex: 1; min-width: 180px; max-width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; background: var(--surface); color: var(--text); }
 .sk-vtip { font-size: 12.5px; line-height: 1.5; margin: 2px 0 0; }
+
+/* Chấm sơ bộ Writing / Speaking */
+.an-card { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 12px; background: var(--surface); }
+.an-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.an-total { font-size: 15px; }
+.an-total strong { color: var(--primary); font-size: 18px; }
+.an-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.an-sc { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--bg-soft); border: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
+.an-sc strong { font-size: 18px; color: var(--text); }
+.an-stats { margin-bottom: 8px; }
+.an-list { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 5px; font-size: 14px; line-height: 1.45; }
+.an-list li.warn { color: var(--text); }
+.an-list li.ok { color: var(--text-2, var(--text)); }
+.an-errs { background: var(--danger-soft); border-radius: 10px; padding: 8px 12px; font-size: 14px; margin: 8px 0; }
+.an-errs ul { margin: 4px 0 0; padding-left: 18px; }
+.an-errs .bad { color: var(--danger); font-weight: 700; text-decoration: line-through; }
+.an-note { font-size: 12.5px; margin: 8px 0 0; }
+.sp-live { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: var(--bg-soft); border: 1px dashed var(--border); font-size: 14.5px; line-height: 1.5; }
+.sp-trnote { font-size: 12.5px; margin: 6px 0; }
+.sk-result [data-sk="use-suggest"] { margin: 4px 0 10px; }
