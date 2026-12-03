@@ -1,0 +1,631 @@
+/* FCE Practice AI – logic làm bài, chấm điểm, thi thử có giờ, lịch sử (lưu trên trình duyệt). */
+(function () {
+  "use strict";
+
+  const BUILTIN = window.FCE_TESTS || [];
+  let TESTS = [];
+  function loadTests() {
+    let custom = [];
+    try { custom = JSON.parse(localStorage.getItem(window.FCE_NS + "customTests") || "[]"); } catch (e) { custom = []; }
+    TESTS = BUILTIN.concat(Array.isArray(custom) ? custom.map(t => Object.assign({}, t, { custom: true })) : []);
+  }
+  loadTests();
+  const LETTERS = ["A", "B", "C", "D", "E", "F", "G"];
+
+  /* ---------- Storage (an toàn khi trình duyệt chặn localStorage) ---------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } }
+  };
+
+  /* ---------- State ---------- */
+  const ui = store.get(window.FCE_NS + "ui", {});
+  const state = {
+    testId: TESTS.some(t => t.id === ui.testId) ? ui.testId : TESTS[0].id,
+    partIdx: ui.partIdx || 0,
+    view: store.get(window.FCE_NS + "view", "home"),
+    focusQ: null,
+    sessions: store.get(window.FCE_NS + "sessions", {}),
+    history: store.get(window.FCE_NS + "history", [])
+  };
+
+  const $ = sel => document.querySelector(sel);
+  const el = {
+    testTabs: $("#testTabs"), modeTabs: $("#modeTabs"), examModeBtn: $("#examModeBtn"), partTabs: $("#partTabs"),
+    left: $("#leftPane"), right: $("#rightPane"), timer: $("#timer"), timerText: $("#timerText"),
+    checkBtn: $("#checkPartBtn"), submitBtn: $("#submitBtn"), resetBtn: $("#resetBtn"),
+    practiceView: $("#practiceView"), historyView: $("#historyView"), editorView: $("#editorView"), editBtn: $("#editTestBtn"),
+    historyList: $("#historyList"), historyStats: $("#historyStats"),
+    modal: $("#resultModal"), resultBody: $("#resultBody"), toast: $("#toast")
+  };
+
+  const test = () => TESTS.find(t => t.id === state.testId);
+  const part = () => { const t = test(); if (state.partIdx >= t.parts.length) state.partIdx = 0; return t.parts[state.partIdx]; };
+
+  function newSession(mode) {
+    const s = { mode: mode || "practice", answers: {}, checked: {}, submitted: false, startedAt: Date.now() };
+    if (s.mode === "exam") s.endsAt = Date.now() + test().examMinutes * 60000;
+    return s;
+  }
+  function sess() {
+    if (!state.sessions[state.testId]) state.sessions[state.testId] = newSession("practice");
+    return state.sessions[state.testId];
+  }
+  function save() {
+    store.set(window.FCE_NS + "sessions", state.sessions);
+    store.set(window.FCE_NS + "ui", { testId: state.testId, partIdx: state.partIdx });
+  }
+
+  /* ---------- Chấm điểm ---------- */
+  const norm = s => String(s == null ? "" : s).toLowerCase()
+    .replace(/[’‘`´]/g, "'").replace(/[.,!?;:"“”]/g, " ").replace(/\s+/g, " ").trim();
+
+  function hasAnswer(q) {
+    const v = sess().answers[q.n];
+    return v !== undefined && v !== null && String(v).trim() !== "";
+  }
+  function isCorrect(p, q) {
+    const v = sess().answers[q.n];
+    if (!hasAnswer(q)) return false;
+    if (p.type === "mc-cloze" || p.type === "mc-reading") return Number(v) === q.ans;
+    if (p.type === "gapped" || p.type === "matching") return v === q.ans;
+    let a = norm(v);
+    if (p.type === "transform") {
+      const b = norm(q.before), af = norm(q.after);
+      if (b && a.startsWith(b + " ")) a = a.slice(b.length + 1);
+      if (af && a.endsWith(" " + af)) a = a.slice(0, -af.length - 1);
+    }
+    return q.ans.some(x => norm(x) === a);
+  }
+  function partScore(p) {
+    let correct = 0;
+    p.questions.forEach(q => { if (isCorrect(p, q)) correct++; });
+    return { n: p.n, correct, total: p.questions.length, pts: correct * p.points, max: p.questions.length * p.points };
+  }
+  const answeredCount = p => p.questions.filter(hasAnswer).length;
+  const isChecked = p => sess().submitted || !!sess().checked[p.n];
+  function correctText(p, q) {
+    if (p.type === "mc-cloze" || p.type === "mc-reading") return LETTERS[q.ans] + " – " + q.opts[q.ans];
+    if (p.type === "gapped") return q.ans + " – " + p.sentences[q.ans];
+    if (p.type === "matching") { const pp = p.people.find(x => x.id === q.ans); return q.ans + " (" + pp.name + ")"; }
+    return q.ans.join(" / ");
+  }
+  function wordCount(v) {
+    const s = norm(v);
+    if (!s) return 0;
+    return s.split(" ").length + (s.match(/'/g) || []).length; // viết tắt (I'd, didn't) tính 2 từ
+  }
+
+  /* ---------- Helpers ---------- */
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const range = p => p.questions[0].n + " – " + p.questions[p.questions.length - 1].n;
+  const secClass = p => (p.section === "READING" ? "read" : "uoe");
+  function toast(msg) {
+    el.toast.textContent = msg; el.toast.hidden = false;
+    clearTimeout(toast._t); toast._t = setTimeout(() => { el.toast.hidden = true; }, 2200);
+  }
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.round(sec));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    const mm = String(m).padStart(2, "0"), ss = String(s).padStart(2, "0");
+    return h ? h + ":" + mm + ":" + ss : mm + ":" + ss;
+  }
+
+  /* ---------- Render: thanh công cụ ---------- */
+  function renderTestTabs() {
+    el.testTabs.innerHTML = TESTS.map(t =>
+      `<button data-test="${t.id}" class="${t.id === state.testId ? "active" : ""}">${esc(t.label)}</button>`).join("") +
+      `<button class="add-test" data-goto-editor title="Thêm đề mới">＋ Thêm đề</button>`;
+  }
+  function renderToolbar() {
+    const s = sess(), p = part();
+    el.examModeBtn.textContent = "Thi thử " + test().examMinutes + "p";
+    el.modeTabs.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.mode === s.mode));
+    el.checkBtn.textContent = "Kiểm tra Part " + p.n;
+    el.checkBtn.hidden = s.mode === "exam";
+    el.checkBtn.disabled = isChecked(p);
+    el.submitBtn.disabled = s.submitted;
+    el.submitBtn.textContent = s.submitted ? "Đã nộp bài" : "Nộp toàn bộ đề";
+    el.editBtn.hidden = !test().custom;
+    el.timer.hidden = s.mode !== "exam";
+    tick();
+  }
+  function renderPartTabs() {
+    el.partTabs.innerHTML = test().parts.map((p, i) => {
+      const done = answeredCount(p) === p.questions.length;
+      const sc = isChecked(p) ? `<span class="score">${partScore(p).pts}/${partScore(p).max}đ</span>` : "";
+      return `<button class="part-tab ${i === state.partIdx ? "active" : ""} ${done ? "done" : ""}" data-part="${i}">
+        <span class="badge ${secClass(p)}">${p.section === "READING" ? "READING" : "UOE"}</span>
+        <span>Part ${p.n}</span>
+        <span class="count">${answeredCount(p)}/${p.questions.length}</span>${sc}
+      </button>`;
+    }).join("");
+  }
+
+  /* ---------- Render: bài đọc (bên trái) ---------- */
+  function gapHTML(p, q) {
+    const v = sess().answers[q.n];
+    let txt = "......", cls = "gap";
+    if (hasAnswer(q)) {
+      cls += " filled";
+      if (p.type === "mc-cloze") txt = q.opts[v];
+      else if (p.type === "gapped") { txt = v + " – " + p.sentences[v]; cls += " sentence"; }
+      else txt = v;
+    }
+    if (isChecked(p)) cls += isCorrect(p, q) ? " correct" : " wrong";
+    if (state.focusQ === q.n) cls += " focus";
+    const stem = p.type === "word-formation" ? ` <span class="stem">${esc(q.stem)}</span>` : "";
+    return `<button class="${cls}" data-gap="${q.n}"><span class="gn">(${q.n})</span><span class="gv">${esc(txt)}</span></button>${stem}`;
+  }
+  function passageHTML(p) {
+    const qmap = {}; p.questions.forEach(q => { qmap[q.n] = q; });
+    return p.passage.split(/\n\s*\n/).map(par =>
+      "<p>" + esc(par).replace(/\[\[(\d+)\]\]/g, (m, n) => `<span class="gap-slot" data-slot="${n}">${gapHTML(p, qmap[n])}</span>`) + "</p>"
+    ).join("");
+  }
+  function renderLeft() {
+    const p = part();
+    let body = "";
+    if (p.type === "transform") {
+      body = `<div class="tips">
+          <h3>Mẹo làm Part 4</h3>
+          <ul>
+            <li>Giữ nguyên từ khoá in đậm, không đổi dạng.</li>
+            <li>Viết từ 2 đến 5 từ (tính cả từ khoá); viết tắt như <em>didn't, I'd</em> tính là 2 từ.</li>
+            <li>Mỗi câu 2 điểm; cần đúng cả ngữ pháp lẫn từ vựng.</li>
+          </ul>
+        </div>
+        <div class="tips example">
+          <h3>Ví dụ (0)</h3>
+          <p data-css="margin:0 0 8px">A very friendly taxi driver drove us into town.</p>
+          <span class="tr-key">DRIVEN</span>
+          <p data-css="margin:0">We <strong>were driven into town by</strong> a very friendly taxi driver.</p>
+        </div>`;
+    } else if (p.type === "matching") {
+      body = `<div class="people">${p.people.map(pp => `<div class="person"><h3><span class="letter">${pp.id}</span>${esc(pp.name)}</h3><p>${esc(pp.text)}</p></div>`).join("")}</div>`;
+    } else {
+      body = `<div class="passage ${p.type === "mc-reading" || p.type === "gapped" ? "prose" : ""}">${passageHTML(p)}</div>`;
+    }
+    el.left.innerHTML = `<div class="inner">
+        <span class="part-label ${secClass(p)}">${p.section === "READING" ? "Reading" : "Use of English"} • ${esc(p.heading)} (${p.questions.length * p.points}đ)</span>
+        <h1 class="passage-title">${esc(p.title)}</h1>
+        ${p.subtitle ? `<p class="passage-sub">${esc(p.subtitle)}</p>` : ""}
+        <p class="instructions">${esc(p.instructions)}</p>
+        ${body}
+      </div>`;
+  }
+  function updateGap(p, q) {
+    const slot = el.left.querySelector(`[data-slot="${q.n}"]`);
+    if (slot) slot.innerHTML = gapHTML(p, q);
+  }
+
+  /* ---------- Render: câu hỏi (bên phải) ---------- */
+  const RP_TITLES = {
+    "mc-cloze": "Chọn đáp án đúng",
+    "open-cloze": "Điền MỘT từ vào mỗi chỗ trống",
+    "word-formation": "Biến đổi từ in hoa",
+    "transform": "Viết lại câu (2–5 từ)",
+    "mc-reading": "Chọn đáp án đúng",
+    "gapped": "Chọn câu A–G cho mỗi chỗ trống",
+    "matching": "Chọn người A–D"
+  };
+
+  function feedbackHTML(p, q) {
+    if (!isChecked(p)) return "";
+    const ok = isCorrect(p, q);
+    const head = ok ? "✓ Chính xác" : (hasAnswer(q) ? "✗ Chưa đúng" : "— Chưa trả lời");
+    return `<div class="feedback ${ok ? "ok" : "bad"}"><strong>${head}.</strong> Đáp án: <strong>${esc(correctText(p, q))}</strong>${q.ex ? `<span class="ex">${esc(q.ex)}</span>` : ""}</div>`;
+  }
+  function optButtons(p, q, labels, stack) {
+    const v = sess().answers[q.n], locked = isChecked(p);
+    // Part 6: làm mờ các câu A–G đã dùng cho chỗ trống khác
+    const usedSet = new Set(p.type === "gapped" ? p.questions.filter(o => o.n !== q.n).map(o => sess().answers[o.n]).filter(Boolean) : []);
+    return `<div class="opts ${stack ? "stack" : ""} ${labels === null ? "letters" : ""}">` +
+      (labels === null ? keysFor(p) : labels).map((lab, i) => {
+        const val = labels === null ? lab : i;
+        const selected = v !== undefined && String(v) === String(val);
+        let cls = "opt";
+        if (selected) cls += " selected";
+        if (locked) {
+          const right = labels === null ? val === q.ans : i === q.ans;
+          if (right) cls += " is-correct"; else if (selected) cls += " is-wrong";
+        }
+        if (usedSet.has(val)) cls += " used";
+        const inner = labels === null ? esc(lab) : `<span class="k">${LETTERS[i]}</span><span>${esc(lab)}</span>`;
+        return `<button class="${cls}" data-q="${q.n}" data-v="${val}" ${locked ? "disabled" : ""}>${inner}</button>`;
+      }).join("") + "</div>";
+  }
+  const keysFor = p => (p.type === "gapped" ? Object.keys(p.sentences) : p.people.map(x => x.id));
+
+  function cardHTML(p, q) {
+    const v = sess().answers[q.n] || "", locked = isChecked(p);
+    const inputCls = "input" + (locked ? (isCorrect(p, q) ? " correct" : " wrong") : "");
+    let inner = "";
+    switch (p.type) {
+      case "mc-cloze":
+        inner = optButtons(p, q, q.opts); break;
+      case "mc-reading":
+        inner = `<p class="qtext">${esc(q.q)}</p>` + optButtons(p, q, q.opts, true); break;
+      case "open-cloze":
+        inner = `<input class="${inputCls}" data-input="${q.n}" value="${esc(v)}" placeholder="Một từ…" autocomplete="off" autocapitalize="off" spellcheck="false" ${locked ? "disabled" : ""}>`; break;
+      case "word-formation":
+        inner = `<div class="stem-row"><span class="muted">Từ gốc</span><span class="stem">${esc(q.stem)}</span></div>
+          <input class="${inputCls}" data-input="${q.n}" value="${esc(v)}" placeholder="Dạng từ đúng…" autocomplete="off" autocapitalize="off" spellcheck="false" ${locked ? "disabled" : ""}>`; break;
+      case "transform": {
+        const wc = wordCount(v);
+        inner = `<p class="tr-s1">${esc(q.s1)}</p><span class="tr-key">${esc(q.key)}</span>
+          <div class="tr-line"><span>${esc(q.before)}</span>
+            <input class="${inputCls}" data-input="${q.n}" value="${esc(v)}" placeholder="2–5 từ…" autocomplete="off" autocapitalize="off" spellcheck="false" ${locked ? "disabled" : ""}>
+            <span>${esc(q.after)}</span></div>
+          <div class="words ${wc && (wc < 2 || wc > 5) ? "bad" : ""}" data-wc="${q.n}">${wc ? wc + " từ" : "0 từ"} • yêu cầu 2–5 từ</div>`;
+        break;
+      }
+      case "gapped":
+        inner = optButtons(p, q, null); break;
+      case "matching":
+        inner = `<p class="qtext">${esc(q.q)}</p>` + optButtons(p, q, null); break;
+    }
+    return `<div class="qcard ${state.focusQ === q.n ? "focus" : ""}" data-card="${q.n}"><span class="qnum">Câu ${q.n}</span>${inner}${feedbackHTML(p, q)}</div>`;
+  }
+
+  function renderRight() {
+    const p = part(), t = test();
+    const scrollTop = el.right.scrollTop;
+    let html = `<h2 class="rp-title">${RP_TITLES[p.type]} (Câu ${range(p)} • ${p.points}đ/câu)</h2>`;
+    if (isChecked(p)) {
+      const sc = partScore(p);
+      html += `<div class="part-result"><span>Part ${p.n}: ${sc.correct}/${sc.total} câu đúng</span><span>${sc.pts}/${sc.max} điểm</span></div>`;
+    }
+    if (p.type === "gapped") {
+      const usedSet = new Set(p.questions.map(q => sess().answers[q.n]).filter(Boolean));
+      html += `<div class="sentence-bank"><h3>Các câu cho sẵn</h3>${Object.entries(p.sentences).map(([k, s]) =>
+        `<div class="sb-item ${usedSet.has(k) ? "used" : ""}"><span class="letter">${k}</span><span>${esc(s)}</span></div>`).join("")}</div>`;
+    }
+    html += p.questions.map(q => cardHTML(p, q)).join("");
+    const prev = state.partIdx > 0, next = state.partIdx < t.parts.length - 1;
+    html += `<div class="part-nav">
+      <button class="btn btn-ghost" data-nav="-1" ${prev ? "" : "disabled"}>← Part trước</button>
+      ${next ? `<button class="btn btn-primary" data-nav="1">Part tiếp theo →</button>` : (sess().submitted ? "" : `<button class="btn btn-success" data-action="submit">Nộp toàn bộ đề</button>`)}
+    </div>`;
+    el.right.innerHTML = html;
+    el.right.scrollTop = scrollTop;
+  }
+
+  function renderPractice() {
+    renderTestTabs(); renderToolbar(); renderPartTabs(); renderLeft(); renderRight();
+  }
+  const VIEWS = ["home", "vocab", "dictation", "practice", "exam", "history", "editor"];
+  function render() {
+    if (!VIEWS.includes(state.view)) state.view = "home";
+    const s = sess();
+    const active = state.view === "practice" && s.mode === "exam" && !s.submitted ? "exam" : state.view;
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.go === active));
+    VIEWS.forEach(v => { const e = document.getElementById(v + "View"); if (e) e.hidden = state.view !== v; });
+    document.body.classList.remove("nav-open");
+    switch (state.view) {
+      case "practice": renderPractice(); break;
+      case "history": renderHistory(); break;
+      case "editor": if (window.FCEEditor) window.FCEEditor.render(); break;
+      case "home": renderHome(); break;
+      case "exam": renderExamHome(); break;
+      case "vocab": if (window.FCEVocab) window.FCEVocab.render(); break;
+      case "dictation": if (window.FCEDictation) window.FCEDictation.render(); break;
+    }
+  }
+  function go(view) {
+    if (state.view !== view) { state.view = view; store.set(window.FCE_NS + "view", view); }
+    render();
+    const main = document.querySelector(".content"); if (main) main.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Trang tổng quan ---------- */
+  function renderHome() {
+    const h = state.history;
+    const avg = h.length ? Math.round(h.reduce((a, r) => a + r.pts / r.max * 100, 0) / h.length) + "%" : "–";
+    const vs = window.FCEVocab ? window.FCEVocab.stats() : { known: 0, total: 0 };
+    const ds = window.FCEDictation ? window.FCEDictation.stats() : { done: 0, total: 0, avg: null };
+    const hour = new Date().getHours();
+    const hello = hour < 11 ? "Chào buổi sáng" : hour < 18 ? "Chào buổi chiều" : "Chào buổi tối";
+    const name = (window.FCE_USER && window.FCE_USER.name) || "bạn";
+    const cards = [
+      ["vocab", "📚", "Học từ vựng theo chủ đề", `${vs.known}/${vs.total} từ đã thuộc`],
+      ["dictation", "🎧", "Luyện Dictation", `${ds.done}/${ds.total} bài đã luyện`],
+      ["practice", "📝", "Practice đề", `${TESTS.length} đề • chấm từng Part`],
+      ["exam", "⏱️", "Thi thử", "Tính giờ như thi thật"]
+    ];
+    document.getElementById("homeView").innerHTML = `<div class="page">
+      <div class="page-head"><div><h1>${hello}, ${esc(name)}!</h1><p class="muted">Hôm nay bạn muốn luyện gì?</p></div></div>
+      <div class="stats">
+        <div class="stat"><div class="v">${h.length}</div><div class="l">Lần nộp đề</div></div>
+        <div class="stat"><div class="v">${avg}</div><div class="l">Điểm đề trung bình</div></div>
+        <div class="stat"><div class="v">${vs.known}</div><div class="l">Từ vựng đã thuộc</div></div>
+        <div class="stat"><div class="v">${ds.avg == null ? "–" : ds.avg + "%"}</div><div class="l">Độ chính xác dictation</div></div>
+      </div>
+      <div class="feature-grid">${cards.map(([v, ic, t, d]) => `<button class="feature" data-go="${v}"><span class="f-ic">${ic}</span><span class="f-t">${t}</span><span class="f-d muted">${d}</span></button>`).join("")}</div>
+      <h2 class="sec-title">Bài làm gần đây</h2>
+      ${h.length ? h.slice(0, 4).map(r => `<div class="h-item compact"><div><div class="t">${esc(r.testLabel)}<span class="mode-tag ${r.mode}">${r.mode === "exam" ? "THI THỬ" : "LUYỆN TẬP"}</span></div><div class="meta">${new Date(r.date).toLocaleString("vi-VN")}</div></div><div class="sc">${r.pts}/${r.max}</div></div>`).join("")
+        : `<div class="empty">Chưa có bài làm nào. Bắt đầu với <button class="link" data-go="practice">Practice đề</button>.</div>`}
+    </div>`;
+  }
+
+  /* ---------- Trang thi thử ---------- */
+  function renderExamHome() {
+    document.getElementById("examView").innerHTML = `<div class="page">
+      <div class="page-head"><div><h1>Thi thử</h1><p class="muted">Làm đề trong thời gian giới hạn, đáp án và giải thích chỉ hiện sau khi nộp bài. Hết giờ, bài sẽ được nộp tự động.</p></div></div>
+      <div class="exam-grid">${TESTS.map(t => {
+        const s = state.sessions[t.id];
+        const running = s && s.mode === "exam" && !s.submitted && s.endsAt > Date.now();
+        const nq = t.parts.reduce((a, p) => a + p.questions.length, 0);
+        return `<div class="exam-card">
+          <div class="t">${esc(t.label)}</div>
+          <div class="muted">${t.parts.length} Part • ${nq} câu • <strong>${t.examMinutes} phút</strong></div>
+          ${running ? `<div class="run-tag">Đang thi – còn ${fmtTime((s.endsAt - Date.now()) / 1000)}</div>` : ""}
+          <div class="ed-row">${running ? `<button class="btn btn-primary" data-exam-resume="${t.id}">Tiếp tục làm bài</button>` : ""}
+          <button class="btn ${running ? "btn-ghost" : "btn-primary"}" data-exam-start="${t.id}">${running ? "Thi lại từ đầu" : "Bắt đầu thi"}</button></div>
+        </div>`;
+      }).join("")}</div>
+    </div>`;
+  }
+  document.getElementById("examView").addEventListener("click", e => {
+    const st = e.target.closest("[data-exam-start]"), rs = e.target.closest("[data-exam-resume]");
+    if (rs) { state.testId = rs.dataset.examResume; state.partIdx = 0; save(); go("practice"); return; }
+    if (!st) return;
+    const id = st.dataset.examStart, t = TESTS.find(x => x.id === id), old = state.sessions[id];
+    if (old && Object.keys(old.answers).length && !old.submitted && !confirm("Bài đang làm của " + t.label + " sẽ bị xoá. Bắt đầu thi mới?")) return;
+    state.testId = id; state.partIdx = 0; state.focusQ = null;
+    state.sessions[id] = newSession("exam");
+    save(); go("practice");
+    toast("Bắt đầu tính giờ " + t.examMinutes + " phút. Chúc bạn làm bài tốt!");
+  });
+  document.addEventListener("click", e => {
+    const g = e.target.closest("[data-go]"); if (!g) return;
+    e.preventDefault(); go(g.dataset.go);
+  });
+  document.getElementById("navToggle").addEventListener("click", () => document.body.classList.toggle("nav-open"));
+  document.getElementById("navScrim").addEventListener("click", () => document.body.classList.remove("nav-open"));
+
+  /* ---------- Tương tác ---------- */
+  function setFocus(n, scroll) {
+    state.focusQ = n;
+    document.querySelectorAll(".qcard.focus, .gap.focus").forEach(x => x.classList.remove("focus"));
+    const card = el.right.querySelector(`[data-card="${n}"]`);
+    const gap = el.left.querySelector(`[data-gap="${n}"]`);
+    if (card) card.classList.add("focus");
+    if (gap) gap.classList.add("focus");
+    if (scroll === "card" && card) {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      const inp = card.querySelector("input:not([disabled])");
+      if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 250);
+    }
+    if (scroll === "gap" && gap && window.innerWidth > 1000) gap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function setAnswer(n, val) {
+    const s = sess(), p = part();
+    if (isChecked(p)) return;
+    if (val === null || val === "") delete s.answers[n]; else s.answers[n] = val;
+    save();
+    const q = p.questions.find(x => x.n === n);
+    updateGap(p, q);
+    renderPartTabs();
+  }
+
+  el.testTabs.addEventListener("click", e => {
+    if (e.target.closest("[data-goto-editor]")) { state.view = "editor"; render(); if (window.FCEEditor) window.FCEEditor.newTest(); return; }
+    const b = e.target.closest("[data-test]"); if (!b) return;
+    state.testId = b.dataset.test; state.partIdx = 0; state.focusQ = null; save(); render();
+    el.left.scrollTop = 0; el.right.scrollTop = 0;
+  });
+  el.partTabs.addEventListener("click", e => {
+    const b = e.target.closest("[data-part]"); if (!b) return;
+    goPart(Number(b.dataset.part));
+  });
+  function goPart(i) {
+    state.partIdx = i; state.focusQ = null; save();
+    renderToolbar(); renderPartTabs(); renderLeft(); el.right.scrollTop = 0; renderRight(); el.left.scrollTop = 0;
+    if (window.innerWidth <= 1000) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  el.left.addEventListener("click", e => {
+    const g = e.target.closest("[data-gap]"); if (!g) return;
+    setFocus(Number(g.dataset.gap), "card");
+  });
+
+  el.right.addEventListener("click", e => {
+    const nav = e.target.closest("[data-nav]");
+    if (nav) { goPart(state.partIdx + Number(nav.dataset.nav)); return; }
+    if (e.target.closest('[data-action="submit"]')) { submitAll(); return; }
+    const o = e.target.closest(".opt[data-q]");
+    if (o && !o.disabled) {
+      const n = Number(o.dataset.q), p = part();
+      let val = o.dataset.v;
+      if (p.type === "mc-cloze" || p.type === "mc-reading") val = Number(val);
+      const cur = sess().answers[n];
+      setAnswer(n, String(cur) === String(val) ? null : val);
+      state.focusQ = n;
+      renderRight();
+      setFocus(n, "gap");
+      return;
+    }
+    const card = e.target.closest("[data-card]");
+    if (card) setFocus(Number(card.dataset.card), "gap");
+  });
+  el.right.addEventListener("input", e => {
+    const inp = e.target.closest("[data-input]"); if (!inp) return;
+    const n = Number(inp.dataset.input);
+    setAnswer(n, inp.value);
+    const wc = el.right.querySelector(`[data-wc="${n}"]`);
+    if (wc) {
+      const c = wordCount(inp.value);
+      wc.textContent = c + " từ • yêu cầu 2–5 từ";
+      wc.classList.toggle("bad", c > 0 && (c < 2 || c > 5));
+    }
+  });
+  el.right.addEventListener("focusin", e => {
+    const inp = e.target.closest("[data-input]"); if (inp) setFocus(Number(inp.dataset.input), "gap");
+  });
+  el.right.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    const inp = e.target.closest("[data-input]"); if (!inp) return;
+    e.preventDefault();
+    const all = [...el.right.querySelectorAll("input[data-input]:not([disabled])")];
+    const nx = all[all.indexOf(inp) + 1];
+    if (nx) { nx.focus(); nx.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  });
+
+  el.modeTabs.addEventListener("click", e => {
+    const b = e.target.closest("[data-mode]"); if (!b) return;
+    const mode = b.dataset.mode, s = sess();
+    if (mode === s.mode) return;
+    const hasWork = Object.keys(s.answers).length > 0 && !s.submitted;
+    const msg = mode === "exam"
+      ? `Bắt đầu thi thử ${test().examMinutes} phút? Bài đang làm của đề này sẽ được xoá, và đáp án chỉ hiện sau khi nộp bài.`
+      : "Chuyển sang Luyện tập? Bài thi thử đang làm sẽ bị huỷ.";
+    if ((hasWork || mode === "exam") && !confirm(msg)) return;
+    state.sessions[state.testId] = newSession(mode);
+    state.partIdx = 0; state.focusQ = null; save(); render();
+    toast(mode === "exam" ? "Bắt đầu tính giờ. Chúc bạn làm bài tốt!" : "Đã chuyển sang chế độ Luyện tập");
+  });
+
+  el.checkBtn.addEventListener("click", () => {
+    const p = part(), s = sess();
+    if (isChecked(p) || s.mode === "exam") return;
+    const missing = p.questions.length - answeredCount(p);
+    if (missing > 0 && !confirm(`Còn ${missing} câu chưa trả lời ở Part ${p.n}. Vẫn kiểm tra?`)) return;
+    s.checked[p.n] = true; save();
+    const sc = partScore(p);
+    renderToolbar(); renderPartTabs(); renderLeft(); renderRight();
+    el.right.scrollTop = 0;
+    toast(`Part ${p.n}: ${sc.correct}/${sc.total} câu đúng`);
+  });
+
+  el.submitBtn.addEventListener("click", () => submitAll());
+  el.editBtn.addEventListener("click", () => { state.view = "editor"; render(); if (window.FCEEditor) window.FCEEditor.edit(state.testId); });
+  el.resetBtn.addEventListener("click", () => {
+    const s = sess();
+    if (Object.keys(s.answers).length && !confirm("Xoá toàn bộ câu trả lời của đề này và làm lại?")) return;
+    resetTest(s.mode);
+  });
+  function resetTest(mode) {
+    state.sessions[state.testId] = newSession(mode);
+    state.partIdx = 0; state.focusQ = null; save(); render();
+    el.left.scrollTop = 0; el.right.scrollTop = 0;
+  }
+
+  function submitAll(auto) {
+    const s = sess(), t = test();
+    if (s.submitted) return;
+    if (!auto) {
+      const missing = t.parts.reduce((a, p) => a + p.questions.length - answeredCount(p), 0);
+      const msg = missing ? `Bạn còn ${missing} câu chưa làm. Nộp bài ngay?` : "Nộp toàn bộ đề và xem kết quả?";
+      if (!confirm(msg)) return;
+    }
+    s.submitted = true; s.finishedAt = Date.now();
+    const parts = t.parts.map(partScore);
+    const entry = {
+      id: Date.now(), testId: t.id, testLabel: t.label, mode: s.mode, date: s.finishedAt,
+      durationSec: Math.round((s.finishedAt - s.startedAt) / 1000),
+      pts: parts.reduce((a, x) => a + x.pts, 0), max: parts.reduce((a, x) => a + x.max, 0),
+      correct: parts.reduce((a, x) => a + x.correct, 0), total: parts.reduce((a, x) => a + x.total, 0),
+      parts
+    };
+    state.history.unshift(entry);
+    state.history = state.history.slice(0, 200);
+    store.set(window.FCE_NS + "history", state.history);
+    save(); renderPractice();
+    showResult(entry, auto);
+  }
+
+  function levelText(pct) {
+    if (pct >= 80) return "Rất tốt – vượt chuẩn B2 (tham khảo)";
+    if (pct >= 60) return "Đạt mức B2 (tham khảo)";
+    if (pct >= 45) return "Gần đạt B2 – luyện thêm nhé";
+    return "Cần củng cố thêm ngữ pháp & từ vựng";
+  }
+  function showResult(r, auto) {
+    const pct = Math.round(r.pts / r.max * 100);
+    const color = pct >= 60 ? "var(--success)" : pct >= 45 ? "#d97706" : "var(--danger)";
+    const t = TESTS.find(x => x.id === r.testId);
+    el.resultBody.innerHTML = `
+      ${auto ? `<p class="muted" data-css="margin-top:-8px">Hết giờ – bài đã được nộp tự động.</p>` : ""}
+      <div class="score-big">
+        <div class="ring" data-css="background:conic-gradient(${color} ${pct * 3.6}deg, var(--border) 0)"><div>${pct}%</div></div>
+        <div>
+          <div data-css="font-size:24px;font-weight:800">${r.pts}/${r.max} điểm</div>
+          <div class="muted">${r.correct}/${r.total} câu đúng • ${fmtTime(r.durationSec)}</div>
+          <div data-css="font-weight:600;margin-top:6px;color:${color}">${levelText(pct)}</div>
+        </div>
+      </div>
+      <table class="res-table"><thead><tr><th>Phần</th><th>Câu đúng</th><th>Điểm</th></tr></thead><tbody>
+      ${r.parts.map(x => { const p = t.parts.find(pp => pp.n === x.n); return `<tr><td>Part ${x.n} – ${esc(p.heading.split(": ")[1])}</td><td>${x.correct}/${x.total}</td><td>${x.pts}/${x.max}</td></tr>`; }).join("")}
+      </tbody></table>`;
+    el.modal.hidden = false;
+  }
+  $("#reviewBtn").addEventListener("click", () => { el.modal.hidden = true; state.view = "practice"; goPart(0); });
+  $("#retryBtn").addEventListener("click", () => { el.modal.hidden = true; state.view = "practice"; resetTest(sess().mode === "exam" ? "practice" : sess().mode); });
+  el.modal.addEventListener("click", e => { if (e.target === el.modal) el.modal.hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") el.modal.hidden = true; });
+
+  /* ---------- Đồng hồ thi thử ---------- */
+  function tick() {
+    const s = sess();
+    if (s.mode !== "exam") return;
+    let left;
+    if (s.submitted) left = Math.max(0, (s.endsAt - s.finishedAt) / 1000);
+    else left = (s.endsAt - Date.now()) / 1000;
+    el.timerText.textContent = fmtTime(left);
+    el.timer.classList.toggle("warn", left <= 300);
+    if (!s.submitted && left <= 0) submitAll(true);
+  }
+  setInterval(() => { if (state.view === "practice") tick(); }, 1000);
+
+  /* ---------- Lịch sử ---------- */
+  function renderHistory() {
+    const h = state.history;
+    if (!h.length) {
+      el.historyStats.innerHTML = "";
+      el.historyList.innerHTML = `<div class="empty">Chưa có lần nộp bài nào. Hãy làm một đề và bấm <strong>Nộp toàn bộ đề</strong>.</div>`;
+      return;
+    }
+    const pcts = h.map(r => r.pts / r.max * 100);
+    const best = Math.round(Math.max(...pcts)), avg = Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length);
+    const totalTime = h.reduce((a, r) => a + r.durationSec, 0);
+    el.historyStats.innerHTML = [
+      [h.length, "Lần nộp bài"], [best + "%", "Điểm cao nhất"], [avg + "%", "Điểm trung bình"], [fmtTime(totalTime), "Tổng thời gian"]
+    ].map(([v, l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+    el.historyList.innerHTML = h.map(r => {
+      const pct = Math.round(r.pts / r.max * 100);
+      const d = new Date(r.date);
+      return `<div class="h-item">
+        <div>
+          <div class="t">${esc(r.testLabel)}<span class="mode-tag ${r.mode}">${r.mode === "exam" ? "THI THỬ" : "LUYỆN TẬP"}</span></div>
+          <div class="meta">${d.toLocaleDateString("vi-VN")} ${d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })} • ${fmtTime(r.durationSec)} • ${r.correct}/${r.total} câu đúng</div>
+        </div>
+        <div class="sc" data-css="color:${pct >= 60 ? "var(--success)" : "var(--danger)"}">${r.pts}/${r.max}<div class="meta" data-css="text-align:right">${pct}%</div></div>
+        <div class="parts">${r.parts.map(x => `<span class="chip">P${x.n}: ${x.pts}/${x.max}</span>`).join("")}</div>
+      </div>`;
+    }).join("");
+  }
+  $("#clearHistoryBtn").addEventListener("click", () => {
+    if (!state.history.length) return;
+    if (!confirm("Xoá toàn bộ lịch sử làm bài của tài khoản này? Không thể hoàn tác.")) return;
+    state.history = []; store.set(window.FCE_NS + "history", []); renderHistory();
+  });
+
+
+  /* API cho trình soạn đề (editor.js) */
+  window.FCEApp = {
+    builtinIds: BUILTIN.map(t => t.id),
+    reload(openId) {
+      loadTests();
+      if (openId) { delete state.sessions[openId]; state.testId = openId; state.partIdx = 0; state.focusQ = null; state.view = "practice"; }
+      if (!TESTS.some(t => t.id === state.testId)) { state.testId = TESTS[0].id; state.partIdx = 0; }
+      save(); render();
+    },
+    forget(id) { delete state.sessions[id]; save(); },
+    go,
+    toast
+  };
+  render();
+})();

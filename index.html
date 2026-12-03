@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FCE Practice AI</title>
+  <meta name="description" content="Luyện Cambridge B2 First: từ vựng theo chủ đề, dictation, practice đề và thi thử có chấm điểm.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="booting">
+  <!-- ===== Đăng nhập ===== -->
+  <section id="authScreen" class="auth" hidden>
+    <div class="auth-card">
+      <div class="brand auth-brand">
+        <div class="logo">AI</div>
+        <div>
+          <div class="brand-title">FCE Practice AI</div>
+          <div class="brand-sub">Cambridge B2 First</div>
+        </div>
+      </div>
+      <div class="seg seg-light auth-tabs">
+        <button type="button" data-auth-tab="login" class="active">Đăng nhập</button>
+        <button type="button" data-auth-tab="register">Tạo tài khoản</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label class="ed-field"><span>Tên đăng nhập</span>
+          <input class="input" id="authUser" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="30">
+        </label>
+        <label class="ed-field"><span>Mật khẩu</span>
+          <span class="pw-wrap">
+            <input class="input" id="authPass" name="password" type="password" autocomplete="current-password" required maxlength="72">
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Hiện mật khẩu">Hiện</button>
+          </span>
+        </label>
+        <label class="ed-field" id="confirmRow" hidden><span>Nhập lại mật khẩu</span>
+          <input class="input" id="authPass2" type="password" autocomplete="new-password" maxlength="72">
+        </label>
+        <p class="auth-hint muted" id="authHint" hidden>Tên đăng nhập 3–30 ký tự (chữ không dấu, số, dấu . _ -). Mật khẩu ít nhất 8 ký tự.</p>
+        <div class="auth-error" id="authError" role="alert" hidden></div>
+        <button class="btn btn-primary full" id="authSubmit" type="submit">Đăng nhập</button>
+      </form>
+      <p class="auth-mode muted" id="authMode"></p>
+    </div>
+  </section>
+
+  <!-- ===== Ứng dụng ===== -->
+  <div id="appShell" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <button class="nav-toggle" id="navToggle" aria-label="Mở menu">☰</button>
+        <div class="logo">AI</div>
+        <div>
+          <div class="brand-title">FCE Practice AI</div>
+          <div class="brand-sub">Cambridge B2 First • Luyện thi tiếng Anh</div>
+        </div>
+      </div>
+      <div class="user-menu">
+        <button class="user" id="userBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="avatar" id="userAvatar">H</span>
+          <span class="user-name" id="userName">Học viên</span>
+          <span class="caret">▾</span>
+        </button>
+        <div class="menu" id="userMenu" hidden>
+          <div class="menu-head"><strong id="menuName"></strong><span class="muted" id="menuMode"></span></div>
+          <button class="menu-item neutral" id="exportProgressBtn">⬇️ Xuất tiến độ ra file</button>
+          <button class="menu-item neutral" id="importProgressBtn">⬆️ Nhập tiến độ từ file</button>
+          <input type="file" id="progressFile" accept=".json,application/json" hidden>
+          <button class="menu-item" id="logoutBtn">Đăng xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <nav>
+          <button class="nav-item" data-go="home"><span class="ni">🏠</span>Tổng quan</button>
+          <div class="nav-label">Học</div>
+          <button class="nav-item" data-go="vocab"><span class="ni">📚</span>Từ vựng theo chủ đề</button>
+          <button class="nav-item" data-go="dictation"><span class="ni">🎧</span>Luyện Dictation</button>
+          <div class="nav-label">Luyện đề</div>
+          <button class="nav-item" data-go="practice"><span class="ni">📝</span>Practice đề</button>
+          <button class="nav-item" data-go="exam"><span class="ni">⏱️</span>Thi thử</button>
+          <button class="nav-item" data-go="history"><span class="ni">📊</span>Lịch sử làm bài</button>
+          <div class="nav-label">Giáo viên</div>
+          <button class="nav-item" data-go="editor"><span class="ni">✏️</span>Soạn đề</button>
+        </nav>
+      </aside>
+      <div class="nav-scrim" id="navScrim"></div>
+
+      <div class="content">
+        <main id="homeView" class="view" hidden></main>
+        <main id="vocabView" class="view" hidden></main>
+        <main id="dictationView" class="view" hidden></main>
+        <main id="examView" class="view" hidden></main>
+
+        <main id="practiceView" class="view" hidden>
+          <div class="toolbar">
+            <div class="seg" id="testTabs"></div>
+            <div class="toolbar-right">
+              <div class="seg seg-light" id="modeTabs">
+                <button data-mode="practice" class="active">Luyện tập</button>
+                <button data-mode="exam" id="examModeBtn">Thi thử 75p</button>
+              </div>
+              <div class="timer" id="timer" hidden>⏱ <span id="timerText">75:00</span></div>
+              <button class="btn btn-primary" id="checkPartBtn">Kiểm tra Part 1</button>
+              <button class="btn btn-success" id="submitBtn">Nộp toàn bộ đề</button>
+              <button class="btn btn-ghost" id="editTestBtn" hidden>Sửa đề</button>
+              <button class="btn btn-ghost" id="resetBtn">Làm lại</button>
+            </div>
+          </div>
+          <div class="part-tabs" id="partTabs"></div>
+          <div class="workspace">
+            <section class="pane pane-left" id="leftPane"></section>
+            <aside class="pane pane-right" id="rightPane"></aside>
+          </div>
+        </main>
+
+        <main id="historyView" class="view" hidden>
+          <div class="history-wrap">
+            <div class="history-head">
+              <div>
+                <h1>Lịch sử làm bài</h1>
+                <p class="muted">Kết quả các lần nộp đề của tài khoản này.</p>
+              </div>
+              <button class="btn btn-ghost" id="clearHistoryBtn">Xoá lịch sử</button>
+            </div>
+            <div id="historyStats" class="stats"></div>
+            <div id="historyList"></div>
+          </div>
+        </main>
+
+        <main id="editorView" class="view" hidden></main>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+
+  <div class="modal" id="resultModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <h2 id="resultTitle">Kết quả bài làm</h2>
+      <div id="resultBody"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="retryBtn">Làm lại đề</button>
+        <button class="btn btn-primary" id="reviewBtn">Xem đáp án &amp; giải thích</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <!-- auth.js kiểm tra đăng nhập, sau đó mới nạp các module còn lại -->
+  <script src="auth.js"></script>
+</body>
+</html>
