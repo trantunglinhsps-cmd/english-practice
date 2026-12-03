@@ -68,12 +68,12 @@ However, working alone every day can feel surprisingly [[20]], and some people f
         title: "Key word transformation",
         instructions: "For questions 25–30, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
         questions: [
-          { n: 25, s1: "I haven't seen my cousin for three years.", key: "LAST", before: "The", after: "my cousin was three years ago.", ans: ["last time i saw"], ex: "The last time I saw sb was + thời gian + ago." },
-          { n: 26, s1: "It's a pity I didn't study harder for the exam.", key: "WISH", before: "I", after: "harder for the exam.", ans: ["wish i had studied", "wish i'd studied"], ex: "Tiếc nuối về quá khứ: wish + quá khứ hoàn thành." },
-          { n: 27, s1: "People say the hotel was built in 1820.", key: "SAID", before: "The hotel", after: "in 1820.", ans: ["is said to have been built"], ex: "Bị động tường thuật: S + is said + to have been + V3 (hành động trong quá khứ)." },
-          { n: 28, s1: "Tom didn't come to the party because he was ill.", key: "OWING", before: "Tom didn't come to the party", after: "illness.", ans: ["owing to his"], ex: "owing to + danh từ/cụm danh từ = because of." },
-          { n: 29, s1: "Could you turn down the music, please?", key: "MIND", before: "Would", after: "down the music, please?", ans: ["you mind turning"], ex: "Would you mind + V-ing?" },
-          { n: 30, s1: "It wasn't necessary for us to bring food, but we did.", key: "NEED", before: "We", after: "food.", ans: ["needn't have brought", "need not have brought"], ex: "needn't have + V3 = đã làm nhưng hoá ra không cần thiết." }
+          { n: 25, s1: "I haven't seen my cousin for three years.", key: "LAST", before: "The", after: "my cousin was three years ago.", marks: "last time | i saw", ans: ["last time i saw"], ex: "The last time I saw sb was + thời gian + ago." },
+          { n: 26, s1: "It's a pity I didn't study harder for the exam.", key: "WISH", before: "I", after: "harder for the exam.", marks: "wish | i had studied/i'd studied", ans: ["wish i had studied", "wish i'd studied"], ex: "Tiếc nuối về quá khứ: wish + quá khứ hoàn thành." },
+          { n: 27, s1: "People say the hotel was built in 1820.", key: "SAID", before: "The hotel", after: "in 1820.", marks: "is said | to have been built", ans: ["is said to have been built"], ex: "Bị động tường thuật: S + is said + to have been + V3 (hành động trong quá khứ)." },
+          { n: 28, s1: "Tom didn't come to the party because he was ill.", key: "OWING", before: "Tom didn't come to the party", after: "illness.", marks: "owing to | his", ans: ["owing to his"], ex: "owing to + danh từ/cụm danh từ = because of." },
+          { n: 29, s1: "Could you turn down the music, please?", key: "MIND", before: "Would", after: "down the music, please?", marks: "you mind | turning", ans: ["you mind turning"], ex: "Would you mind + V-ing?" },
+          { n: 30, s1: "It wasn't necessary for us to bring food, but we did.", key: "NEED", before: "We", after: "food.", marks: "needn't have/need not have | brought", ans: ["needn't have brought", "need not have brought"], ex: "needn't have + V3 = đã làm nhưng hoá ra không cần thiết." }
         ]
       },
       {
@@ -232,12 +232,12 @@ Critics point out, however, that the [[21]] of batteries has an environmental im
         title: "Key word transformation",
         instructions: "For questions 25–30, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
         questions: [
-          { n: 25, s1: "I'm sure she forgot about the meeting.", key: "MUST", before: "She", after: "about the meeting.", ans: ["must have forgotten"], ex: "Suy đoán chắc chắn về quá khứ: must have + V3." },
-          { n: 26, s1: "The film was so boring that we left early.", key: "SUCH", before: "It was", after: "that we left early.", ans: ["such a boring film"], ex: "such + a + adj + N + that…." },
-          { n: 27, s1: "Somebody stole Maria's bike last night.", key: "HAD", before: "Maria", after: "last night.", ans: ["had her bike stolen"], ex: "have sth done (gặp phải việc gì do người khác gây ra)." },
-          { n: 28, s1: "\"Don't touch the paintings,\" the guard told us.", key: "NOT", before: "The guard told", after: "the paintings.", ans: ["us not to touch"], ex: "Câu mệnh lệnh phủ định gián tiếp: tell sb not to do sth." },
-          { n: 29, s1: "I'd prefer to stay at home tonight.", key: "RATHER", before: "I", after: "at home tonight.", ans: ["would rather stay", "'d rather stay"], ex: "would rather + V nguyên mẫu." },
-          { n: 30, s1: "He started playing the guitar ten years ago.", key: "BEEN", before: "He", after: "the guitar for ten years.", ans: ["has been playing", "'s been playing"], ex: "Hiện tại hoàn thành tiếp diễn + for + khoảng thời gian." }
+          { n: 25, s1: "I'm sure she forgot about the meeting.", key: "MUST", before: "She", after: "about the meeting.", marks: "must have | forgotten", ans: ["must have forgotten"], ex: "Suy đoán chắc chắn về quá khứ: must have + V3." },
+          { n: 26, s1: "The film was so boring that we left early.", key: "SUCH", before: "It was", after: "that we left early.", marks: "such a | boring film", ans: ["such a boring film"], ex: "such + a + adj + N + that…." },
+          { n: 27, s1: "Somebody stole Maria's bike last night.", key: "HAD", before: "Maria", after: "last night.", marks: "had her bike | stolen", ans: ["had her bike stolen"], ex: "have sth done (gặp phải việc gì do người khác gây ra)." },
+          { n: 28, s1: "\"Don't touch the paintings,\" the guard told us.", key: "NOT", before: "The guard told", after: "the paintings.", marks: "us | not to touch", ans: ["us not to touch"], ex: "Câu mệnh lệnh phủ định gián tiếp: tell sb not to do sth." },
+          { n: 29, s1: "I'd prefer to stay at home tonight.", key: "RATHER", before: "I", after: "at home tonight.", marks: "would rather/'d rather | stay", ans: ["would rather stay", "'d rather stay"], ex: "would rather + V nguyên mẫu." },
+          { n: 30, s1: "He started playing the guitar ten years ago.", key: "BEEN", before: "He", after: "the guitar for ten years.", marks: "has been/'s been | playing", ans: ["has been playing", "'s been playing"], ex: "Hiện tại hoàn thành tiếp diễn + for + khoảng thời gian." }
         ]
       }
     ]
@@ -312,12 +312,12 @@ Many learners give up because progress seems [[21]] slow. The key to success is 
         title: "Key word transformation",
         instructions: "For questions 25–30, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
         questions: [
-          { n: 25, s1: "It's not worth repairing this old printer.", key: "POINT", before: "There's", after: "this old printer.", ans: ["no point repairing", "no point in repairing"], ex: "There's no point (in) + V-ing." },
-          { n: 26, s1: "Despite the rain, the match continued.", key: "EVEN", before: "The match continued", after: "raining.", ans: ["even though it was"], ex: "even though + mệnh đề (S + V)." },
-          { n: 27, s1: "I've never been to Paris before.", key: "FIRST", before: "This is", after: "been to Paris.", ans: ["the first time i have", "the first time i've"], ex: "This is the first time + S + have + V3." },
-          { n: 28, s1: "Please don't tell anyone about this.", key: "KEEP", before: "Please", after: "yourself.", ans: ["keep this to", "keep it to"], ex: "keep sth to yourself = giữ bí mật." },
-          { n: 29, s1: "It would be a good idea for you to book tickets in advance.", key: "BETTER", before: "You", after: "tickets in advance.", ans: ["had better book", "'d better book"], ex: "had better + V nguyên mẫu." },
-          { n: 30, s1: "The exam was easier than I expected.", key: "AS", before: "The exam was", after: "I expected.", ans: ["not as difficult as", "not as hard as", "not so difficult as", "not so hard as"], ex: "not as + adj + as = không… bằng." }
+          { n: 25, s1: "It's not worth repairing this old printer.", key: "POINT", before: "There's", after: "this old printer.", marks: "no point/no point in | repairing", ans: ["no point repairing", "no point in repairing"], ex: "There's no point (in) + V-ing." },
+          { n: 26, s1: "Despite the rain, the match continued.", key: "EVEN", before: "The match continued", after: "raining.", marks: "even though | it was", ans: ["even though it was"], ex: "even though + mệnh đề (S + V)." },
+          { n: 27, s1: "I've never been to Paris before.", key: "FIRST", before: "This is", after: "been to Paris.", marks: "the first time | i have/i've", ans: ["the first time i have", "the first time i've"], ex: "This is the first time + S + have + V3." },
+          { n: 28, s1: "Please don't tell anyone about this.", key: "KEEP", before: "Please", after: "yourself.", marks: "keep this/keep it | to", ans: ["keep this to", "keep it to"], ex: "keep sth to yourself = giữ bí mật." },
+          { n: 29, s1: "It would be a good idea for you to book tickets in advance.", key: "BETTER", before: "You", after: "tickets in advance.", marks: "had better/'d better | book", ans: ["had better book", "'d better book"], ex: "had better + V nguyên mẫu." },
+          { n: 30, s1: "The exam was easier than I expected.", key: "AS", before: "The exam was", after: "I expected.", marks: "not as/not so | difficult as/hard as", ans: ["not as difficult as", "not as hard as", "not so difficult as", "not so hard as"], ex: "not as + adj + as = không… bằng." }
         ]
       }
     ]
