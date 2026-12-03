@@ -68,12 +68,12 @@ In one study, people who had been given a dull task to complete came up with mor
       title: "Key word transformation",
       instructions: "For questions 25–30, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
       questions: [
-        { n: 25, s1: "Paul is very likely to win the race.", key: "CHANCE", before: "There's a good", after: "the race.", ans: ["chance that paul will win", "chance paul will win", "chance of paul winning"], ex: "There's a good chance (that) + mệnh đề." },
-        { n: 26, s1: "I haven't been to the theatre for a long time.", key: "AGES", before: "It's", after: "I went to the theatre.", ans: ["ages since", "been ages since"], ex: "It's (been) ages since + quá khứ đơn." },
-        { n: 27, s1: "Do you think you could help me with my bags?", key: "WONDERING", before: "I", after: "help me with my bags.", ans: ["was wondering if you could", "was wondering whether you could"], ex: "Lời đề nghị lịch sự: I was wondering if you could…." },
-        { n: 28, s1: "They cancelled the flight because of fog.", key: "CALLED", before: "The flight", after: "because of fog.", ans: ["was called off"], ex: "call off = huỷ; bị động: was called off." },
-        { n: 29, s1: "Unless you hurry, you'll miss the bus.", key: "DON'T", before: "If", after: ", you'll miss the bus.", ans: ["you don't hurry", "you don't hurry up"], ex: "unless = if … not." },
-        { n: 30, s1: "My sister is better at tennis than me.", key: "AS", before: "I'm not", after: "my sister.", ans: ["as good at tennis as", "so good at tennis as"], ex: "not as + adj + as = không… bằng." }
+        { n: 25, s1: "Paul is very likely to win the race.", key: "CHANCE", before: "There's a good", after: "the race.", marks: "chance that paul/chance paul/chance of paul | will win/winning", ans: ["chance that paul will win", "chance paul will win", "chance of paul winning"], ex: "There's a good chance (that) + mệnh đề." },
+        { n: 26, s1: "I haven't been to the theatre for a long time.", key: "AGES", before: "It's", after: "I went to the theatre.", marks: "ages/been ages | since", ans: ["ages since", "been ages since"], ex: "It's (been) ages since + quá khứ đơn." },
+        { n: 27, s1: "Do you think you could help me with my bags?", key: "WONDERING", before: "I", after: "help me with my bags.", marks: "was wondering | if you could/whether you could", ans: ["was wondering if you could", "was wondering whether you could"], ex: "Lời đề nghị lịch sự: I was wondering if you could…." },
+        { n: 28, s1: "They cancelled the flight because of fog.", key: "CALLED", before: "The flight", after: "because of fog.", marks: "was called | off", ans: ["was called off"], ex: "call off = huỷ; bị động: was called off." },
+        { n: 29, s1: "Unless you hurry, you'll miss the bus.", key: "DON'T", before: "If", after: ", you'll miss the bus.", marks: "you don't | hurry/hurry up", ans: ["you don't hurry", "you don't hurry up"], ex: "unless = if … not." },
+        { n: 30, s1: "My sister is better at tennis than me.", key: "AS", before: "I'm not", after: "my sister.", marks: "as good/so good | at tennis as", ans: ["as good at tennis as", "so good at tennis as"], ex: "not as + adj + as = không… bằng." }
       ]
     },
     {
