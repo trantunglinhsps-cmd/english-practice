@@ -573,3 +573,15 @@ body.booting > * { visibility: hidden; }
   .sp-photos { grid-template-columns: 1fr; }
   .mindmap { grid-template-columns: 1fr 1fr; }
 }
+
+/* Bảng chọn giọng đọc */
+.sk-voices { margin: 10px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.sk-voices > summary { cursor: pointer; padding: 10px 12px; font-weight: 600; font-size: 14px; list-style: none; }
+.sk-voices > summary::-webkit-details-marker { display: none; }
+.sk-voices > summary::after { content: " ▾"; color: var(--muted); }
+.sk-voices[open] > summary::after { content: " ▴"; }
+.sk-vbody { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.sk-vrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sk-vlabel { min-width: 104px; font-size: 13.5px; font-weight: 600; }
+.sk-vrow select { flex: 1; min-width: 180px; max-width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; background: var(--surface); color: var(--text); }
+.sk-vtip { font-size: 12.5px; line-height: 1.5; margin: 2px 0 0; }

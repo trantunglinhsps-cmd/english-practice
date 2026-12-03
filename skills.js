@@ -48,19 +48,74 @@
   const TTS = (() => {
     const ok = "speechSynthesis" in window;
     let voices = [];
-    const load = () => { voices = ok ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)) : []; };
-    if (ok) { load(); speechSynthesis.addEventListener("voiceschanged", load); }
-    const MALE = /daniel|alex|fred|tom\b|arthur|oliver|aaron|rishi|gordon|reed|ralph|male|guy|ryan|george|thomas|james|eddy|rocko/i;
-    const FEMALE = /samantha|karen|moira|serena|tessa|victoria|kate|martha|fiona|female|allison|ava|susan|zira|libby|sonia|hazel|catherine|nicky|sandy|shelley|flo|kathy|stephanie|amelie|emma/i;
-    const gb = v => (/en-GB/i.test(v.lang) ? 1 : 0);
-    function pick(role) {
-      const r = role[0];
-      let list = r === "M" ? voices.filter(v => MALE.test(v.name)) : r === "F" ? voices.filter(v => FEMALE.test(v.name) && !MALE.test(v.name)) : voices.slice();
-      if (!list.length) list = voices.slice();
-      list.sort((a, b) => gb(b) - gb(a));
-      return list.length ? list[Math.min(role.length > 1 ? 1 : 0, list.length - 1)] : null;
+    // Giọng "đồ chơi"/hiệu ứng của macOS và giọng robot đời cũ – không bao giờ dùng
+    const NOVELTY = /bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|junior|deranged|hysterical|grandma|grandpa|\bfred\b|\bralph\b|\bkathy\b/i;
+    const ROBOTIC = /\b(eddy|flo|reed|rocko|sandy|shelley)\b|espeak/i;   // giọng tổng hợp kiểu cũ: dùng được nhưng kém tự nhiên
+    const MALE = /\bmale\b|daniel|\balex\b|\btom\b|arthur|oliver|aaron|rishi|gordon|reed|\bguy\b|ryan|george|thomas|james|eddy|rocko|eric|christopher|roger|brian|liam|william|evan|nathan|noah|andrew|davis|tony|jason|steffan|connor|elliot|ethan|alfie|harry|lee\b|malcolm|neil|prabhat|mitchell|luke|ken\b|david|mark\b|richard|george/i;
+    const FEMALE = /female|samantha|karen|moira|serena|tessa|victoria|kate|martha|fiona|allison|\bava\b|susan|zira|libby|sonia|hazel|catherine|nicky|sandy|shelley|flo\b|stephanie|emma|maisie|hollie|abbie|bella|jenny|aria|michelle|zoe|joelle|natasha|clara|sara\b|mia\b|olivia|amy\b|jane|nancy|ana\b|sienna|isla|freya|aoife|emily|hannah|heather|linda|ellie|amber|ashley|cora|elizabeth|nicole|neerja|leah|molly|yan\b|google us english/i;
+    const PREF_KEY = "fce.voices";
+    let prefs = (() => { try { return JSON.parse(localStorage.getItem(PREF_KEY)) || {}; } catch (e) { return {}; } })();
+    const listeners = [];
+    const load = () => {
+      voices = ok ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) && !NOVELTY.test(v.name)) : [];
+      voices.sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
+      listeners.forEach(f => f());
+    };
+    // Điểm "tự nhiên" của giọng
+    function score(v) {
+      const n = v.name;
+      let s = 0;
+      if (/natural|neural/i.test(n)) s += 100;           // Edge: "Microsoft Sonia Online (Natural)"
+      else if (/premium/i.test(n)) s += 90;               // macOS/iOS giọng Premium đã tải
+      else if (/enhanced/i.test(n)) s += 80;              // macOS/iOS giọng Enhanced
+      else if (/online/i.test(n)) s += 75;
+      else if (/^google/i.test(n)) s += 70;               // Chrome: "Google UK English Female"
+      else if (/daniel|samantha|karen|moira|tessa|serena|kate|oliver|arthur|martha|rishi|catherine|gordon/i.test(n)) s += 50;
+      if (ROBOTIC.test(n)) s -= 40;
+      if (/en-GB/i.test(v.lang)) s += 8; else if (/en-(US|IE|AU)/i.test(v.lang)) s += 3;
+      return s;
     }
-    const pitch = role => (role[0] === "M" ? 0.88 : role[0] === "F" ? 1.12 : 1);
+    const gender = v => (FEMALE.test(v.name) && !/\bmale\b/i.test(v.name) ? "F" : MALE.test(v.name) ? "M" : "");
+    const byName = name => voices.find(v => v.name === name) || null;
+    // Giọng tự động cho mỗi vai: giọng tốt nhất đúng giới tính; vai thứ hai (M2/F2) lấy giọng tốt nhì
+    function auto(role) {
+      const r = role[0], g = r === "M" ? "M" : r === "F" ? "F" : "";
+      let list = g ? voices.filter(v => gender(v) === g) : voices.slice();
+      if (!list.length) list = voices.slice();
+      if (!g) { // người dẫn: ưu tiên một giọng tốt khác với giọng nam 1 / nữ 1 để dễ phân biệt
+        const used = [pick("M"), pick("F")];
+        const good = list.filter(v => !used.includes(v) && score(v) >= 50);
+        const pool = good.length ? good : list;
+        const gbList = pool.filter(v => /en-GB/i.test(v.lang));
+        list = gbList.length ? gbList : pool;
+      }
+      const firstPick = role.length > 1 ? pick(r) : null;
+      const alt = firstPick ? list.filter(v => v !== firstPick) : list;
+      return (alt.length ? alt : list)[0] || null;
+    }
+    function pick(role) {
+      if (prefs[role]) { const v = byName(prefs[role]); if (v) return v; }
+      if (role === "I") return pick("N");
+      return auto(role);
+    }
+    // Chỉ đổi cao độ khi hai vai buộc phải dùng chung một giọng, để vẫn phân biệt được người nói
+    function pitch(role) {
+      if (role.length > 1 && pick(role) === pick(role[0])) return role[0] === "M" ? 0.9 : 1.1;
+      return 1;
+    }
+    if (ok) { load(); speechSynthesis.addEventListener("voiceschanged", load); }
+    const voiceApi = {
+      list: () => voices.slice(),
+      score, gender,
+      current: role => pick(role),
+      pref: role => prefs[role] || "",
+      setPref(role, name) {
+        if (name) prefs[role] = name; else delete prefs[role];
+        try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) { /* bỏ qua */ }
+      },
+      onChange: f => listeners.push(f),
+      bestScore: () => voices.reduce((m, v) => Math.max(m, score(v)), -999)
+    };
     function split(text) {
       const parts = String(text).match(/[^.!?]+[.!?]+["”’)]*|[^.!?]+$/g) || [text];
       const out = [];
@@ -100,8 +155,40 @@
       };
       next();
     }
-    return { play, playChunks, chunkify, dur, stop, ok, playing: () => ok && speechSynthesis.speaking };
+    return { play, playChunks, chunkify, dur, stop, ok, voices: voiceApi, playing: () => ok && speechSynthesis.speaking };
   })();
+
+  /* ---------- Bảng chọn giọng đọc (dùng chung cho Listening và Speaking) ---------- */
+  const VOICE_ROLES = [["N", "Người dẫn"], ["M", "Giọng nam 1"], ["M2", "Giọng nam 2"], ["F", "Giọng nữ 1"], ["F2", "Giọng nữ 2"]];
+  const VOICE_SAMPLE = {
+    N: "You will hear people talking in eight different situations. For questions one to eight, choose the best answer.",
+    M: "I signed up mainly because I wanted to improve my cooking, and honestly, it's changed the way I shop.",
+    M2: "To be honest, I wasn't sure at first, but it turned out to be one of the best decisions I've made.",
+    F: "Good morning. In this first part of the test, I'd like to ask you some questions about yourself.",
+    F2: "I couldn't believe how quickly the time went. We were there all afternoon and I didn't want to leave."
+  };
+  let voicesOpen = false;
+  function stars(v) { const sc = TTS.voices.score(v); return sc >= 70 ? " ★★ tự nhiên" : sc >= 50 ? " ★ khá" : sc < 0 ? " (giọng máy cũ)" : ""; }
+  function voicePanel(roles) {
+    const V = TTS.voices, list = V.list();
+    if (!TTS.ok) return "";
+    const rows = VOICE_ROLES.filter(([r]) => !roles || roles.includes(r)).map(([r, label]) => {
+      const curV = V.current(r), pref = V.pref(r);
+      const g = r[0] === "N" ? "" : r[0];
+      const sorted = g ? list.filter(v => V.gender(v) === g).concat(list.filter(v => V.gender(v) !== g)) : list;
+      const opts = sorted.map(v => `<option value="${esc(v.name)}" ${pref === v.name ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})${stars(v)}${g && V.gender(v) && V.gender(v) !== g ? " – khác giới" : ""}</option>`).join("");
+      return `<div class="sk-vrow"><span class="sk-vlabel">${label}</span>
+        <select data-sk-voice="${r}"><option value="" ${pref ? "" : "selected"}>Tự động${curV ? " – " + esc(curV.name) : ""}</option>${opts}</select>
+        <button class="btn btn-ghost btn-sm" data-sk-vtest="${r}">▶ Nghe thử</button></div>`;
+    }).join("");
+    const best = V.bestScore();
+    const tip = best >= 70 ? "" : `<p class="muted sk-vtip">💡 Trình duyệt này chưa có giọng đọc tự nhiên. Để có giọng hay hơn: mở web bằng <strong>Microsoft Edge</strong> (có sẵn các giọng "Natural" rất giống người thật, miễn phí) hoặc <strong>Google Chrome</strong> (giọng "Google UK English"). Trên Mac/iPhone có thể tải giọng chất lượng cao: <em>Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói hệ thống → Quản lý giọng nói → Tiếng Anh</em>, chọn giọng có chữ <strong>(Premium)</strong> hoặc <strong>(Nâng cao/Enhanced)</strong>, rồi mở lại Safari.</p>`;
+    const nCur = V.current("N");
+    return `<details class="sk-voices" ${voicesOpen ? "open" : ""}><summary data-sk-vtoggle>🔊 Giọng đọc${nCur ? ": " + esc(nCur.name) + stars(nCur) : ""} – bấm để đổi giọng</summary>
+      <div class="sk-vbody">${list.length ? rows : `<p class="muted">Không tìm thấy giọng tiếng Anh nào trên thiết bị này.</p>`}
+      <p class="muted sk-vtip">Giọng được xếp theo độ tự nhiên (★★ là tốt nhất). Lựa chọn được lưu trên máy này và dùng cho mọi đề.</p>${tip}</div></details>`;
+  }
+  function testVoice(role) { TTS.play([{ role, text: VOICE_SAMPLE[role] || VOICE_SAMPLE.N }]); }
 
   /* ---------- Khung chung: thanh công cụ, tab Part, đồng hồ ---------- */
   function toolbar(extra) {
@@ -194,7 +281,7 @@
         return `<button class="part-tab ${i === s.part ? "active" : ""} ${n === x.questions.length ? "done" : ""}" data-sk-part="${i}"><span class="badge lis">LISTENING</span><span>Part ${x.n}</span><span class="count">${n}/${x.questions.length}</span>${sc}</button>`;
       }).join("");
       let body = `<div class="sk-card"><h2 class="rp-title">${esc(p.title)}</h2><p class="instructions">${esc(p.instructions)}</p>
-        <p class="muted sk-note">🔈 Âm thanh do giọng máy của trình duyệt đọc. ${exam ? "Thi thử: mỗi đoạn được phát <strong>hai lần liên tiếp</strong> như thi thật, chỉ một lượt; được tạm dừng nhưng không tua." : "Mỗi lượt nghe phát <strong>hai lần</strong> như thi thật. Luyện tập: kéo thanh tiến độ để tua, bấm ⏸ để tạm dừng, nghe lại bao nhiêu lượt tùy ý."}</p>`;
+        <p class="muted sk-note">🔈 Âm thanh do giọng máy của trình duyệt đọc. ${exam ? "Thi thử: mỗi đoạn được phát <strong>hai lần liên tiếp</strong> như thi thật, chỉ một lượt; được tạm dừng nhưng không tua." : "Mỗi lượt nghe phát <strong>hai lần</strong> như thi thật. Luyện tập: kéo thanh tiến độ để tua, bấm ⏸ để tạm dừng, nghe lại bao nhiêu lượt tùy ý."}</p>${voicePanel()}`;
       if (!(p.type === "mc" && !p.script)) body += L.player(p, null);
       if (p.type === "match") {
         body += `<div class="sentence-bank"><h3>Các lựa chọn</h3>${Object.entries(p.options).map(([k, v]) => `<div class="sb-item"><span class="letter">${k}</span><span>${esc(v)}</span></div>`).join("")}</div>`;
@@ -561,6 +648,7 @@
       const intro = `<div class="sk-card">
         <h2 class="rp-title">Speaking – 4 phần (~14 phút)</h2>
         <p class="muted">Giám khảo (giọng máy) đọc câu hỏi, sau đó đồng hồ đếm thời gian để bạn <strong>nói to</strong> câu trả lời. Bật ghi âm để nghe lại và tự đánh giá. ${exam ? "<strong>Thi thử:</strong> 4 phần chạy liên tục, không quay lại được." : ""}</p>
+        ${voicePanel(["F"])}
         <div class="ed-row">
           <button class="btn ${Speak.micOn ? "btn-ghost" : "btn-primary"}" data-sk="sp-mic">${Speak.micOn ? "🎙️ Tắt ghi âm" : "🎙️ Bật ghi âm"}</button>
           ${Speak.running ? "" : `<button class="btn btn-success" data-sk="sp-all" ${s.submitted ? "disabled" : ""}>▶ ${exam ? "Bắt đầu thi Speaking" : "Chạy cả 4 phần"}</button>`}
@@ -608,7 +696,7 @@
     if (focus) { const t = cur.root.querySelector(`[data-sk-text="${focus}"]`); if (t) { t.focus(); t.setSelectionRange(pos, pos); } }
   }
   function onClick(e) {
-    const b = e.target.closest("[data-sk],[data-sk-mode],[data-sk-part],[data-sk-nav],[data-sk-play],[data-sk-stop],[data-sk-ans],[data-sk-choose],[data-sk-sp-part]");
+    const b = e.target.closest("[data-sk],[data-sk-mode],[data-sk-part],[data-sk-nav],[data-sk-play],[data-sk-stop],[data-sk-vtest],[data-sk-vtoggle],[data-sk-ans],[data-sk-choose],[data-sk-sp-part]");
     if (!b || b.disabled) return;
     const s = sess();
     if (b.dataset.skMode) return setMode(b.dataset.skMode);
@@ -616,6 +704,8 @@
     if (b.dataset.skNav) { s.part += +b.dataset.skNav; saveSessions(); L.halt(); render(); cur.root.querySelector(".sk-body").scrollTop = 0; return; }
     if (b.dataset.skPlay) return L.play(b.dataset.skPlay);
     if (b.dataset.skStop) return L.stopKey(b.dataset.skStop);
+    if (b.dataset.skVtest) { L.halt(); if (Speak.running) Speak.stop(); render(); return testVoice(b.dataset.skVtest); }
+    if (b.dataset.skVtoggle !== undefined) { voicesOpen = !b.parentElement.open; return; }
     if (b.dataset.skAns) {
       if (s.submitted) return;
       const n = b.dataset.skAns, v = b.dataset.v, p = data().parts.find(x => x.questions.some(q => String(q.n) === n));
@@ -655,12 +745,15 @@
     const s = sess();
     const sel = e.target.closest("[data-sk-score]");
     if (sel) { if (sel.value === "") delete s.scores[sel.dataset.skScore]; else s.scores[sel.dataset.skScore] = Number(sel.value); saveSessions(); render(); return; }
+    const vs = e.target.closest("[data-sk-voice]");
+    if (vs) { TTS.voices.setPref(vs.dataset.skVoice, vs.value); L.halt(); render(); testVoice(vs.dataset.skVoice); return; }
     const sk = e.target.closest("[data-sk-seek]");
     if (sk) { L.dragging = false; L.seek(sk.dataset.skSeek, +sk.value); return; }
     const r = e.target.closest("[data-sk-rate]");
     if (r) { L.rate = Number(r.value); if (L.pl) { const i = L.pl.idx, paused = L.pl.paused, key = L.pl.key; L.halt(); L.pl = L.build(key); L.pl.paused = paused; if (paused) { L.pl.idx = i; render(); } else L.run(i); } else render(); }
   }
   setInterval(() => L.tick(), 300); // thanh tiến độ Listening
+  TTS.voices.onChange(() => { if (cur.root && !cur.root.hidden && (cur.paper === "listening" || cur.paper === "speaking") && !L.pl && !Speak.running) render(); });
   // Đồng hồ thi thử
   setInterval(() => {
     if (!cur.root || cur.root.hidden || !cur.paper || !data()) return;
