@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261203n">
+  <link rel="stylesheet" href="styles.css?v=20261203o">
 </head>
 <body class="booting">
   <!-- ===== Đăng nhập ===== -->
@@ -78,18 +78,7 @@
 
     <div class="shell">
       <aside class="sidebar" id="sidebar">
-        <nav>
-          <button class="nav-item" data-go="home"><span class="ni">🏠</span>Tổng quan</button>
-          <div class="nav-label">Học</div>
-          <button class="nav-item" data-go="vocab"><span class="ni">📚</span>Từ vựng theo chủ đề</button>
-          <button class="nav-item" data-go="dictation"><span class="ni">🎧</span>Luyện Dictation</button>
-          <div class="nav-label">Luyện đề</div>
-          <button class="nav-item" data-go="practice"><span class="ni">📝</span>Practice đề</button>
-          <button class="nav-item" data-go="exam"><span class="ni">⏱️</span>Thi thử</button>
-          <button class="nav-item" data-go="history"><span class="ni">📊</span>Lịch sử làm bài</button>
-          <div class="nav-label">Giáo viên</div>
-          <button class="nav-item" data-go="editor"><span class="ni">✏️</span>Soạn đề</button>
-        </nav>
+        <nav id="sideNav" aria-label="Menu chính"></nav>
       </aside>
       <div class="nav-scrim" id="navScrim"></div>
 
@@ -101,7 +90,7 @@
 
         <main id="practiceView" class="view" hidden>
           <div class="toolbar">
-            <div class="seg" id="testTabs"></div>
+            <div class="crumbs" id="testTabs"></div>
             <div class="toolbar-right" id="ruoeTools">
               <div class="seg seg-light" id="modeTabs">
                 <button data-mode="practice" class="active">Luyện tập</button>
@@ -121,6 +110,7 @@
             <aside class="pane pane-right" id="rightPane"></aside>
           </div>
           <div class="skill-pane" id="skillPane" hidden></div>
+          <div class="pick-pane" id="pickPane" hidden></div>
         </main>
 
         <main id="historyView" class="view" hidden>
@@ -138,6 +128,9 @@
         </main>
 
         <main id="editorView" class="view" hidden></main>
+        <main id="drillView" class="view" hidden></main>
+        <main id="reviewView" class="view" hidden></main>
+        <main id="settingsView" class="view" hidden></main>
       </div>
     </div>
   </div>
@@ -158,6 +151,6 @@
   <div class="toast" id="toast" hidden></div>
 
   <!-- auth.js kiểm tra đăng nhập, sau đó mới nạp các module còn lại -->
-  <script src="auth.js?v=20261203n"></script>
+  <script src="auth.js?v=20261203o"></script>
 </body>
 </html>

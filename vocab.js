@@ -19,6 +19,9 @@
   function loadVoices() { voices = synth ? synth.getVoices().filter(v => /^en(-|_|$)/i.test(v.lang)) : []; }
   if (synth) { loadVoices(); synth.addEventListener && synth.addEventListener("voiceschanged", () => { loadVoices(); if (window.FCEDictation && view() === "dictation") window.FCEDictation.render(); }); }
   function currentVoice() {
+    // Dùng chung giọng "Người dẫn" chọn ở Cài đặt → Giọng đọc
+    const sk = window.FCESkills && window.FCESkills.voice && window.FCESkills.voice("N");
+    if (sk) return sk;
     const saved = store.get("voice", "");
     return voices.find(v => v.voiceURI === saved) || voices.find(v => /en-GB/i.test(v.lang)) || voices.find(v => /en-US/i.test(v.lang)) || voices[0] || null;
   }
@@ -26,7 +29,11 @@
     available: !!synth,
     voices: () => voices,
     current: currentVoice,
-    setVoice(uri) { store.set("voice", uri); },
+    setVoice(uri) {
+      store.set("voice", uri);
+      const v = voices.find(x => x.voiceURI === uri);
+      if (v && window.FCESkills && window.FCESkills.setVoice) window.FCESkills.setVoice("N", v.name);
+    },
     speak(text, opts) {
       if (!synth) { toast("Trình duyệt không hỗ trợ đọc văn bản."); return; }
       opts = opts || {};

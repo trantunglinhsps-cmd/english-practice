@@ -2,6 +2,12 @@
 
 Web luyện thi Cambridge B2 First đủ 5 kỹ năng (Reading, Use of English, Listening, Writing, Speaking): học từ vựng theo chủ đề, luyện dictation, practice đề, thi thử, lịch sử làm bài, công cụ nhập đề.
 
+Thanh menu bên trái:
+- **Luyện tập** – 5 mục Reading, Use of English, Listening, Writing, Speaking. Chọn Part rồi chọn bài (lấy từ các đề), làm xong bấm Kiểm tra để xem đáp án và giải thích. **Ôn câu sai** gom mọi câu sai/đúng một phần (Reading, UoE, Listening) để làm lại; làm đúng thì câu đó được gỡ khỏi danh sách.
+- **Luyện đề** – mỗi đề một mục; mở đề sẽ thấy trang chọn kỹ năng.
+- **Thi thử** – làm như thi thật: tính giờ, chỉ xem đáp án sau khi nộp, không chuyển kỹ năng giữa chừng.
+- **Cài đặt** – Giọng đọc (dùng cho cả web) và Giao diện sáng/tối/theo hệ thống.
+
 Web là các file HTML/CSS/JS tĩnh, chạy miễn phí trên **GitHub Pages**. Tài khoản và tiến độ học lưu trên trình duyệt của từng học viên (đổi máy: menu tài khoản → *Xuất / Nhập tiến độ*).
 
 ## Cập nhật web (mỗi lần sửa)
@@ -27,7 +33,7 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 |---|---|
 | `index.html`, `styles.css` | Giao diện |
 | `auth.js` | Đăng nhập, menu tài khoản, xuất/nhập tiến độ |
-| `app.js` | Practice đề, thi thử, chấm điểm, lịch sử |
+| `app.js` | Thanh menu, Luyện tập theo Part, Ôn câu sai, Luyện đề, Thi thử, Cài đặt, chấm điểm, lịch sử |
 | `grader.js` | Chấm sơ bộ Writing/Speaking ngay trên trình duyệt (không dùng AI) |
 | `skills.js` | Bài Listening, Writing, Speaking (giọng đọc của trình duyệt, ghi âm, tự chấm) |
 | `de/skills-t1.js` … `de/skills-t8.js` | Nội dung Listening/Writing/Speaking của Đề 1–8 |

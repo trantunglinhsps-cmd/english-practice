@@ -10,10 +10,16 @@
   const EMBEDDED = /\/fce\//.test(location.pathname);
   const API_BASE = window.FCE_API_BASE = EMBEDDED ? "../api/" : "api/";
   const API = API_BASE + "auth.php";
-  const VER = "20261203n"; // tăng số này mỗi lần sửa để trình duyệt tải bản mới
+  const VER = "20261203o"; // tăng số này mỗi lần sửa để trình duyệt tải bản mới
   const NAME_RE = /^[A-Za-z0-9._-]{3,30}$/;
   const MODULES = ["data.js", "de/de4.js", "de/de5.js", "de/de6.js", "de/de7.js", "de/de8.js", "de/skills-t1.js", "de/skills-t2.js", "de/skills-t3.js", "de/skills-t4.js", "de/skills-t5.js", "de/skills-t6.js", "de/skills-t7.js", "de/skills-t8.js", "vocab-data.js", "dictation-data.js", "vocab.js", "dictation.js", "grader.js", "skills.js", "editor.js", "app.js"];
   const $ = s => document.querySelector(s);
+
+  /* Giao diện sáng/tối (Cài đặt → Giao diện): áp dụng ngay khi mở trang, kể cả màn hình đăng nhập */
+  try {
+    const th = localStorage.getItem("fce.theme");
+    if (th === "light" || th === "dark") document.documentElement.dataset.theme = th;
+  } catch (e) { /* bỏ qua */ }
 
   /* Thay cho thuộc tính style="" (bị CSP của site chặn): phần tử có data-css được gán style qua CSSOM. */
   function applyCss(node) {

@@ -610,3 +610,79 @@ body.booting > * { visibility: hidden; }
 .sp-live { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: var(--bg-soft); border: 1px dashed var(--border); font-size: 14.5px; line-height: 1.5; }
 .sp-trnote { font-size: 12.5px; margin: 6px 0; }
 .sk-result [data-sk="use-suggest"] { margin: 4px 0 10px; }
+
+/* ---------- Thanh bên: Luyện tập / Luyện đề / Thi thử / Cài đặt ---------- */
+.nav-item .nl { flex: 1; min-width: 0; }
+.nav-count { background: var(--danger); color: #fff; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 1px 7px; }
+.nav-tests { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; padding: 2px 4px 4px; }
+.nav-test { border: 1px solid var(--border); background: var(--surface); border-radius: 9px; padding: 7px 6px; font-weight: 600; font-size: 13.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-test:hover { background: var(--bg-soft); color: var(--text); }
+.nav-test.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+/* Đường dẫn phía trên khung làm bài */
+.crumbs { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 38px; }
+.crumb { font-size: 14.5px; color: var(--text-2); }
+.sk-mode-tag { font-size: 13px; font-weight: 700; color: var(--muted); padding: 4px 8px; }
+.sk-mode-tag.drill { color: var(--primary); }
+.sk-vline { margin: 10px 0; font-size: 14px; color: var(--text-2); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* Luyện đề: chọn kỹ năng */
+.pick-pane { flex: 1; min-height: 0; overflow-y: auto; border-top: 1px solid var(--border); }
+.pick-wrap { max-width: 1080px; margin: 0 auto; padding: 24px 24px 56px; }
+.pick-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 18px; }
+.pick-head h2 { margin: 0 0 4px; font-size: 22px; }
+.pick-head p { margin: 0; max-width: 640px; }
+.pick-overall { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font-size: 13px; color: var(--text-2); min-width: 200px; }
+.pick-overall strong { font-size: 26px; color: var(--text); }
+.pick-overall.ok strong { color: var(--success); }
+.pick-overall.bad strong { color: var(--danger); }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.pick-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
+.pick-card:not([disabled]):hover { border-color: var(--primary); transform: translateY(-2px); }
+.pick-card[disabled] { opacity: .55; cursor: not-allowed; }
+.pk-ic { font-size: 30px; line-height: 1; }
+.pk-name { font-weight: 800; font-size: 17px; color: var(--text); }
+.pk-meta { font-size: 13px; }
+.pk-prog { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.pk-scale { font-size: 12.5px; font-weight: 700; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 2px 9px; }
+.pk-go { margin-top: auto; padding-top: 6px; font-weight: 700; font-size: 14px; color: var(--primary); }
+
+/* Luyện tập theo Part */
+.dr-part { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px; }
+.dr-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dr-head strong { font-size: 16px; }
+.dr-head .muted { font-size: 13px; }
+.dr-head .btn { margin-left: auto; }
+.dr-desc { margin: 8px 0 12px; font-size: 14px; }
+.dr-sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.dr-set { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; border: 1px solid var(--border); border-left-width: 4px; background: var(--bg-soft); border-radius: 10px; padding: 8px 10px; font-weight: 700; font-size: 14px; color: var(--text); }
+.dr-set small { font-weight: 500; font-size: 12px; color: var(--muted); }
+.dr-set:hover { border-color: var(--primary); }
+.dr-set.ok { border-left-color: var(--success); }
+.dr-set.ok small { color: var(--success); }
+.dr-set.mid { border-left-color: #d97706; }
+.dr-set.mid small { color: #b45309; }
+.dr-set.bad { border-left-color: var(--danger); }
+.dr-set.bad small { color: var(--danger); }
+.dr-set.doing, .dr-set.done { border-left-color: var(--primary); }
+.review-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; margin-bottom: 16px; border-radius: var(--radius); background: var(--danger-soft); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); font-size: 14.5px; }
+.review-banner.none { background: var(--success-soft); border-color: color-mix(in srgb, var(--success) 30%, transparent); }
+.rv-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.rv-row:first-of-type { margin-top: 10px; }
+.gap.given { border: 1px dashed var(--border-strong); background: transparent; color: var(--muted); font-weight: 500; cursor: default; }
+.badge.wri { background: #fef9c3; color: #854d0e; }
+
+/* Cài đặt */
+.set-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; scroll-margin-top: 16px; }
+.set-card h2 { margin: 0 0 6px; font-size: 18px; }
+.set-card > p { margin: 0 0 10px; font-size: 14px; }
+.set-card .sk-vbody { padding: 0; }
+.theme-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 8px; }
+.theme-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; border: 2px solid var(--border); background: var(--bg-soft); border-radius: var(--radius); padding: 14px; color: var(--text); font-size: 13px; }
+.theme-opt strong { font-size: 15px; }
+.theme-opt .th-ic { font-size: 24px; }
+.theme-opt.active { border-color: var(--primary); background: var(--primary-soft); }
+@media (max-width: 1000px) {
+  .pick-wrap { padding: 16px 14px 48px; }
+  .crumb { font-size: 13.5px; }
+}

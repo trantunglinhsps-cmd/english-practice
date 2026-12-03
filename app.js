@@ -23,8 +23,11 @@
   const state = {
     testId: TESTS.some(t => t.id === ui.testId) ? ui.testId : TESTS[0].id,
     partIdx: ui.partIdx || 0,
-    paper: ["ruoe", "listening", "writing", "speaking"].includes(ui.paper) ? ui.paper : "ruoe",
+    paper: ["ruoe", "listening", "writing", "speaking", "pick"].includes(ui.paper) ? ui.paper : "pick",
+    // Luyện tập theo Part: { skill, testId, n, key, only?: [số câu] (ôn câu sai), review?, queue?: [nhóm ôn tiếp theo] }
+    drill: ui.drill && TESTS.some(t => t.id === ui.drill.testId) ? ui.drill : null,
     view: store.get(window.FCE_NS + "view", "home"),
+    arg: store.get(window.FCE_NS + "viewArg", null),
     focusQ: null,
     sessions: store.get(window.FCE_NS + "sessions", {}),
     history: store.get(window.FCE_NS + "history", [])
@@ -40,22 +43,75 @@
     modal: $("#resultModal"), resultBody: $("#resultBody"), toast: $("#toast")
   };
 
-  const test = () => TESTS.find(t => t.id === state.testId);
-  const part = () => { const t = test(); if (state.partIdx >= t.parts.length) state.partIdx = 0; return t.parts[state.partIdx]; };
+  const test = () => TESTS.find(t => t.id === (state.drill ? state.drill.testId : state.testId)) || TESTS[0];
+  function part() {
+    const t = test();
+    if (state.drill) {
+      const full = t.parts.find(x => x.n === state.drill.n) || t.parts[0];
+      if (!state.drill.only) return full;
+      // Ôn câu sai: chỉ giữ các câu cần ôn; các chỗ trống khác hiện sẵn đáp án trong bài đọc
+      return Object.assign({}, full, { questions: full.questions.filter(q => state.drill.only.includes(q.n)), full });
+    }
+    if (state.partIdx >= t.parts.length) state.partIdx = 0;
+    return t.parts[state.partIdx];
+  }
 
   function newSession(mode) {
     const s = { mode: mode || "practice", answers: {}, checked: {}, submitted: false, startedAt: Date.now() };
     if (s.mode === "exam") s.endsAt = Date.now() + test().examMinutes * 60000;
     return s;
   }
+  // Phiên luyện tập theo Part lưu riêng (khoá "drill:t1:5", "review:t1:5"), không đụng tới bài Luyện đề / Thi thử
+  const sessKey = () => (state.drill ? state.drill.key : state.testId);
+  let sessOverride = null;   // để tính điểm một phiên bất kỳ (danh sách bài luyện tập)
   function sess() {
-    if (!state.sessions[state.testId]) state.sessions[state.testId] = newSession("practice");
-    return state.sessions[state.testId];
+    if (sessOverride) return sessOverride;
+    const k = sessKey();
+    if (!state.sessions[k]) state.sessions[k] = newSession("practice");
+    return state.sessions[k];
   }
+  function withSess(s, fn) { sessOverride = s; try { return fn(); } finally { sessOverride = null; } }
   function save() {
     store.set(window.FCE_NS + "sessions", state.sessions);
-    store.set(window.FCE_NS + "ui", { testId: state.testId, partIdx: state.partIdx, paper: state.paper });
+    store.set(window.FCE_NS + "ui", { testId: state.testId, partIdx: state.partIdx, paper: state.paper, drill: state.drill });
   }
+
+  /* ---------- Câu sai / đúng một phần (để ôn lại) ----------
+     Khoá "R|t1|5|23" (Reading/UoE: đề, Part, câu) hoặc "L|t1|2|12" (Listening). Làm đúng khi ôn → gỡ khỏi danh sách. */
+  const MKEY = window.FCE_NS + "mistakes";
+  let mistakes = store.get(MKEY, {});
+  function recordMistakes(prefix, testId, n, list) {
+    list.forEach(([qn, st]) => {
+      const k = [prefix, testId, n, qn].join("|");
+      if (st === "ok") delete mistakes[k];
+      else if (st === "bad" || st === "half") mistakes[k] = { st, at: Date.now() };
+    });
+    store.set(MKEY, mistakes);
+  }
+  function recordPart(testId, p) {
+    recordMistakes("R", testId, p.n, p.questions.map(q => {
+      const st = qStatus(p, q);
+      return [q.n, st === "ok" ? "ok" : hasAnswer(q) ? st : null];
+    }));
+  }
+  function mistakeGroups(skill) {
+    const map = new Map();
+    Object.entries(mistakes).forEach(([k, v]) => {
+      const [pre, testId, n, qn] = k.split("|");
+      const t = TESTS.find(x => x.id === testId); if (!t) return;
+      let sk;
+      if (pre === "L") { if (!SK() || !SK().has(testId, "listening")) return; sk = "listening"; }
+      else { const p = t.parts.find(x => x.n === +n); if (!p || !p.questions.some(q => q.n === +qn)) return; sk = p.section === "READING" ? "reading" : "uoe"; }
+      if (skill && skill !== "all" && sk !== skill) return;
+      const gk = sk + "|" + testId + "|" + n;
+      if (!map.has(gk)) map.set(gk, { skill: sk, testId, n: +n, only: [], bad: 0, half: 0, order: TESTS.indexOf(t) });
+      const g = map.get(gk); g.only.push(+qn); if (v.st === "half") g.half++; else g.bad++;
+    });
+    const so = ["reading", "uoe", "listening"];
+    return [...map.values()].sort((a, b) => so.indexOf(a.skill) - so.indexOf(b.skill) || a.order - b.order || a.n - b.n)
+      .map(g => { g.only.sort((x, y) => x - y); return g; });
+  }
+  const mistakeCount = skill => mistakeGroups(skill).reduce((a, g) => a + g.only.length, 0);
 
   /* ---------- Chấm điểm ---------- */
   const norm = s => String(s == null ? "" : s).toLowerCase()
@@ -167,6 +223,7 @@
 
   /* ---------- Helpers ---------- */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const shortLabel = t => String(t.label).replace(/\s*\([^)]*\)\s*$/, "") || t.label;   // "Đề 1 (Full P1–7)" → "Đề 1"
   const range = p => p.questions[0].n + " – " + p.questions[p.questions.length - 1].n;
   const secClass = p => (p.section === "READING" ? "read" : "uoe");
   function toast(msg) {
@@ -181,21 +238,42 @@
   }
 
   /* ---------- Render: thanh công cụ ---------- */
-  function renderTestTabs() {
-    el.testTabs.innerHTML = TESTS.map(t =>
-      `<button data-test="${t.id}" class="${t.id === state.testId ? "active" : ""}">${esc(t.label)}</button>`).join("") +
-      `<button class="add-test" data-goto-editor title="Thêm đề mới">＋ Thêm đề</button>`;
+  // Đang làm bài thi thử (bắt đầu từ mục THI THỬ) của bài thi đang mở?
+  function examRunning() {
+    if (state.drill || state.paper === "pick") return false;
+    if (state.paper === "ruoe") { const s = state.sessions[state.testId]; return !!(s && s.mode === "exam" && !s.submitted); }
+    const st = SK() && SK().status(state.testId, state.paper);
+    return !!(st && st.mode === "exam" && !st.submitted);
+  }
+  const PAPER_TITLE = { ruoe: "Reading & Use of English", listening: "Listening", writing: "Writing", speaking: "Speaking" };
+  // Thanh trên cùng: đường dẫn (Luyện tập › Part › Đề, hoặc Đề › kỹ năng, hoặc Thi thử)
+  function renderCrumbs(pick) {
+    const d = state.drill, t = test();
+    let h;
+    if (!d && !pick && examRunning()) {
+      h = `<button class="btn btn-ghost btn-sm" data-go="exam">← Thi thử</button><span class="crumb"><strong>⏱️ Thi thử • ${esc(shortLabel(t))} • ${PAPER_TITLE[state.paper]}</strong></span>`;
+    } else if (d) {
+      const S = SKILLS[d.skill];
+      h = `<button class="btn btn-ghost btn-sm" data-drill-back>← ${d.review ? "Ôn câu sai" : esc(S.name)}</button>
+        <span class="crumb">${d.review ? `<strong>Ôn câu sai</strong> • ${esc(S.name)} Part ${d.n} • ${esc(shortLabel(t))} • ${d.only.length} câu${d.queue && d.queue.length ? ` • còn ${d.queue.length} nhóm` : ""}`
+          : `<strong>${S.ic} ${esc(S.name)} • Part ${d.n}</strong> • ${esc(shortLabel(t))}`}</span>`;
+    } else if (pick) h = `<span class="crumb"><strong>📝 ${esc(shortLabel(t))}</strong> • Chọn kỹ năng để luyện</span>`;
+    else h = `<button class="btn btn-ghost btn-sm" data-pick-back>← Chọn kỹ năng</button><span class="crumb"><strong>📝 ${esc(shortLabel(t))}</strong></span>`;
+    el.testTabs.innerHTML = h;
   }
   function renderToolbar() {
-    const s = sess(), p = part();
+    const s = sess(), p = part(), d = state.drill;
     el.examModeBtn.textContent = "Thi thử " + test().examMinutes + "p";
     el.modeTabs.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.mode === s.mode));
-    el.checkBtn.textContent = "Kiểm tra Part " + p.n;
+    // Thi thử bắt đầu từ mục THI THỬ; ở đây chỉ hiện nút để thoát khi đang thi
+    el.modeTabs.hidden = !!d || s.mode !== "exam";
+    el.checkBtn.textContent = d ? "Kiểm tra" : "Kiểm tra Part " + p.n;
     el.checkBtn.hidden = s.mode === "exam";
     el.checkBtn.disabled = isChecked(p);
+    el.submitBtn.hidden = !!d;
     el.submitBtn.disabled = s.submitted;
     el.submitBtn.textContent = s.submitted ? "Đã nộp bài" : "Nộp toàn bộ đề";
-    el.editBtn.hidden = !test().custom;
+    el.editBtn.hidden = !!d || !test().custom;
     el.timer.hidden = s.mode !== "exam";
     tick();
   }
@@ -226,10 +304,19 @@
     const stem = p.type === "word-formation" ? ` <span class="stem">${esc(q.stem)}</span>` : "";
     return `<button class="${cls}" data-gap="${q.n}"><span class="gn">(${q.n})</span><span class="gv">${esc(txt)}</span></button>${stem}`;
   }
+  // Ôn câu sai: chỗ trống không nằm trong phần ôn hiện sẵn đáp án đúng (chữ mờ) để giữ ngữ cảnh
+  function givenHTML(p, q) {
+    if (!q) return "......";
+    const txt = p.type === "mc-cloze" ? q.opts[q.ans] : p.type === "gapped" ? q.ans + " – " + p.sentences[q.ans] : Array.isArray(q.ans) ? q.ans[0] : q.ans;
+    return `<span class="gap given" title="Câu này không nằm trong phần ôn"><span class="gn">(${q.n})</span><span class="gv">${esc(txt)}</span></span>`;
+  }
   function passageHTML(p) {
+    const src = p.full || p;
     const qmap = {}; p.questions.forEach(q => { qmap[q.n] = q; });
     return p.passage.split(/\n\s*\n/).map(par =>
-      "<p>" + esc(par).replace(/\[\[(\d+)\]\]/g, (m, n) => `<span class="gap-slot" data-slot="${n}">${gapHTML(p, qmap[n])}</span>`) + "</p>"
+      "<p>" + esc(par).replace(/\[\[(\d+)\]\]/g, (m, n) => qmap[n]
+        ? `<span class="gap-slot" data-slot="${n}">${gapHTML(p, qmap[n])}</span>`
+        : givenHTML(src, src.questions.find(q => q.n === +n))) + "</p>"
     ).join("");
   }
   function renderLeft() {
@@ -351,6 +438,12 @@
         `<div class="sb-item ${usedSet.has(k) ? "used" : ""}"><span class="letter">${k}</span><span>${esc(s)}</span></div>`).join("")}</div>`;
     }
     html += p.questions.map(q => cardHTML(p, q)).join("");
+    if (state.drill) {
+      html += `<div class="part-nav"><button class="btn btn-ghost" data-drill-back>← Danh sách</button>
+        ${isChecked(p) ? `<button class="btn btn-primary" data-drill-next>${esc(drillNextInfo().label)}</button>` : `<button class="btn btn-primary" data-action="check">Kiểm tra &amp; xem giải thích</button>`}</div>`;
+      el.right.innerHTML = html; el.right.scrollTop = scrollTop;
+      return;
+    }
     const prev = state.partIdx > 0, next = state.partIdx < t.parts.length - 1;
     html += `<div class="part-nav">
       <button class="btn btn-ghost" data-nav="-1" ${prev ? "" : "disabled"}>← Part trước</button>
@@ -374,19 +467,56 @@
     state.paper = b.dataset.paper; save(); renderPractice();
   });
   function renderPractice() {
-    renderTestTabs(); renderPaperTabs();
-    const ruoe = state.paper === "ruoe" || !SK();
-    $("#ruoeTools").hidden = !ruoe; el.partTabs.hidden = !ruoe; $("#ruoeWorkspace").hidden = !ruoe;
-    $("#skillPane").hidden = ruoe;
-    if (ruoe) { if (SK()) SK().leave(); renderToolbar(); renderPartTabs(); renderLeft(); renderRight(); }
-    else SK().render($("#skillPane"), state.testId, state.paper);
+    const d = state.drill, t = test();
+    const paper = d ? SKILLS[d.skill].paper : state.paper;
+    const pick = !d && paper === "pick";
+    renderCrumbs(pick);
+    const exam = examRunning();   // thi như thật: không chuyển sang kỹ năng khác giữa chừng
+    $("#paperTabs").hidden = !!d || pick || exam;
+    if (!d && !pick && !exam) renderPaperTabs();
+    $("#pickPane").hidden = !pick;
+    const ruoe = !pick && (paper === "ruoe" || !SK());
+    $("#ruoeTools").hidden = !ruoe; el.partTabs.hidden = !ruoe || !!d; $("#ruoeWorkspace").hidden = !ruoe;
+    $("#skillPane").hidden = pick || ruoe;
+    if (pick) { if (SK()) SK().leave(); renderPick(); return; }
+    if (ruoe) { if (SK()) SK().leave(); renderToolbar(); if (!d) renderPartTabs(); renderLeft(); renderRight(); }
+    else SK().render($("#skillPane"), t.id, paper, d ? { part: d.n, only: d.only || null, key: d.key, review: !!d.review, next: drillNextInfo().label } : null);
   }
-  const VIEWS = ["home", "vocab", "dictation", "practice", "exam", "history", "editor"];
+
+  /* ---------- Thanh bên trái ---------- */
+  const SKILLS = {
+    reading: { name: "Reading", ic: "📖", paper: "ruoe", section: "READING" },
+    uoe: { name: "Use of English", ic: "🧩", paper: "ruoe", section: "UOE" },
+    listening: { name: "Listening", ic: "🎧", paper: "listening" },
+    writing: { name: "Writing", ic: "✍️", paper: "writing" },
+    speaking: { name: "Speaking", ic: "🗣️", paper: "speaking" }
+  };
+  function renderNav(active) {
+    const item = (go, ic, label, extra) => `<button class="nav-item${go === active ? " active" : ""}" data-go="${go}"><span class="ni">${ic}</span><span class="nl">${label}</span>${extra || ""}</button>`;
+    const nm = mistakeCount("all");
+    document.getElementById("sideNav").innerHTML =
+      item("home", "🏠", "Tổng quan") +
+      `<div class="nav-label">Học</div>` + item("vocab", "📚", "Từ vựng theo chủ đề") + item("dictation", "🎧", "Luyện Dictation") +
+      `<div class="nav-label">Luyện tập</div>` +
+      Object.entries(SKILLS).map(([k, S]) => item("drill:" + k, S.ic, S.name)).join("") +
+      item("review", "🔁", "Ôn câu sai", nm ? `<span class="nav-count">${nm}</span>` : "") +
+      `<div class="nav-label">Luyện đề</div>` +
+      `<div class="nav-tests">${TESTS.map(t => `<button class="nav-test${"test:" + t.id === active ? " active" : ""}" data-go="test:${t.id}" title="${esc(t.label)}">📝 ${esc(shortLabel(t))}</button>`).join("")}</div>` +
+      `<div class="nav-label">Thi thử</div>` + item("exam", "⏱️", "Thi thử như thi thật") + item("history", "📊", "Lịch sử làm bài") +
+      `<div class="nav-label">Cài đặt</div>` + item("settings:voice", "🔊", "Giọng đọc") + item("settings:theme", "🌓", "Giao diện sáng / tối") +
+      `<div class="nav-label">Giáo viên</div>` + item("editor", "✏️", "Soạn đề");
+  }
+
+  const VIEWS = ["home", "vocab", "dictation", "practice", "exam", "history", "editor", "drill", "review", "settings"];
   function render() {
     if (!VIEWS.includes(state.view)) state.view = "home";
+    if (state.view === "drill" && !SKILLS[state.arg]) state.arg = "reading";
     const s = sess();
-    const active = state.view === "practice" && s.mode === "exam" && !s.submitted ? "exam" : state.view;
-    document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.go === active));
+    let active = state.view;
+    if (state.view === "practice") active = state.drill ? (state.drill.review ? "review" : "drill:" + state.drill.skill) : (examRunning() ? "exam" : "test:" + state.testId);
+    else if (state.view === "drill") active = "drill:" + state.arg;
+    else if (state.view === "settings") active = "settings:" + (state.arg === "theme" ? "theme" : "voice");
+    renderNav(active);
     VIEWS.forEach(v => { const e = document.getElementById(v + "View"); if (e) e.hidden = state.view !== v; });
     document.body.classList.remove("nav-open");
     if (state.view !== "practice" && SK()) SK().leave();
@@ -398,13 +528,239 @@
       case "exam": renderExamHome(); break;
       case "vocab": if (window.FCEVocab) window.FCEVocab.render(); break;
       case "dictation": if (window.FCEDictation) window.FCEDictation.render(); break;
+      case "drill": renderDrill(state.arg); break;
+      case "review": renderReview(); break;
+      case "settings": renderSettings(state.arg); break;
     }
   }
-  function go(view) {
-    if (state.view !== view) { state.view = view; store.set(window.FCE_NS + "view", view); }
-    render();
+  function setView(view, arg) {
+    state.view = view; state.arg = arg || null;
+    store.set(window.FCE_NS + "view", view); store.set(window.FCE_NS + "viewArg", state.arg);
+  }
+  function scrollTop() {
     const main = document.querySelector(".content"); if (main) main.scrollTop = 0;
     window.scrollTo(0, 0);
+  }
+  /* go("home"), go("drill:reading"), go("test:t1"), go("settings:theme"), go("practice") … */
+  function go(target) {
+    const i = String(target).indexOf(":");
+    const view = i < 0 ? target : target.slice(0, i), arg = i < 0 ? null : target.slice(i + 1);
+    if (view === "test") {
+      if (!TESTS.some(t => t.id === arg)) return;
+      state.testId = arg; state.paper = "pick"; state.drill = null; state.partIdx = 0; state.focusQ = null; save();
+      setView("practice");
+    } else if (view === "practice") { state.drill = null; save(); setView("practice"); }
+    else setView(view, arg);
+    render(); scrollTop();
+  }
+
+  /* ---------- LUYỆN TẬP: theo kỹ năng → Part → bài (lấy từ các đề) ---------- */
+  const RU_DESC = {
+    "mc-cloze": "Chọn từ đúng (A–D) cho mỗi chỗ trống trong đoạn văn – collocation, cụm từ cố định, phrasal verb.",
+    "open-cloze": "Điền MỘT từ vào mỗi chỗ trống – chủ yếu từ ngữ pháp: giới từ, mạo từ, đại từ, liên từ, trợ động từ.",
+    "word-formation": "Biến đổi từ gốc in hoa thành dạng đúng: danh từ, tính từ, trạng từ, tiền tố phủ định, số nhiều…",
+    "transform": "Viết lại câu 2–5 từ với từ khoá cho sẵn, giữ nguyên nghĩa. Mỗi câu 2 điểm, có điểm từng phần.",
+    "mc-reading": "Đọc bài dài, chọn đáp án A–D – ý chính, chi tiết, thái độ/ý kiến tác giả, từ quy chiếu.",
+    "gapped": "Chọn câu A–G điền vào chỗ trống trong bài – chú ý từ nối, đại từ và mạch ý trước/sau.",
+    "matching": "Nối câu hỏi với đoạn văn/người A–D – đọc lướt (scan) tìm thông tin, cách diễn đạt tương đương."
+  };
+  const SKILL_PARTS = {
+    listening: {
+      1: ["Multiple choice – 8 đoạn ngắn", "8 đoạn hội thoại/độc thoại ngắn không liên quan nhau, mỗi đoạn 1 câu hỏi A–C.", "8 câu"],
+      2: ["Sentence completion", "Một người nói khoảng 3 phút; điền từ hoặc cụm từ ngắn nghe được vào 10 câu.", "10 câu"],
+      3: ["Multiple matching", "5 người nói về cùng một chủ đề; chọn ý A–H phù hợp với từng người (thừa 3 ý).", "5 câu"],
+      4: ["Multiple choice – phỏng vấn", "Một cuộc phỏng vấn/trò chuyện dài khoảng 3–4 phút, 7 câu hỏi A–C.", "7 câu"]
+    },
+    writing: {
+      1: ["Essay (bắt buộc)", "Viết bài luận 140–190 từ: dùng 2 ý cho sẵn và thêm 1 ý của bạn, nêu rõ quan điểm và lý do. Có bài mẫu tham khảo.", "140–190 từ"],
+      2: ["Chọn 1 trong 3 đề", "Article, email/letter, review hoặc report – 140–190 từ, đúng thể loại và giọng văn. Có gợi ý dàn ý.", "140–190 từ"]
+    },
+    speaking: {
+      1: ["Phỏng vấn", "Giám khảo hỏi về bản thân: sở thích, học tập, kế hoạch… Trả lời 2–3 câu, có lý do hoặc ví dụ.", "~2 phút"],
+      2: ["Nói về 2 bức ảnh", "Thí sinh A so sánh 2 ảnh trong 1 phút, thí sinh B trả lời câu hỏi ngắn; rồi đổi lượt với 2 ảnh khác.", "~4 phút"],
+      3: ["Thảo luận cùng bạn thi", "Bàn về 5 gợi ý trong 2 phút rồi thống nhất lựa chọn trong 1 phút.", "~4 phút"],
+      4: ["Thảo luận mở rộng", "Trả lời các câu hỏi rộng hơn liên quan đến chủ đề Part 3, nêu ý kiến và lý do.", "~4 phút"]
+    }
+  };
+  function skillParts(skill) {
+    const S = SKILLS[skill];
+    if (S.paper !== "ruoe") return Object.keys(SKILL_PARTS[skill]).map(Number);
+    const ns = new Set();
+    TESTS.forEach(t => t.parts.forEach(p => { if (p.section === S.section) ns.add(p.n); }));
+    return [...ns].sort((a, b) => a - b);
+  }
+  function setsFor(skill, n) {
+    const S = SKILLS[skill];
+    if (S.paper === "ruoe") return TESTS.filter(t => t.parts.some(p => p.n === n && p.section === S.section));
+    return TESTS.filter(t => SK() && SK().has(t.id, S.paper));
+  }
+  function partInfo(skill, n) {
+    const S = SKILLS[skill];
+    if (S.paper === "ruoe") {
+      const p = setsFor(skill, n).map(t => t.parts.find(x => x.n === n))[0];
+      return { title: (p.heading.split(": ")[1] || p.heading), desc: RU_DESC[p.type] || "", meta: `${p.questions.length} câu • ${p.points}đ/câu` };
+    }
+    const [title, desc, meta] = SKILL_PARTS[skill][n];
+    return { title, desc, meta };
+  }
+  function setStatus(skill, n, t) {
+    const S = SKILLS[skill];
+    if (S.paper !== "ruoe") return SK() ? SK().drillStatus(t.id, S.paper, n) : { cls: "todo", sub: "" };
+    const s = state.sessions["drill:" + t.id + ":" + n], p = t.parts.find(x => x.n === n);
+    if (!s) return { cls: "todo", sub: "Chưa làm" };
+    if (s.checked[n]) {
+      const sc = withSess(s, () => partScore(p)), pct = sc.pts / sc.max;
+      return { cls: pct >= 0.8 ? "ok" : pct >= 0.5 ? "mid" : "bad", sub: `${sc.correct}/${sc.total} đúng` };
+    }
+    const a = withSess(s, () => answeredCount(p));
+    return a ? { cls: "doing", sub: `Đang làm ${a}/${p.questions.length}` } : { cls: "todo", sub: "Chưa làm" };
+  }
+  const BADGE = { reading: "read", uoe: "uoe", listening: "lis", writing: "wri", speaking: "spk" };
+  function renderDrill(skill) {
+    const S = SKILLS[skill], objective = S.paper === "ruoe" || skill === "listening";
+    const nm = objective ? mistakeCount(skill) : 0;
+    const how = objective ? "Làm xong bấm <strong>Kiểm tra</strong> để xem đáp án và giải thích từng câu. Câu sai hoặc đúng một phần được lưu lại để ôn."
+      : skill === "writing" ? "Viết xong bấm <strong>🔍 Chấm sơ bộ</strong> để web nhận xét; có bài mẫu và gợi ý dàn ý."
+      : "Giám khảo (giọng máy) hỏi, bạn nói to. Bật ghi âm để nghe lại và để web chấm sơ bộ.";
+    document.getElementById("drillView").innerHTML = `<div class="page">
+      <div class="page-head"><div><h1>${S.ic} Luyện tập ${esc(S.name)}</h1><p class="muted">Chọn một Part rồi chọn bài (lấy từ các đề đã soạn). ${how}</p></div></div>
+      ${objective ? `<div class="review-banner ${nm ? "" : "none"}">${nm ? `<span>🔁 Bạn có <strong>${nm}</strong> câu sai hoặc đúng một phần trong ${esc(S.name)}.</span><button class="btn btn-primary btn-sm" data-review="${skill}">Ôn lại tất cả</button>` : `<span>✅ Chưa có câu sai nào cần ôn trong ${esc(S.name)}.</span>`}</div>` : ""}
+      ${skillParts(skill).map(n => {
+        const info = partInfo(skill, n), sets = setsFor(skill, n);
+        const done = sets.filter(t => ["ok", "mid", "bad", "done"].includes(setStatus(skill, n, t).cls)).length;
+        return `<section class="dr-part">
+          <div class="dr-head"><span class="badge ${BADGE[skill]}">PART ${n}</span><strong>${esc(info.title)}</strong><span class="muted">${esc(info.meta)} • đã làm ${done}/${sets.length} bài</span></div>
+          <p class="muted dr-desc">${esc(info.desc)}</p>
+          <div class="dr-sets">${sets.map(t => { const st = setStatus(skill, n, t); return `<button class="dr-set ${st.cls}" data-drill="${skill}|${t.id}|${n}"><span>${esc(shortLabel(t))}</span><small>${esc(st.sub)}</small></button>`; }).join("")}</div>
+        </section>`;
+      }).join("")}
+    </div>`;
+  }
+  function openDrill(d) {
+    const paper = SKILLS[d.skill].paper;
+    d.key = (d.review ? "review:" : "drill:") + (paper === "ruoe" ? "" : paper + ":") + d.testId + ":" + d.n;
+    if (d.review) { if (paper === "ruoe") delete state.sessions[d.key]; else if (SK()) SK().resetDrill(d.key); }
+    state.drill = d; state.focusQ = null; save();
+    setView("practice"); render(); scrollTop();
+    el.left.scrollTop = 0; el.right.scrollTop = 0;
+  }
+  function drillNextInfo() {
+    const d = state.drill; if (!d) return { label: "" };
+    if (d.review) return d.queue && d.queue.length ? { label: `Nhóm tiếp theo (còn ${d.queue.length}) →` } : { label: "Hoàn thành ôn tập ✓" };
+    const sets = setsFor(d.skill, d.n), i = sets.findIndex(t => t.id === d.testId);
+    return i >= 0 && i < sets.length - 1 ? { label: `Bài tiếp theo: ${shortLabel(sets[i + 1])} →`, next: sets[i + 1] } : { label: "Về danh sách ✓" };
+  }
+  function drillNext() {
+    const d = state.drill; if (!d) return;
+    if (d.review) {
+      if (d.queue && d.queue.length) { const [g, ...rest] = d.queue; openDrill(Object.assign({}, g, { review: true, queue: rest })); }
+      else { drillBack(); toast("Đã ôn xong! Câu làm đúng đã được gỡ khỏi danh sách."); }
+      return;
+    }
+    const info = drillNextInfo();
+    if (info.next) openDrill({ skill: d.skill, testId: info.next.id, n: d.n }); else drillBack();
+  }
+  function drillBack() {
+    const d = state.drill;
+    state.drill = null; save();
+    go(d && d.review ? "review" : "drill:" + (d ? d.skill : "reading"));
+  }
+  function startReview(skill) {
+    const groups = mistakeGroups(skill);
+    if (!groups.length) { toast("Không có câu nào cần ôn."); return; }
+    const [g, ...rest] = groups;
+    openDrill(Object.assign({}, g, { review: true, queue: rest }));
+  }
+
+  /* ---------- Ôn câu sai ---------- */
+  function renderReview() {
+    const all = mistakeGroups("all"), total = all.reduce((a, g) => a + g.only.length, 0);
+    const bySkill = ["reading", "uoe", "listening"].map(k => [k, all.filter(g => g.skill === k)]).filter(([, gs]) => gs.length);
+    document.getElementById("reviewView").innerHTML = `<div class="page">
+      <div class="page-head"><div><h1>🔁 Ôn câu sai</h1><p class="muted">Các câu bạn đã làm sai hoặc đúng một phần (trong Luyện tập, Luyện đề và Thi thử) của Reading, Use of English và Listening. Khi ôn, câu nào làm đúng sẽ được gỡ khỏi danh sách. Writing và Speaking không có đáp án đúng/sai nên không có ở đây.</p></div>
+        ${total ? `<div class="ed-row"><button class="btn btn-primary" data-review="all">Ôn tất cả (${total} câu)</button><button class="btn btn-ghost" data-review-clear>Xoá danh sách</button></div>` : ""}</div>
+      ${total ? bySkill.map(([k, gs]) => `<section class="dr-part">
+          <div class="dr-head"><span class="badge ${BADGE[k]}">${esc(SKILLS[k].name.toUpperCase())}</span><strong>${gs.reduce((a, g) => a + g.only.length, 0)} câu</strong>
+            <button class="btn btn-ghost btn-sm" data-review="${k}">Ôn ${esc(SKILLS[k].name)}</button></div>
+          ${gs.map(g => { const t = TESTS.find(x => x.id === g.testId); return `<div class="rv-row"><span><strong>${esc(shortLabel(t))} • Part ${g.n}</strong> <span class="muted">– câu ${g.only.join(", ")}</span><br><span class="muted">${g.bad ? g.bad + " câu sai" : ""}${g.bad && g.half ? ", " : ""}${g.half ? g.half + " câu đúng một phần" : ""}</span></span>
+            <button class="btn btn-primary btn-sm" data-review-one="${g.skill}|${g.testId}|${g.n}">Ôn</button></div>`; }).join("")}
+        </section>`).join("")
+      : `<div class="empty">🎉 Không có câu nào cần ôn. Hãy luyện thêm ở mục <button class="link" data-go="drill:reading">Luyện tập</button>.</div>`}
+    </div>`;
+  }
+
+  /* ---------- LUYỆN ĐỀ: chọn kỹ năng của một đề ---------- */
+  function renderPick() {
+    const t = test(), s = state.sessions[t.id], sk = SK(), sc = latestScores(t.id), g = sc.overall != null ? gradeOf(sc.overall) : null;
+    const ruoeInfo = sec => {
+      const parts = t.parts.filter(p => p.section === sec);
+      const nq = parts.reduce((a, p) => a + p.questions.length, 0), max = parts.reduce((a, p) => a + p.questions.length * p.points, 0);
+      let prog = "Chưa làm";
+      if (s) {
+        const done = withSess(s, () => parts.reduce((a, p) => a + answeredCount(p), 0));
+        const chk = withSess(s, () => parts.filter(isChecked).map(partScore));
+        if (chk.length) prog = `Đã kiểm tra ${chk.length}/${parts.length} part • ${chk.reduce((a, x) => a + x.pts, 0)}/${chk.reduce((a, x) => a + x.max, 0)}đ`;
+        else if (done) prog = `Đã làm ${done}/${nq} câu`;
+      }
+      return { meta: `Part ${parts.map(p => p.n).join(", ")} • ${nq} câu • ${max} điểm`, prog };
+    };
+    const skInfo = paper => {
+      const st = sk && sk.status(t.id, paper);
+      return st ? (st.submitted ? "Đã nộp bài" : st.running ? "Đang thi thử" : "Đang làm") : "Chưa làm";
+    };
+    const cards = [
+      ["reading", ruoeInfo("READING"), sc.reading, true],
+      ["uoe", ruoeInfo("UOE"), sc.uoe, true],
+      ["listening", { meta: "4 part • 30 câu • ~40 phút", prog: skInfo("listening") }, sc.listening, sk && sk.has(t.id, "listening")],
+      ["writing", { meta: "2 bài • 140–190 từ/bài • 80 phút", prog: skInfo("writing") }, sc.writing, sk && sk.has(t.id, "writing")],
+      ["speaking", { meta: "4 part • ~14 phút", prog: skInfo("speaking") }, sc.speaking, sk && sk.has(t.id, "speaking")]
+    ];
+    $("#pickPane").innerHTML = `<div class="pick-wrap">
+      <div class="pick-head"><div><h2>${esc(t.label)} – chọn kỹ năng để luyện</h2><p class="muted">Luyện từng kỹ năng của đề, kiểm tra từng Part và xem giải thích. Muốn làm như thi thật (tính giờ, chỉ xem đáp án sau khi nộp) hãy vào <button class="link" data-go="exam">Thi thử</button>.</p></div>
+        <div class="pick-overall ${g ? g.cls : ""}">${g ? `Điểm tổng gần nhất<strong>${fmtScale(sc.overall)}</strong><span>${esc(g.text)}</span>` : `<span class="muted">Hoàn thành đủ 5 kỹ năng để có điểm tổng.</span>`}</div></div>
+      <div class="pick-grid">${cards.map(([k, info, scale, has]) => { const S = SKILLS[k]; return `<button class="pick-card" data-pick="${k}" ${has ? "" : "disabled"}>
+          <span class="pk-ic">${S.ic}</span><span class="pk-name">${esc(S.name)}</span>
+          <span class="muted pk-meta">${esc(info.meta)}</span>
+          <span class="pk-prog">${has ? esc(info.prog) : "Chưa có"}</span>
+          ${scale != null ? `<span class="pk-scale">Cambridge ${fmtScale(scale)}</span>` : ""}
+          <span class="pk-go">${has ? "Luyện " + esc(S.name) + " →" : ""}</span></button>`; }).join("")}</div>
+    </div>`;
+  }
+  function pickSkill(k) {
+    const t = test(), S = SKILLS[k];
+    state.paper = S.paper;
+    if (S.paper === "ruoe") { const i = t.parts.findIndex(p => p.section === S.section); state.partIdx = i < 0 ? 0 : i; state.focusQ = null; }
+    save(); render(); scrollTop();
+    el.left.scrollTop = 0; el.right.scrollTop = 0;
+  }
+
+  /* ---------- CÀI ĐẶT ---------- */
+  const THEME_KEY = "fce.theme";
+  function getTheme() { try { return localStorage.getItem(THEME_KEY) || "auto"; } catch (e) { return "auto"; } }
+  function setTheme(v) {
+    try { localStorage.setItem(THEME_KEY, v); } catch (e) { /* bỏ qua */ }
+    if (v === "light" || v === "dark") document.documentElement.dataset.theme = v;
+    else delete document.documentElement.dataset.theme;
+  }
+  function renderSettings(arg) {
+    const th = getTheme();
+    const root = document.getElementById("settingsView");
+    root.innerHTML = `<div class="page">
+      <div class="page-head"><div><h1>⚙️ Cài đặt</h1><p class="muted">Áp dụng cho toàn bộ web trên trình duyệt này.</p></div></div>
+      <section class="set-card" id="setVoice">
+        <h2>🔊 Giọng đọc</h2>
+        <p class="muted">Dùng cho bài nghe Listening, giám khảo Speaking, phát âm từ vựng và Dictation. <strong>Người dẫn</strong> là giọng chính (cũng dùng cho Từ vựng và Dictation); các giọng nam/nữ dùng cho nhân vật trong bài nghe.</p>
+        <div id="voiceMount"></div>
+      </section>
+      <section class="set-card" id="setTheme">
+        <h2>🌓 Giao diện</h2>
+        <div class="theme-opts">${[["light", "☀️", "Sáng", "Nền trắng, dễ đọc ban ngày"], ["dark", "🌙", "Tối", "Nền tối, đỡ mỏi mắt buổi tối"], ["auto", "🖥️", "Theo hệ thống", "Tự đổi theo cài đặt sáng/tối của máy"]]
+          .map(([v, ic, n, d]) => `<button class="theme-opt ${th === v ? "active" : ""}" data-theme-set="${v}" aria-pressed="${th === v}"><span class="th-ic">${ic}</span><strong>${n}</strong><span class="muted">${d}</span></button>`).join("")}</div>
+      </section>
+    </div>`;
+    const m = document.getElementById("voiceMount");
+    if (SK() && SK().mountVoices) SK().mountVoices(m); else m.innerHTML = `<p class="muted">Trình duyệt này không hỗ trợ đọc văn bản.</p>`;
+    if (arg === "theme") { const x = document.getElementById("setTheme"); if (x) x.scrollIntoView({ block: "start" }); }
   }
 
   /* ---------- Trang tổng quan ---------- */
@@ -419,7 +775,8 @@
     const cards = [
       ["vocab", "📚", "Học từ vựng theo chủ đề", `${vs.known}/${vs.total} từ đã thuộc`],
       ["dictation", "🎧", "Luyện Dictation", `${ds.done}/${ds.total} bài đã luyện`],
-      ["practice", "📝", "Practice đề", `${TESTS.length} đề • chấm từng Part`],
+      ["drill:reading", "🎯", "Luyện tập theo Part", "5 kỹ năng • có giải thích đáp án"],
+      ["test:" + TESTS[0].id, "📝", "Luyện đề", `${TESTS.length} đề • chọn kỹ năng để luyện`],
       ["exam", "⏱️", "Thi thử", "Tính giờ như thi thật"]
     ];
     document.getElementById("homeView").innerHTML = `<div class="page">
@@ -433,7 +790,7 @@
       <div class="feature-grid">${cards.map(([v, ic, t, d]) => `<button class="feature" data-go="${v}"><span class="f-ic">${ic}</span><span class="f-t">${t}</span><span class="f-d muted">${d}</span></button>`).join("")}</div>
       <h2 class="sec-title">Bài làm gần đây</h2>
       ${h.length ? h.slice(0, 4).map(r => `<div class="h-item compact"><div><div class="t">${esc(r.testLabel)}<span class="mode-tag ${r.mode}">${r.mode === "exam" ? "THI THỬ" : "LUYỆN TẬP"}</span></div><div class="meta">${new Date(r.date).toLocaleString("vi-VN")}</div></div><div class="sc">${r.pts}/${r.max}</div></div>`).join("")
-        : `<div class="empty">Chưa có bài làm nào. Bắt đầu với <button class="link" data-go="practice">Practice đề</button>.</div>`}
+        : `<div class="empty">Chưa có bài làm nào. Bắt đầu với <button class="link" data-go="drill:reading">Luyện tập</button> hoặc <button class="link" data-go="test:${TESTS[0].id}">Luyện đề</button>.</div>`}
     </div>`;
   }
 
@@ -501,8 +858,30 @@
     toast("Bắt đầu tính giờ " + t.examMinutes + " phút. Chúc bạn làm bài tốt!");
   });
   document.addEventListener("click", e => {
-    const g = e.target.closest("[data-go]"); if (!g) return;
-    e.preventDefault(); go(g.dataset.go);
+    const g = e.target.closest("[data-go]");
+    if (g) { e.preventDefault(); go(g.dataset.go); return; }
+    const dr = e.target.closest("[data-drill]");
+    if (dr) { const [skill, testId, n] = dr.dataset.drill.split("|"); openDrill({ skill, testId, n: +n }); return; }
+    const rv = e.target.closest("[data-review]");
+    if (rv) { startReview(rv.dataset.review); return; }
+    const ro = e.target.closest("[data-review-one]");
+    if (ro) {
+      const [skill, testId, n] = ro.dataset.reviewOne.split("|");
+      const gr = mistakeGroups(skill).find(x => x.testId === testId && x.n === +n);
+      if (gr) openDrill(Object.assign({}, gr, { review: true, queue: [] }));
+      return;
+    }
+    if (e.target.closest("[data-review-clear]")) {
+      if (!confirm("Xoá toàn bộ danh sách câu sai cần ôn?")) return;
+      mistakes = {}; store.set(MKEY, mistakes); render(); return;
+    }
+    if (e.target.closest("[data-drill-back]")) { drillBack(); return; }
+    if (e.target.closest("[data-drill-next]")) { drillNext(); return; }
+    if (e.target.closest("[data-pick-back]")) { state.paper = "pick"; save(); render(); scrollTop(); return; }
+    const pk = e.target.closest("[data-pick]");
+    if (pk && !pk.disabled) { pickSkill(pk.dataset.pick); return; }
+    const th = e.target.closest("[data-theme-set]");
+    if (th) { setTheme(th.dataset.themeSet); renderSettings(null); }
   });
   document.getElementById("navToggle").addEventListener("click", () => document.body.classList.toggle("nav-open"));
   document.getElementById("navScrim").addEventListener("click", () => document.body.classList.remove("nav-open"));
@@ -533,12 +912,6 @@
     renderPartTabs();
   }
 
-  el.testTabs.addEventListener("click", e => {
-    if (e.target.closest("[data-goto-editor]")) { state.view = "editor"; render(); if (window.FCEEditor) window.FCEEditor.newTest(); return; }
-    const b = e.target.closest("[data-test]"); if (!b) return;
-    state.testId = b.dataset.test; state.partIdx = 0; state.focusQ = null; save(); render();
-    el.left.scrollTop = 0; el.right.scrollTop = 0;
-  });
   el.partTabs.addEventListener("click", e => {
     const b = e.target.closest("[data-part]"); if (!b) return;
     goPart(Number(b.dataset.part));
@@ -558,6 +931,7 @@
     const nav = e.target.closest("[data-nav]");
     if (nav) { goPart(state.partIdx + Number(nav.dataset.nav)); return; }
     if (e.target.closest('[data-action="submit"]')) { submitAll(); return; }
+    if (e.target.closest('[data-action="check"]')) { checkPart(); return; }
     const o = e.target.closest(".opt[data-q]");
     if (o && !o.disabled) {
       const n = Number(o.dataset.q), p = part();
@@ -610,17 +984,19 @@
     toast(mode === "exam" ? "Bắt đầu tính giờ. Chúc bạn làm bài tốt!" : "Đã chuyển sang chế độ Luyện tập");
   });
 
-  el.checkBtn.addEventListener("click", () => {
+  function checkPart() {
     const p = part(), s = sess();
     if (isChecked(p) || s.mode === "exam") return;
     const missing = p.questions.length - answeredCount(p);
-    if (missing > 0 && !confirm(`Còn ${missing} câu chưa trả lời ở Part ${p.n}. Vẫn kiểm tra?`)) return;
+    if (missing > 0 && !confirm(`Còn ${missing} câu chưa trả lời${state.drill ? "" : " ở Part " + p.n}. Vẫn kiểm tra?`)) return;
     s.checked[p.n] = true; save();
+    recordPart(test().id, p);
     const sc = partScore(p);
-    renderToolbar(); renderPartTabs(); renderLeft(); renderRight();
+    render();
     el.right.scrollTop = 0;
-    toast(`Part ${p.n}: ${sc.correct}/${sc.total} câu đúng`);
-  });
+    toast(`${state.drill ? "" : "Part " + p.n + ": "}${sc.correct}/${sc.total} câu đúng${sc.partial ? ", " + sc.partial + " câu đúng một phần" : ""}`);
+  }
+  el.checkBtn.addEventListener("click", checkPart);
 
   el.submitBtn.addEventListener("click", () => submitAll());
   el.editBtn.addEventListener("click", () => { state.view = "editor"; render(); if (window.FCEEditor) window.FCEEditor.edit(state.testId); });
@@ -630,7 +1006,7 @@
     resetTest(s.mode);
   });
   function resetTest(mode) {
-    state.sessions[state.testId] = newSession(mode);
+    state.sessions[sessKey()] = newSession(mode);
     state.partIdx = 0; state.focusQ = null; save(); render();
     el.left.scrollTop = 0; el.right.scrollTop = 0;
   }
@@ -644,6 +1020,7 @@
       if (!confirm(msg)) return;
     }
     s.submitted = true; s.finishedAt = Date.now();
+    t.parts.forEach(p => recordPart(t.id, p));
     const parts = t.parts.map(partScore);
     const entry = {
       id: Date.now(), testId: t.id, testLabel: t.label, mode: s.mode, date: s.finishedAt,
@@ -760,13 +1137,16 @@
     builtinIds: BUILTIN.map(t => t.id),
     reload(openId) {
       loadTests();
-      if (openId) { delete state.sessions[openId]; state.testId = openId; state.partIdx = 0; state.focusQ = null; state.view = "practice"; }
+      if (openId) { delete state.sessions[openId]; state.testId = openId; state.partIdx = 0; state.focusQ = null; state.drill = null; state.paper = "ruoe"; setView("practice"); }
       if (!TESTS.some(t => t.id === state.testId)) { state.testId = TESTS[0].id; state.partIdx = 0; }
       save(); render();
     },
     forget(id) { delete state.sessions[id]; save(); },
     go,
     toast,
+    recordMistakes,
+    rerender() { if (state.view === "practice") render(); },
+    refreshNav() { const a = document.querySelector("#sideNav .active"); renderNav(a ? a.dataset.go : ""); },
     // cho skills.js
     scale: toScale, gradeOf, fmtScale,
     addHistory(entry) {
