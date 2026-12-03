@@ -1,0 +1,48 @@
+# FCE Practice AI
+
+Web luyện thi Cambridge B2 First (Reading & Use of English): học từ vựng theo chủ đề, luyện dictation, practice đề, thi thử, lịch sử làm bài, công cụ nhập đề.
+
+Web là các file HTML/CSS/JS tĩnh, chạy miễn phí trên **GitHub Pages**. Tài khoản và tiến độ học lưu trên trình duyệt của từng học viên (đổi máy: menu tài khoản → *Xuất / Nhập tiến độ*).
+
+## Cập nhật web (mỗi lần sửa)
+
+1. Sửa file trong thư mục này (hoặc nhờ Claude sửa).
+2. Mở **GitHub Desktop** → ô *Summary* ở góc dưới trái ghi ngắn gọn đã sửa gì → bấm **Commit to main**.
+3. Bấm **Push origin** ở thanh trên cùng.
+
+Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ cần tải lại trang (có thể mất tới 10 phút do trình duyệt lưu bản cũ).
+
+## Cài đặt lần đầu (chỉ làm một lần)
+
+1. GitHub Desktop → **File → Add Local Repository…** → chọn thư mục này → bấm *create a repository* nếu được hỏi → **Create Repository**.
+2. Bấm **Publish repository** → bỏ chọn *Keep this code private* (GitHub Pages miễn phí cần repo công khai) → **Publish Repository**.
+3. Trên github.com, mở repo → **Settings → Pages** → *Source*: **Deploy from a branch** → Branch **main**, thư mục **/ (root)** → **Save**.
+4. Sau 1–2 phút web có ở `https://<tên-github>.github.io/english-practice/`.
+
+## Các file
+
+| File | Nội dung |
+|---|---|
+| `index.html`, `styles.css` | Giao diện |
+| `auth.js` | Đăng nhập, menu tài khoản, xuất/nhập tiến độ |
+| `app.js` | Practice đề, thi thử, chấm điểm, lịch sử |
+| `data.js` | Đề 1–3 |
+| `de/de4.js` … `de/de8.js` | Đề 4–8 (mỗi đề một file) |
+| `vocab-data.js`, `vocab.js` | Từ vựng theo chủ đề |
+| `dictation-data.js`, `dictation.js` | Luyện dictation |
+| `editor.js` | Công cụ nhập đề |
+| `sync.js` | Đồng bộ tiến độ lên server PHP (không dùng trên GitHub Pages) |
+
+Thêm một đề mới thành file riêng: tạo `de/de9.js` (chép cấu trúc từ `de/de8.js`), rồi thêm `"de/de9.js"` vào danh sách `MODULES` trong `auth.js`.
+
+## Chấm điểm
+
+- Điểm mỗi câu: Part 1, 2, 3, 7 = 1 điểm; Part 4, 5, 6 = 2 điểm (tổng 70).
+- Part 4 đúng một trong hai phần (`marks: "phần 1 | phần 2"`) được 1 điểm.
+- Reading = Part 1, 5, 6, 7 (42 điểm); Use of English = Part 2, 3, 4 (28 điểm); quy đổi sang Cambridge English Scale theo bảng của Cambridge cho đề luyện tập B2 First.
+
+## Xem thử trên máy
+
+Mở Terminal trong thư mục này và chạy `ruby -run -e httpd . -p 8000`, rồi vào http://localhost:8000/.
+
+Lưu ý: repo công khai nên ai cũng xem được mã nguồn, kể cả đáp án các đề.
