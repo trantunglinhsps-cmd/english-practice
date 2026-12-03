@@ -10,6 +10,8 @@ Web là các file HTML/CSS/JS tĩnh, chạy miễn phí trên **GitHub Pages**. 
 2. Mở **GitHub Desktop** → ô *Summary* ở góc dưới trái ghi ngắn gọn đã sửa gì → bấm **Commit to main**.
 3. Bấm **Push origin** ở thanh trên cùng.
 
+Khi sửa file .js/.css, tăng mã phiên bản `VER` trong `auth.js` và `?v=` trong `index.html` (Claude tự làm khi sửa giúp) để trình duyệt của học viên tải bản mới ngay.
+
 Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ cần tải lại trang (có thể mất tới 10 phút do trình duyệt lưu bản cũ).
 
 ## Cài đặt lần đầu (chỉ làm một lần)

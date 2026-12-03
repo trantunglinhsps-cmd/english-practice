@@ -367,6 +367,7 @@ body.booting > * { visibility: hidden; }
 .pw-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: var(--bg-soft); border-radius: 7px; padding: 5px 9px; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
 .auth-hint { font-size: 13px; margin: -4px 0 0; }
 .auth-error { background: var(--danger-soft); color: var(--danger); padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; }
+.auth-info { background: var(--success-soft); color: var(--success); padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; }
 .auth-mode { font-size: 12.5px; margin: 0; line-height: 1.5; }
 
 /* ---------- Trang chung ---------- */
@@ -496,7 +497,11 @@ body.booting > * { visibility: hidden; }
 .sk-note { font-size: 13px; }
 .badge.lis { background: #dcfce7; color: #166534; }
 .badge.spk { background: #ffedd5; color: #9a3412; }
-.sk-player { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--border); margin: 10px 0; }
+.sk-player { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--border); margin: 10px 0; }
+.sk-pl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sk-seek { flex: 1; min-width: 140px; accent-color: var(--primary); cursor: pointer; }
+.sk-seek:disabled { cursor: not-allowed; opacity: .6; }
+.sk-time { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); min-width: 92px; text-align: right; }
 .sk-player.on { border-color: var(--primary); }
 .sk-player select { border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; background: var(--surface); color: var(--text); }
 .qcard .ctx { margin: 0 0 4px; font-style: italic; }

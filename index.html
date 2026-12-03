@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261203c">
 </head>
 <body class="booting">
   <!-- ===== Đăng nhập ===== -->
@@ -40,9 +40,12 @@
         </label>
         <p class="auth-hint muted" id="authHint" hidden>Tên đăng nhập 3–30 ký tự (chữ không dấu, số, dấu . _ -). Mật khẩu ít nhất 8 ký tự.</p>
         <div class="auth-error" id="authError" role="alert" hidden></div>
+        <div class="auth-info" id="authInfo" role="status" hidden></div>
         <button class="btn btn-primary full" id="authSubmit" type="submit">Đăng nhập</button>
       </form>
       <p class="auth-mode muted" id="authMode"></p>
+      <button type="button" class="btn btn-ghost full" id="restoreBtn" hidden>⬆️ Khôi phục tài khoản từ file tiến độ</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
     </div>
   </section>
 
@@ -155,6 +158,6 @@
   <div class="toast" id="toast" hidden></div>
 
   <!-- auth.js kiểm tra đăng nhập, sau đó mới nạp các module còn lại -->
-  <script src="auth.js"></script>
+  <script src="auth.js?v=20261203c"></script>
 </body>
 </html>
