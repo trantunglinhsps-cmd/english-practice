@@ -1,6 +1,6 @@
 # FCE Practice AI
 
-Web luyện thi Cambridge B2 First (Reading & Use of English): học từ vựng theo chủ đề, luyện dictation, practice đề, thi thử, lịch sử làm bài, công cụ nhập đề.
+Web luyện thi Cambridge B2 First đủ 5 kỹ năng (Reading, Use of English, Listening, Writing, Speaking): học từ vựng theo chủ đề, luyện dictation, practice đề, thi thử, lịch sử làm bài, công cụ nhập đề.
 
 Web là các file HTML/CSS/JS tĩnh, chạy miễn phí trên **GitHub Pages**. Tài khoản và tiến độ học lưu trên trình duyệt của từng học viên (đổi máy: menu tài khoản → *Xuất / Nhập tiến độ*).
 
@@ -26,6 +26,8 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `index.html`, `styles.css` | Giao diện |
 | `auth.js` | Đăng nhập, menu tài khoản, xuất/nhập tiến độ |
 | `app.js` | Practice đề, thi thử, chấm điểm, lịch sử |
+| `skills.js` | Bài Listening, Writing, Speaking (giọng đọc của trình duyệt, ghi âm, tự chấm) |
+| `de/skills-t1.js` … `de/skills-t8.js` | Nội dung Listening/Writing/Speaking của Đề 1–8 |
 | `data.js` | Đề 1–3 |
 | `de/de4.js` … `de/de8.js` | Đề 4–8 (mỗi đề một file) |
 | `vocab-data.js`, `vocab.js` | Từ vựng theo chủ đề |
@@ -40,6 +42,12 @@ Thêm một đề mới thành file riêng: tạo `de/de9.js` (chép cấu trúc
 - Điểm mỗi câu: Part 1, 2, 3, 7 = 1 điểm; Part 4, 5, 6 = 2 điểm (tổng 70).
 - Part 4 đúng một trong hai phần (`marks: "phần 1 | phần 2"`) được 1 điểm.
 - Reading = Part 1, 5, 6, 7 (42 điểm); Use of English = Part 2, 3, 4 (28 điểm); quy đổi sang Cambridge English Scale theo bảng của Cambridge cho đề luyện tập B2 First.
+- Listening: 30 câu, mỗi câu 1 điểm (tối đa 30).
+- Writing: 2 bài × 4 tiêu chí × 0–5 điểm (tối đa 40), học viên/giáo viên tự chấm.
+- Speaking: 5 tiêu chí (Global Achievement tính ×4, các tiêu chí khác ×2), tối đa 60, tự chấm.
+- Điểm tổng = trung bình điểm Cambridge của 5 kỹ năng; Grade A ≥ 180, B 173–179, C 160–172.
+
+Thêm Listening/Writing/Speaking cho đề khác: tạo `de/skills-t9.js` (chép cấu trúc từ `de/skills-t8.js`, đổi `.t8` thành `.t9`), rồi thêm vào `MODULES` trong `auth.js` trước `"skills.js"`.
 
 ## Xem thử trên máy
 

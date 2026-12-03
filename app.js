@@ -23,6 +23,7 @@
   const state = {
     testId: TESTS.some(t => t.id === ui.testId) ? ui.testId : TESTS[0].id,
     partIdx: ui.partIdx || 0,
+    paper: ["ruoe", "listening", "writing", "speaking"].includes(ui.paper) ? ui.paper : "ruoe",
     view: store.get(window.FCE_NS + "view", "home"),
     focusQ: null,
     sessions: store.get(window.FCE_NS + "sessions", {}),
@@ -53,7 +54,7 @@
   }
   function save() {
     store.set(window.FCE_NS + "sessions", state.sessions);
-    store.set(window.FCE_NS + "ui", { testId: state.testId, partIdx: state.partIdx });
+    store.set(window.FCE_NS + "ui", { testId: state.testId, partIdx: state.partIdx, paper: state.paper });
   }
 
   /* ---------- Chấm điểm ---------- */
@@ -115,7 +116,10 @@
      khi hiển thị ghi "dưới 122" vì Cambridge không báo điểm thấp hơn). */
   const SCALE = {
     READING: { max: 42, pts: [[10, 122], [16, 140], [24, 160], [37, 180], [42, 190]] },
-    UOE: { max: 28, pts: [[7, 122], [11, 140], [18, 160], [24, 180], [28, 190]] }
+    UOE: { max: 28, pts: [[7, 122], [11, 140], [18, 160], [24, 180], [28, 190]] },
+    WRITING: { max: 40, pts: [[10, 122], [16, 140], [24, 160], [34, 180], [40, 190]] },
+    LISTENING: { max: 30, pts: [[8, 122], [12, 140], [18, 160], [27, 180], [30, 190]] },
+    SPEAKING: { max: 60, pts: [[14, 122], [24, 140], [36, 160], [54, 180], [60, 190]] }
   };
   function toScale(section, raw) {
     const t = SCALE[section].pts;
@@ -356,8 +360,26 @@
     el.right.scrollTop = scrollTop;
   }
 
+  /* ---------- Chọn bài thi: Reading & UoE / Listening / Writing / Speaking ---------- */
+  const PAPER_LIST = [["ruoe", "📖", "Reading & Use of English"], ["listening", "🎧", "Listening"], ["writing", "✍️", "Writing"], ["speaking", "🗣️", "Speaking"]];
+  const SK = () => window.FCESkills;
+  function renderPaperTabs() {
+    $("#paperTabs").innerHTML = PAPER_LIST.map(([id, ic, name]) => {
+      const has = id === "ruoe" || (SK() && SK().has(state.testId, id));
+      return `<button class="paper-tab ${state.paper === id ? "active" : ""} ${has ? "" : "missing"}" data-paper="${id}">${ic} ${name}${has ? "" : ' <span class="muted">(chưa có)</span>'}</button>`;
+    }).join("");
+  }
+  $("#paperTabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-paper]"); if (!b) return;
+    state.paper = b.dataset.paper; save(); renderPractice();
+  });
   function renderPractice() {
-    renderTestTabs(); renderToolbar(); renderPartTabs(); renderLeft(); renderRight();
+    renderTestTabs(); renderPaperTabs();
+    const ruoe = state.paper === "ruoe" || !SK();
+    $("#ruoeTools").hidden = !ruoe; el.partTabs.hidden = !ruoe; $("#ruoeWorkspace").hidden = !ruoe;
+    $("#skillPane").hidden = ruoe;
+    if (ruoe) { if (SK()) SK().leave(); renderToolbar(); renderPartTabs(); renderLeft(); renderRight(); }
+    else SK().render($("#skillPane"), state.testId, state.paper);
   }
   const VIEWS = ["home", "vocab", "dictation", "practice", "exam", "history", "editor"];
   function render() {
@@ -367,6 +389,7 @@
     document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.go === active));
     VIEWS.forEach(v => { const e = document.getElementById(v + "View"); if (e) e.hidden = state.view !== v; });
     document.body.classList.remove("nav-open");
+    if (state.view !== "practice" && SK()) SK().leave();
     switch (state.view) {
       case "practice": renderPractice(); break;
       case "history": renderHistory(); break;
@@ -415,27 +438,61 @@
   }
 
   /* ---------- Trang thi thử ---------- */
+  /* Điểm mới nhất của từng kỹ năng cho một đề (lấy từ lịch sử) → điểm tổng 5 kỹ năng */
+  function latestScores(testId) {
+    const out = {};
+    for (const r of state.history) {
+      if (r.testId !== testId) continue;
+      if (!r.paper) {
+        if (out.reading == null && r.sec && r.sec.standard) { out.reading = r.sec.reading.scale; out.uoe = r.sec.uoe.scale; }
+      } else if (out[r.paper] == null && r.scale != null) out[r.paper] = r.scale;
+    }
+    const keys = ["reading", "uoe", "writing", "listening", "speaking"];
+    if (keys.every(k => out[k] != null)) out.overall = Math.round(keys.reduce((a, k) => a + out[k], 0) / 5);
+    return out;
+  }
   function renderExamHome() {
+    const sk = SK();
+    const cell = (label, v) => `<span class="sc-cell ${v == null ? "none" : ""}"><span>${label}</span><strong>${v == null ? "–" : fmtScale(v)}</strong></span>`;
     document.getElementById("examView").innerHTML = `<div class="page">
-      <div class="page-head"><div><h1>Thi thử</h1><p class="muted">Làm đề trong thời gian giới hạn, đáp án và giải thích chỉ hiện sau khi nộp bài. Hết giờ, bài sẽ được nộp tự động.</p></div></div>
+      <div class="page-head"><div><h1>Thi thử</h1><p class="muted">Bài thi B2 First gồm 4 bài thi, 5 kỹ năng: Reading &amp; Use of English (75 phút), Writing (80 phút), Listening (~40 phút), Speaking (~14 phút). Làm từng bài trong thời gian giới hạn; đáp án chỉ hiện sau khi nộp. Khi đủ điểm cả 5 kỹ năng, web tính điểm tổng theo thang Cambridge.</p></div></div>
       <div class="exam-grid">${TESTS.map(t => {
         const s = state.sessions[t.id];
         const running = s && s.mode === "exam" && !s.submitted && s.endsAt > Date.now();
         const nq = t.parts.reduce((a, p) => a + p.questions.length, 0);
+        const sc = latestScores(t.id), g = sc.overall != null ? gradeOf(sc.overall) : null;
+        const skRow = (paper, ic, name, info) => {
+          if (!sk || !sk.has(t.id, paper)) return `<div class="paper-row missing"><span>${ic} ${name}</span><span class="muted">chưa có</span></div>`;
+          const st = sk.status(t.id, paper);
+          const run = st && st.running;
+          return `<div class="paper-row"><span>${ic} ${name} <span class="muted">${info}</span>${run ? ` <span class="run-tag">Đang thi${st.left != null ? " – còn " + fmtTime(st.left) : ""}</span>` : ""}</span>
+            <span>${run ? `<button class="btn btn-primary btn-sm" data-sk-resume="${t.id}:${paper}">Tiếp tục</button>` : ""}<button class="btn ${run ? "btn-ghost" : "btn-primary"} btn-sm" data-sk-start="${t.id}:${paper}">${run ? "Thi lại" : "Bắt đầu"}</button></span></div>`;
+        };
         return `<div class="exam-card">
           <div class="t">${esc(t.label)}</div>
-          <div class="muted">${t.parts.length} Part • ${nq} câu • <strong>${t.examMinutes} phút</strong></div>
-          ${running ? `<div class="run-tag">Đang thi – còn ${fmtTime((s.endsAt - Date.now()) / 1000)}</div>` : ""}
-          <div class="ed-row">${running ? `<button class="btn btn-primary" data-exam-resume="${t.id}">Tiếp tục làm bài</button>` : ""}
-          <button class="btn ${running ? "btn-ghost" : "btn-primary"}" data-exam-start="${t.id}">${running ? "Thi lại từ đầu" : "Bắt đầu thi"}</button></div>
+          <div class="paper-row"><span>📖 Reading &amp; Use of English <span class="muted">${nq} câu • ${t.examMinutes}p</span>${running ? ` <span class="run-tag">Đang thi – còn ${fmtTime((s.endsAt - Date.now()) / 1000)}</span>` : ""}</span>
+            <span>${running ? `<button class="btn btn-primary btn-sm" data-exam-resume="${t.id}">Tiếp tục</button>` : ""}<button class="btn ${running ? "btn-ghost" : "btn-primary"} btn-sm" data-exam-start="${t.id}">${running ? "Thi lại" : "Bắt đầu"}</button></span></div>
+          ${skRow("listening", "🎧", "Listening", "30 câu • 40p")}
+          ${skRow("writing", "✍️", "Writing", "2 bài • 80p")}
+          ${skRow("speaking", "🗣️", "Speaking", "4 phần • 14p")}
+          <div class="sc-grid">${cell("Reading", sc.reading)}${cell("UoE", sc.uoe)}${cell("Writing", sc.writing)}${cell("Listening", sc.listening)}${cell("Speaking", sc.speaking)}</div>
+          <div class="overall ${g ? g.cls : ""}">${g ? `Điểm tổng: <strong>${fmtScale(sc.overall)}</strong> – ${esc(g.text)}` : `<span class="muted">Hoàn thành đủ 5 kỹ năng để xem điểm tổng.</span>`}</div>
         </div>`;
       }).join("")}</div>
     </div>`;
   }
   document.getElementById("examView").addEventListener("click", e => {
     const st = e.target.closest("[data-exam-start]"), rs = e.target.closest("[data-exam-resume]");
-    if (rs) { state.testId = rs.dataset.examResume; state.partIdx = 0; save(); go("practice"); return; }
+    const sks = e.target.closest("[data-sk-start]"), skr = e.target.closest("[data-sk-resume]");
+    if (sks || skr) {
+      const [id, paper] = (sks || skr).dataset[sks ? "skStart" : "skResume"].split(":");
+      if (sks && !SK().startExam(id, paper)) return;
+      state.testId = id; state.paper = paper; save(); go("practice");
+      return;
+    }
+    if (rs) { state.testId = rs.dataset.examResume; state.partIdx = 0; state.paper = "ruoe"; save(); go("practice"); return; }
     if (!st) return;
+    state.paper = "ruoe";
     const id = st.dataset.examStart, t = TESTS.find(x => x.id === id), old = state.sessions[id];
     if (old && Object.keys(old.answers).length && !old.submitted && !confirm("Bài đang làm của " + t.label + " sẽ bị xoá. Bắt đầu thi mới?")) return;
     state.testId = id; state.partIdx = 0; state.focusQ = null;
@@ -608,6 +665,7 @@
     if (pct >= 45) return "Gần đạt B2 – luyện thêm nhé";
     return "Cần củng cố thêm ngữ pháp & từ vựng";
   }
+  const PAPER_NAME = { listening: "Listening", writing: "Writing", speaking: "Speaking" };
   function historyScale(r) {
     // Bài nộp trước khi có quy đổi không có r.sec nhưng parts có số Part → suy ra kỹ năng
     const parts = r.parts.map(x => ({ ...x, section: x.section || ([1, 5, 6, 7].includes(x.n) ? "READING" : "UOE") }));
@@ -683,10 +741,10 @@
       return `<div class="h-item">
         <div>
           <div class="t">${esc(r.testLabel)}<span class="mode-tag ${r.mode}">${r.mode === "exam" ? "THI THỬ" : "LUYỆN TẬP"}</span></div>
-          <div class="meta">${d.toLocaleDateString("vi-VN")} ${d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })} • ${fmtTime(r.durationSec)} • ${r.correct}/${r.total} câu đúng</div>
+          <div class="meta">${r.paper ? PAPER_NAME[r.paper] + " • " : "Reading & Use of English • "}${d.toLocaleDateString("vi-VN")} ${d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })} • ${fmtTime(r.durationSec)}${r.total ? ` • ${r.correct}/${r.total} câu đúng` : ""}</div>
         </div>
         <div class="sc" data-css="color:${pct >= 60 ? "var(--success)" : "var(--danger)"}">${r.pts}/${r.max}<div class="meta" data-css="text-align:right">${pct}%</div></div>
-        <div class="parts">${historyScale(r)}${r.parts.map(x => `<span class="chip">P${x.n}: ${x.pts}/${x.max}</span>`).join("")}</div>
+        <div class="parts">${r.paper ? `<span class="chip scale">${PAPER_NAME[r.paper]} • Cambridge ${fmtScale(r.scale)}</span>` : historyScale(r)}${r.parts.map(x => `<span class="chip">${x.label || "P" + x.n}: ${x.pts}/${x.max}</span>`).join("")}</div>
       </div>`;
     }).join("");
   }
@@ -708,7 +766,17 @@
     },
     forget(id) { delete state.sessions[id]; save(); },
     go,
-    toast
+    toast,
+    // cho skills.js
+    scale: toScale, gradeOf, fmtScale,
+    addHistory(entry) {
+      state.history.unshift(entry); state.history = state.history.slice(0, 200);
+      store.set(window.FCE_NS + "history", state.history);
+    },
+    removeHistory(id) {
+      state.history = state.history.filter(r => r.id !== id);
+      store.set(window.FCE_NS + "history", state.history);
+    }
   };
   render();
 })();

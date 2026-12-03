@@ -99,7 +99,7 @@
         <main id="practiceView" class="view" hidden>
           <div class="toolbar">
             <div class="seg" id="testTabs"></div>
-            <div class="toolbar-right">
+            <div class="toolbar-right" id="ruoeTools">
               <div class="seg seg-light" id="modeTabs">
                 <button data-mode="practice" class="active">Luyện tập</button>
                 <button data-mode="exam" id="examModeBtn">Thi thử 75p</button>
@@ -111,11 +111,13 @@
               <button class="btn btn-ghost" id="resetBtn">Làm lại</button>
             </div>
           </div>
+          <div class="paper-tabs" id="paperTabs"></div>
           <div class="part-tabs" id="partTabs"></div>
-          <div class="workspace">
+          <div class="workspace" id="ruoeWorkspace">
             <section class="pane pane-left" id="leftPane"></section>
             <aside class="pane pane-right" id="rightPane"></aside>
           </div>
+          <div class="skill-pane" id="skillPane" hidden></div>
         </main>
 
         <main id="historyView" class="view" hidden>

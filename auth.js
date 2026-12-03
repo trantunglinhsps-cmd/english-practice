@@ -11,7 +11,7 @@
   const API_BASE = window.FCE_API_BASE = EMBEDDED ? "../api/" : "api/";
   const API = API_BASE + "auth.php";
   const NAME_RE = /^[A-Za-z0-9._-]{3,30}$/;
-  const MODULES = ["data.js", "de/de4.js", "de/de5.js", "de/de6.js", "de/de7.js", "de/de8.js", "vocab-data.js", "dictation-data.js", "vocab.js", "dictation.js", "editor.js", "app.js"];
+  const MODULES = ["data.js", "de/de4.js", "de/de5.js", "de/de6.js", "de/de7.js", "de/de8.js", "de/skills-t1.js", "de/skills-t2.js", "de/skills-t3.js", "de/skills-t4.js", "de/skills-t5.js", "de/skills-t6.js", "de/skills-t7.js", "de/skills-t8.js", "vocab-data.js", "dictation-data.js", "vocab.js", "dictation.js", "skills.js", "editor.js", "app.js"];
   const $ = s => document.querySelector(s);
 
   /* Thay cho thuộc tính style="" (bị CSP của site chặn): phần tử có data-css được gán style qua CSSOM. */

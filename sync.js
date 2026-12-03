@@ -6,7 +6,7 @@
   "use strict";
 
   const API = (window.FCE_API_BASE || "../api/") + "fce_progress.php";
-  const KEYS = ["sessions", "history", "customTests", "vocab", "dictation", "dictRate", "voice"];
+  const KEYS = ["sessions", "history", "customTests", "vocab", "dictation", "dictRate", "voice", "skills"];
   const NS = window.FCE_NS;
   const META = NS + "_sync";
   const origSet = Storage.prototype.setItem, origRemove = Storage.prototype.removeItem;

@@ -1,0 +1,627 @@
+/* FCE Practice AI – 3 bài thi còn lại của B2 First: Listening, Writing, Speaking.
+   - Listening: âm thanh đọc bằng giọng máy của trình duyệt (Web Speech API) từ lời thoại trong dữ liệu đề.
+   - Writing: viết bài, đếm từ, bài mẫu/gợi ý, tự chấm theo 4 tiêu chí của Cambridge (0–5 mỗi tiêu chí).
+   - Speaking: giám khảo (giọng máy) hỏi, đồng hồ đếm thời gian trả lời, ghi âm để nghe lại, tự chấm theo 5 tiêu chí.
+   Dữ liệu đề: window.FCE_SKILLS[testId] = { listening, writing, speaking } (file de/skills-*.js).
+   Tiến độ: localStorage NS+"skills"; kết quả được thêm vào lịch sử chung qua window.FCEApp.addHistory. */
+(function () {
+  "use strict";
+
+  const NS = window.FCE_NS;
+  const DATA = window.FCE_SKILLS || (window.FCE_SKILLS = {});
+  const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } }
+  };
+  const app = () => window.FCEApp;
+  const toast = m => app() && app().toast(m);
+  const norm = s => String(s == null ? "" : s).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,!?;:"“”]/g, " ").replace(/\s+/g, " ").trim();
+  const words = s => { const t = String(s || "").trim(); return t ? t.split(/\s+/).length : 0; };
+  const fmtTime = sec => { sec = Math.max(0, Math.round(sec)); return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0"); };
+
+  const PAPERS = {
+    listening: { name: "Listening", icon: "🎧", minutes: 40, max: 30, scale: "LISTENING" },
+    writing: { name: "Writing", icon: "✍️", minutes: 80, max: 40, scale: "WRITING" },
+    speaking: { name: "Speaking", icon: "🗣️", minutes: 14, max: 60, scale: "SPEAKING" }
+  };
+
+  /* ---------- Phiên làm bài ---------- */
+  const KEY = NS + "skills";
+  let sessions = store.get(KEY, {});
+  const saveSessions = () => store.set(KEY, sessions);
+  function newSess(paper, mode) {
+    const s = { mode: mode || "practice", answers: {}, checked: {}, submitted: false, startedAt: Date.now(), plays: {}, part: 0, scores: {} };
+    if (s.mode === "exam" && paper !== "speaking") s.endsAt = Date.now() + PAPERS[paper].minutes * 60000;
+    return s;
+  }
+  const cur = { testId: null, paper: null, root: null };
+  function sess() {
+    const k = cur.testId + ":" + cur.paper;
+    if (!sessions[k]) sessions[k] = newSess(cur.paper, "practice");
+    return sessions[k];
+  }
+  const data = () => (DATA[cur.testId] || {})[cur.paper];
+
+  /* ---------- Giọng đọc (Web Speech API) ---------- */
+  const TTS = (() => {
+    const ok = "speechSynthesis" in window;
+    let voices = [];
+    const load = () => { voices = ok ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)) : []; };
+    if (ok) { load(); speechSynthesis.addEventListener("voiceschanged", load); }
+    const MALE = /daniel|alex|fred|tom\b|arthur|oliver|aaron|rishi|gordon|reed|ralph|male|guy|ryan|george|thomas|james|eddy|rocko/i;
+    const FEMALE = /samantha|karen|moira|serena|tessa|victoria|kate|martha|fiona|female|allison|ava|susan|zira|libby|sonia|hazel|catherine|nicky|sandy|shelley|flo|kathy|stephanie|amelie|emma/i;
+    const gb = v => (/en-GB/i.test(v.lang) ? 1 : 0);
+    function pick(role) {
+      const r = role[0];
+      let list = r === "M" ? voices.filter(v => MALE.test(v.name)) : r === "F" ? voices.filter(v => FEMALE.test(v.name) && !MALE.test(v.name)) : voices.slice();
+      if (!list.length) list = voices.slice();
+      list.sort((a, b) => gb(b) - gb(a));
+      return list.length ? list[Math.min(role.length > 1 ? 1 : 0, list.length - 1)] : null;
+    }
+    const pitch = role => (role[0] === "M" ? 0.88 : role[0] === "F" ? 1.12 : 1);
+    function split(text) {
+      const parts = String(text).match(/[^.!?]+[.!?]+["”’)]*|[^.!?]+$/g) || [text];
+      const out = [];
+      parts.forEach(p => { p = p.trim(); if (!p) return; if (out.length && out[out.length - 1].length < 40) out[out.length - 1] += " " + p; else out.push(p); });
+      return out;
+    }
+    let token = 0;
+    function stop() { token++; if (ok) speechSynthesis.cancel(); }
+    // segs: [{role, text}] hoặc {pause: ms}
+    function play(segs, opts) {
+      opts = opts || {};
+      stop();
+      if (!ok) { toast("Trình duyệt không hỗ trợ đọc văn bản. Hãy dùng Chrome, Edge hoặc Safari."); if (opts.onEnd) opts.onEnd(); return; }
+      const my = ++token, chunks = [];
+      segs.forEach(s => { if (s.pause) chunks.push(s); else split(s.text).forEach(t => chunks.push({ role: s.role || "N", text: t })); });
+      let i = 0;
+      const next = () => {
+        if (my !== token) return;
+        if (i >= chunks.length) { if (opts.onEnd) opts.onEnd(); return; }
+        const c = chunks[i++];
+        if (c.pause) { setTimeout(next, c.pause); return; }
+        const u = new SpeechSynthesisUtterance(c.text);
+        const v = pick(c.role);
+        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
+        u.rate = opts.rate || 1; u.pitch = pitch(c.role);
+        u.onend = () => setTimeout(next, 250);
+        u.onerror = () => setTimeout(next, 250);
+        speechSynthesis.speak(u);
+      };
+      next();
+    }
+    return { play, stop, ok, playing: () => ok && speechSynthesis.speaking };
+  })();
+
+  /* ---------- Khung chung: thanh công cụ, tab Part, đồng hồ ---------- */
+  function toolbar(extra) {
+    const s = sess(), P = PAPERS[cur.paper];
+    const exam = s.mode === "exam";
+    const left = exam && s.endsAt ? (s.submitted ? (s.endsAt - (s.finishedAt || Date.now())) : (s.endsAt - Date.now())) / 1000 : null;
+    return `<div class="sk-toolbar">
+      <div class="seg seg-light">
+        <button data-sk-mode="practice" class="${exam ? "" : "active"}">Luyện tập</button>
+        <button data-sk-mode="exam" class="${exam ? "active" : ""}">Thi thử ${P.minutes}p</button>
+      </div>
+      ${left != null ? `<div class="timer ${left <= 300 ? "warn" : ""}" id="skTimer">⏱ <span>${fmtTime(left)}</span></div>` : ""}
+      <div class="sk-actions">${extra || ""}
+        <button class="btn btn-ghost" data-sk="reset">Làm lại</button>
+      </div>
+    </div>`;
+  }
+  function setMode(mode) {
+    const s = sess();
+    if (s.mode === mode) return;
+    const dirty = Object.keys(s.answers).length && !s.submitted;
+    if (dirty && !confirm(mode === "exam" ? "Chuyển sang thi thử sẽ xoá bài đang làm. Tiếp tục?" : "Thoát chế độ thi thử? Bài đang làm sẽ bị xoá.")) return;
+    TTS.stop(); Speak.stop();
+    sessions[cur.testId + ":" + cur.paper] = newSess(cur.paper, mode);
+    saveSessions(); render();
+    if (mode === "exam") toast(cur.paper === "speaking" ? "Thi thử Speaking: các phần chạy liên tục như thi thật." : "Bắt đầu tính giờ " + PAPERS[cur.paper].minutes + " phút.");
+  }
+  function reset() {
+    const s = sess();
+    if ((Object.keys(s.answers).length || s.submitted) && !confirm("Xoá bài làm của phần này và làm lại?")) return;
+    TTS.stop(); Speak.stop();
+    sessions[cur.testId + ":" + cur.paper] = newSess(cur.paper, s.mode === "exam" && !s.submitted ? "exam" : "practice");
+    saveSessions(); render();
+  }
+  function addHistory(entry) {
+    const t = (window.FCE_TESTS || []).find(x => x.id === cur.testId);
+    const A = app();
+    const full = Object.assign({
+      id: Date.now(), testId: cur.testId, testLabel: t ? t.label : cur.testId, paper: cur.paper,
+      mode: sess().mode, date: Date.now(), durationSec: Math.round((Date.now() - sess().startedAt) / 1000), parts: []
+    }, entry);
+    full.scale = A ? A.scale(PAPERS[cur.paper].scale, full.pts) : null;
+    if (A) A.addHistory(full);
+    return full;
+  }
+  function scaleLine(pts) {
+    const A = app(); if (!A) return "";
+    const sc = A.scale(PAPERS[cur.paper].scale, pts), g = A.gradeOf(sc);
+    return `<div class="sk-scale"><span class="big">${A.fmtScale(sc)}</span><span>thang Cambridge • ${esc(g.text)}</span></div>`;
+  }
+
+  /* =================================================================== */
+  /*  LISTENING                                                          */
+  /* =================================================================== */
+  const L = {
+    unitSegs(p, q) {
+      const segs = [];
+      const sc = lines => lines.forEach(([role, text]) => segs.push({ role, text }));
+      if (p.type === "mc" && !p.script) { segs.push({ role: "N", text: q.context + " " + q.q }, { pause: 1200 }); sc(q.script); }
+      else if (p.type === "match") {
+        segs.push({ role: "N", text: p.intro }, { pause: 1200 });
+        p.questions.forEach((x, i) => { segs.push({ role: "N", text: "Speaker " + ["one", "two", "three", "four", "five"][i] + "." }, { pause: 500 }); sc(x.script); segs.push({ pause: 1500 }); });
+      } else { segs.push({ role: "N", text: p.intro }, { pause: 1200 }); sc(p.script); }
+      return segs;
+    },
+    unitKey: (p, q) => (p.type === "mc" && !p.script ? "q" + q.n : "p" + p.n),
+    isCorrect(p, q) {
+      const v = sess().answers[q.n];
+      if (v === undefined || v === null || String(v).trim() === "") return false;
+      if (p.type === "mc") return Number(v) === q.ans;
+      if (p.type === "match") return v === q.ans;
+      const a = norm(v).replace(/^(a|an|the) /, "");
+      return q.ans.some(x => { const b = norm(x).replace(/^(a|an|the) /, ""); return a === b; });
+    },
+    answered: q => { const v = sess().answers[q.n]; return v !== undefined && v !== null && String(v).trim() !== ""; },
+    checked: p => sess().submitted || !!sess().checked[p.n],
+    partScore(p) { const c = p.questions.filter(q => L.isCorrect(p, q)).length; return { n: p.n, correct: c, total: p.questions.length, pts: c, max: p.questions.length }; },
+
+    render() {
+      const d = data(), s = sess();
+      const parts = d.parts;
+      if (s.part >= parts.length) s.part = 0;
+      const p = parts[s.part];
+      const exam = s.mode === "exam";
+      const actions = (exam ? "" : `<button class="btn btn-primary" data-sk="check" ${L.checked(p) ? "disabled" : ""}>Kiểm tra Part ${p.n}</button>`) +
+        `<button class="btn btn-success" data-sk="submit" ${s.submitted ? "disabled" : ""}>${s.submitted ? "Đã nộp bài" : "Nộp bài Listening"}</button>`;
+      const tabs = parts.map((x, i) => {
+        const n = x.questions.filter(L.answered).length;
+        const sc = L.checked(x) ? `<span class="score">${L.partScore(x).pts}/${x.questions.length}</span>` : "";
+        return `<button class="part-tab ${i === s.part ? "active" : ""} ${n === x.questions.length ? "done" : ""}" data-sk-part="${i}"><span class="badge lis">LISTENING</span><span>Part ${x.n}</span><span class="count">${n}/${x.questions.length}</span>${sc}</button>`;
+      }).join("");
+      let body = `<div class="sk-card"><h2 class="rp-title">${esc(p.title)}</h2><p class="instructions">${esc(p.instructions)}</p>
+        <p class="muted sk-note">🔈 Âm thanh do giọng máy của trình duyệt đọc. ${exam ? "Thi thử: mỗi đoạn được phát <strong>hai lần liên tiếp</strong> như thi thật và chỉ phát được một lượt." : "Luyện tập: nghe lại bao nhiêu lần tùy ý."}</p>`;
+      if (!(p.type === "mc" && !p.script)) body += L.player(p, null);
+      if (p.type === "match") {
+        body += `<div class="sentence-bank"><h3>Các lựa chọn</h3>${Object.entries(p.options).map(([k, v]) => `<div class="sb-item"><span class="letter">${k}</span><span>${esc(v)}</span></div>`).join("")}</div>`;
+      }
+      body += `</div>` + p.questions.map((q, i) => L.card(p, q, i)).join("");
+      if (L.checked(p) && (p.script || p.type === "match")) body += L.transcript(p.type === "match" ? p.questions.flatMap((x, i) => [["", "Speaker " + (i + 1)]].concat(x.script)) : p.script, "Lời thoại Part " + p.n);
+      body += `<div class="part-nav"><button class="btn btn-ghost" data-sk-nav="-1" ${s.part > 0 ? "" : "disabled"}>← Part trước</button>
+        ${s.part < parts.length - 1 ? `<button class="btn btn-primary" data-sk-nav="1">Part tiếp theo →</button>` : (s.submitted ? "" : `<button class="btn btn-success" data-sk="submit">Nộp bài Listening</button>`)}</div>`;
+      let result = "";
+      if (s.submitted) {
+        const tot = parts.reduce((a, x) => a + L.partScore(x).pts, 0);
+        result = `<div class="sk-card sk-result"><h3>Kết quả Listening: ${tot}/30</h3>${scaleLine(tot)}
+          <div class="chips">${parts.map(x => `<span class="chip">Part ${x.n}: ${L.partScore(x).pts}/${x.questions.length}</span>`).join("")}</div>
+          <p class="muted res-note">Mức đạt B2 (160): 18/30 • C1 (180): 27/30.</p></div>`;
+      }
+      return toolbar(actions) + `<div class="part-tabs sk-tabs">${tabs}</div><div class="sk-body">${result}${body}</div>`;
+    },
+    player(p, q) {
+      const s = sess(), key = L.unitKey(p, q), exam = s.mode === "exam";
+      const used = s.plays[key] || 0, locked = exam && used >= 1;
+      const playing = L.playingKey === key;
+      return `<div class="sk-player ${playing ? "on" : ""}">
+        <button class="btn ${playing ? "btn-ghost" : "btn-primary"}" data-sk-play="${key}" ${locked && !playing ? "disabled" : ""}>${playing ? "⏹ Dừng" : locked ? "Đã phát" : "▶ " + (q ? "Nghe đoạn " + q.n : "Nghe Part " + p.n)}</button>
+        ${exam ? "" : `<select data-sk-rate title="Tốc độ"><option value="0.8" ${L.rate === 0.8 ? "selected" : ""}>Chậm</option><option value="1" ${L.rate === 1 ? "selected" : ""}>Bình thường</option></select>`}
+        <span class="muted">${playing ? "Đang phát…" : exam ? (locked ? "Đã nghe 2 lần" : "Phát 2 lần") : used ? "Đã nghe " + used + " lần" : ""}</span>
+      </div>`;
+    },
+    rate: 1,
+    playingKey: null,
+    play(key) {
+      if (L.playingKey === key) { TTS.stop(); L.playingKey = null; render(); return; }
+      const s = sess(), d = data(), exam = s.mode === "exam";
+      if (exam && (s.plays[key] || 0) >= 1) return;
+      let p, q = null;
+      if (key[0] === "q") { const n = +key.slice(1); p = d.parts.find(x => x.questions.some(y => y.n === n)); q = p.questions.find(y => y.n === n); }
+      else p = d.parts.find(x => x.n === +key.slice(1));
+      let segs = L.unitSegs(p, q);
+      if (exam) segs = segs.concat([{ pause: 2500 }, { role: "N", text: "Now listen again." }, { pause: 1200 }], L.unitSegs(p, q).slice(2)); // lần 2 bỏ câu giới thiệu
+      s.plays[key] = (s.plays[key] || 0) + 1; saveSessions();
+      L.playingKey = key; render();
+      TTS.play(segs, { rate: exam ? 1 : L.rate, onEnd: () => { if (L.playingKey === key) { L.playingKey = null; render(); } } });
+    },
+    card(p, q) {
+      const s = sess(), v = s.answers[q.n], locked = L.checked(p), ok = L.isCorrect(p, q);
+      let inner = "";
+      if (p.type === "mc") {
+        const head = p.script ? `<p class="qtext">${esc(q.q)}</p>` : `<p class="muted ctx">${esc(q.context)}</p><p class="qtext">${esc(q.q)}</p>${L.player(p, q)}`;
+        inner = head + `<div class="opts stack">${q.opts.map((o, i) => {
+          let cls = "opt" + (v !== undefined && Number(v) === i ? " selected" : "");
+          if (locked) { if (i === q.ans) cls += " is-correct"; else if (Number(v) === i) cls += " is-wrong"; }
+          return `<button class="${cls}" data-sk-ans="${q.n}" data-v="${i}" ${locked ? "disabled" : ""}><span class="k">${LETTERS[i]}</span><span>${esc(o)}</span></button>`;
+        }).join("")}</div>`;
+      } else if (p.type === "complete") {
+        const [a, b] = q.text.split("___");
+        inner = `<p class="qtext complete">${esc(a)}<input class="input inline ${locked ? (ok ? "correct" : "wrong") : ""}" data-sk-input="${q.n}" value="${esc(v || "")}" autocomplete="off" autocapitalize="off" spellcheck="false" ${locked ? "disabled" : ""}>${esc(b || "")}</p>`;
+      } else if (p.type === "match") {
+        inner = `<p class="qtext">Speaker ${q.n - p.questions[0].n + 1}</p><div class="opts letters">${Object.keys(p.options).map(k => {
+          let cls = "opt" + (v === k ? " selected" : "");
+          if (locked) { if (k === q.ans) cls += " is-correct"; else if (v === k) cls += " is-wrong"; }
+          return `<button class="${cls}" data-sk-ans="${q.n}" data-v="${k}" ${locked ? "disabled" : ""}>${k}</button>`;
+        }).join("")}</div>`;
+      }
+      let fb = "";
+      if (locked) {
+        const right = p.type === "mc" ? LETTERS[q.ans] + " – " + q.opts[q.ans] : p.type === "match" ? q.ans + " – " + p.options[q.ans] : q.ans.join(" / ");
+        fb = `<div class="feedback ${ok ? "ok" : "bad"}"><strong>${ok ? "✓ Chính xác" : L.answered(q) ? "✗ Chưa đúng" : "— Chưa trả lời"}.</strong> Đáp án: <strong>${esc(right)}</strong>${q.ex ? `<span class="ex">${esc(q.ex)}</span>` : ""}</div>`;
+        if (p.type === "mc" && !p.script) fb += L.transcript(q.script, "Lời thoại đoạn " + q.n);
+      }
+      return `<div class="qcard"><span class="qnum">Câu ${q.n}</span>${inner}${fb}</div>`;
+    },
+    transcript(lines, title) {
+      return `<details class="sk-script"><summary>📜 ${esc(title)}</summary>${lines.map(([r, t]) => r === "" ? `<p class="sp">${esc(t)}</p>` : `<p><strong>${esc(roleName(r))}:</strong> ${esc(t)}</p>`).join("")}</details>`;
+    },
+    submit(auto) {
+      const s = sess(), d = data();
+      if (s.submitted) return;
+      if (!auto) {
+        const miss = d.parts.reduce((a, p) => a + p.questions.filter(q => !L.answered(q)).length, 0);
+        if (!confirm(miss ? `Bạn còn ${miss} câu chưa làm. Nộp bài?` : "Nộp bài Listening và xem kết quả?")) return;
+      }
+      TTS.stop(); L.playingKey = null;
+      s.submitted = true; s.finishedAt = Date.now(); saveSessions();
+      const parts = d.parts.map(L.partScore);
+      const pts = parts.reduce((a, x) => a + x.pts, 0);
+      addHistory({ pts, max: 30, correct: pts, total: 30, parts });
+      render();
+      toast((auto ? "Hết giờ – đã nộp bài. " : "") + "Listening: " + pts + "/30");
+    }
+  };
+  function roleName(r) { return { N: "Narrator", M: "Man", F: "Woman", M2: "Man 2", F2: "Woman 2", I: "Interviewer" }[r] || r; }
+
+  /* =================================================================== */
+  /*  WRITING                                                            */
+  /* =================================================================== */
+  const W_CRITERIA = [
+    ["content", "Content (Nội dung)", "5: mọi nội dung đều liên quan đến đề, người đọc được thông tin đầy đủ. • 3: có chỗ lạc đề hoặc thiếu nhỏ, người đọc nhìn chung vẫn nắm được. • 1: lạc đề nhiều hoặc thiếu ý chính. • 0: hoàn toàn không liên quan."],
+    ["comm", "Communicative Achievement (Hiệu quả giao tiếp)", "5: đúng thể loại (essay, email, article…), giọng văn phù hợp, giữ được sự chú ý của người đọc, truyền đạt rõ cả ý đơn giản lẫn phức tạp. • 3: đúng thể loại ở mức cơ bản, ý đơn giản rõ ràng. • 1: giọng văn hoặc thể loại chưa phù hợp, ý chỉ truyền đạt được một phần."],
+    ["org", "Organisation (Bố cục)", "5: bài mạch lạc, chia đoạn hợp lý, dùng đa dạng từ nối và cách liên kết. • 3: có bố cục, liên kết bằng các từ nối cơ bản (and, but, because, so…). • 1: ý rời rạc, ít liên kết."],
+    ["lang", "Language (Ngôn ngữ)", "5: từ vựng đa dạng kể cả từ ít thông dụng, dùng cả cấu trúc đơn giản và phức tạp, lỗi có nhưng không gây hiểu sai. • 3: từ vựng thông dụng dùng phù hợp, cấu trúc đơn giản khá chính xác, lỗi không cản trở việc hiểu. • 1: từ vựng hạn chế, nhiều lỗi gây khó hiểu."]
+  ];
+  const W = {
+    render() {
+      const d = data(), s = sess(), exam = s.mode === "exam";
+      const actions = `<button class="btn btn-ghost" data-sk="download">⬇️ Tải bài viết</button>` +
+        `<button class="btn btn-success" data-sk="submit" ${s.submitted ? "disabled" : ""}>${s.submitted ? "Đã nộp bài" : "Nộp bài Writing"}</button>`;
+      const choice = s.answers.choice;
+      const p2 = d.part2.find(x => x.id === choice);
+      const showHelp = !exam || s.submitted;
+      const t1 = d.part1;
+      let html = `<div class="sk-card">
+        <h2 class="rp-title">Part 1 – Essay (bắt buộc) <span class="muted">• 140–190 từ</span></h2>
+        <div class="task-box"><p>${esc(t1.context)}</p><p class="task-q">${esc(t1.question)}</p>
+          <p><strong>Notes</strong> – Write about:</p><ol>${t1.notes.map(n => `<li>${esc(n)}</li>`).join("")}<li>…………… (your own idea)</li></ol>
+          <p class="muted">Write your essay using all the notes and giving reasons for your point of view.</p></div>
+        ${W.editor("p1")}
+        ${showHelp ? `<details class="sk-script"><summary>📗 Bài mẫu tham khảo (Part 1)</summary>${t1.model.split(/\n\n+/).map(x => `<p>${esc(x)}</p>`).join("")}<p class="muted">${words(t1.model)} từ</p></details>` : ""}
+      </div>
+      <div class="sk-card">
+        <h2 class="rp-title">Part 2 – Chọn 1 trong ${d.part2.length} đề <span class="muted">• 140–190 từ</span></h2>
+        <div class="w-choices">${d.part2.map((x, i) => `<button class="w-choice ${x.id === choice ? "active" : ""}" data-sk-choose="${x.id}" ${s.submitted ? "disabled" : ""}>
+          <span class="w-type">${i + 2}. ${esc(x.type)}</span><span>${esc(x.prompt)}</span></button>`).join("")}</div>
+        ${p2 ? `${W.editor("p2")}${showHelp ? `<details class="sk-script"><summary>💡 Gợi ý dàn ý (${esc(p2.type)})</summary><ul>${p2.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>` : ""}` : `<p class="muted">Bấm chọn một đề ở trên để bắt đầu viết.</p>`}
+      </div>`;
+      if (s.submitted) html += W.assess();
+      return toolbar(actions) + `<div class="sk-body">${html}</div>`;
+    },
+    editor(k) {
+      const s = sess(), v = s.answers[k] || "", n = words(v);
+      return `<textarea class="w-text" data-sk-text="${k}" rows="12" placeholder="Viết bài của bạn ở đây…" ${s.submitted ? "readonly" : ""}>${esc(v)}</textarea>
+        <div class="w-count ${n && (n < 140 || n > 190) ? "warn" : n ? "ok" : ""}" data-sk-count="${k}">${n} từ ${n && n < 140 ? "– chưa đủ 140 từ" : n > 190 ? "– vượt 190 từ" : ""}</div>`;
+    },
+    assess() {
+      const s = sess(), sc = s.scores;
+      const sel = (task, c) => `<select data-sk-score="${task}.${c}"><option value="">–</option>${[0, 1, 2, 3, 4, 5].map(x => `<option ${sc[task + "." + c] === x ? "selected" : ""}>${x}</option>`).join("")}</select>`;
+      const tot = task => W_CRITERIA.reduce((a, [c]) => a + (Number(sc[task + "." + c]) || 0), 0);
+      const all = ["p1", "p2"].every(t => W_CRITERIA.every(([c]) => typeof sc[t + "." + c] === "number"));
+      const total = tot("p1") + tot("p2");
+      return `<div class="sk-card sk-result"><h3>Tự chấm bài Writing</h3>
+        <p class="muted">Đọc lại bài, so với bài mẫu/gợi ý rồi cho điểm 0–5 mỗi tiêu chí (theo thang của Cambridge). Tốt nhất hãy nhờ giáo viên chấm: bấm <strong>Tải bài viết</strong> để gửi.</p>
+        <table class="res-table"><thead><tr><th>Tiêu chí</th><th>Part 1</th><th>Part 2</th></tr></thead><tbody>
+        ${W_CRITERIA.map(([c, name, help]) => `<tr><td><details><summary>${esc(name)}</summary><span class="muted">${esc(help)}</span></details></td><td>${sel("p1", c)}</td><td>${sel("p2", c)}</td></tr>`).join("")}
+        <tr class="sec-row"><td>Tổng</td><td>${tot("p1")}/20</td><td>${tot("p2")}/20</td></tr></tbody></table>
+        <div class="sk-total">Tổng: <strong>${total}/40</strong>${all ? scaleLine(total) : ""}</div>
+        <p class="muted res-note">Mức đạt B2 (160): 24/40 • C1 (180): 34/40.</p>
+        <button class="btn btn-primary" data-sk="save-score" ${all ? "" : "disabled"}>${s.saved ? "Cập nhật điểm vào lịch sử" : "Lưu điểm vào lịch sử"}</button></div>`;
+    },
+    submit() {
+      const s = sess();
+      if (s.submitted) return;
+      const n1 = words(s.answers.p1), n2 = words(s.answers.p2);
+      if (!s.answers.choice && !confirm("Bạn chưa chọn đề Part 2. Vẫn nộp bài?")) return;
+      if ((n1 < 140 || n2 < 140) && !confirm(`Part 1: ${n1} từ, Part 2: ${n2} từ (yêu cầu 140–190). Vẫn nộp bài?`)) return;
+      s.submitted = true; s.finishedAt = Date.now(); saveSessions(); render();
+      toast("Đã nộp bài. Hãy xem bài mẫu và tự chấm ở cuối trang.");
+    },
+    save() {
+      const s = sess(), sc = s.scores;
+      const total = Object.values(sc).reduce((a, x) => a + (Number(x) || 0), 0);
+      if (s.saved) app() && app().removeHistory(s.saved);
+      const e = addHistory({ pts: total, max: 40, correct: null, total: null, parts: [
+        { n: 1, label: "Part 1", pts: W_CRITERIA.reduce((a, [c]) => a + (sc["p1." + c] || 0), 0), max: 20 },
+        { n: 2, label: "Part 2", pts: W_CRITERIA.reduce((a, [c]) => a + (sc["p2." + c] || 0), 0), max: 20 }] });
+      s.saved = e.id; saveSessions(); render(); toast("Đã lưu điểm Writing: " + total + "/40");
+    },
+    download() {
+      const s = sess(), d = data(), p2 = d.part2.find(x => x.id === s.answers.choice);
+      const user = (window.FCE_USER && window.FCE_USER.name) || "";
+      const t = (window.FCE_TESTS || []).find(x => x.id === cur.testId);
+      const txt = `FCE Practice – Writing – ${t ? t.label : cur.testId}\nHọc viên: ${user}\nNgày: ${new Date().toLocaleString("vi-VN")}\n\n` +
+        `PART 1 – ESSAY\n${d.part1.question}\n\n${s.answers.p1 || ""}\n(${words(s.answers.p1)} từ)\n\n` +
+        `PART 2 – ${p2 ? p2.type.toUpperCase() + "\n" + p2.prompt : "(chưa chọn đề)"}\n\n${s.answers.p2 || ""}\n(${words(s.answers.p2)} từ)\n`;
+      const url = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+      const a = document.createElement("a"); a.href = url; a.download = `writing-${cur.testId}-${user}.txt`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  };
+
+  /* =================================================================== */
+  /*  SPEAKING                                                           */
+  /* =================================================================== */
+  const S_CRITERIA = [
+    ["gv", "Grammar & Vocabulary (Ngữ pháp & từ vựng)", 2, "5: dùng tốt cả cấu trúc đơn giản lẫn phức tạp, từ vựng đa dạng cho các chủ đề quen thuộc và ít quen thuộc. • 3: cấu trúc đơn giản khá chính xác, có thử cấu trúc phức tạp, từ vựng đủ cho chủ đề quen thuộc."],
+    ["dm", "Discourse Management (Diễn đạt mạch lạc)", 2, "5: nói dài, ít ngập ngừng, ý liên quan và liên kết bằng nhiều cách. • 3: nói được các câu dài hơn một câu đơn dù đôi khi ngập ngừng, ý nhìn chung liên quan."],
+    ["pr", "Pronunciation (Phát âm)", 2, "5: dễ hiểu, ngữ điệu phù hợp, nhấn trọng âm từ và câu đúng, âm rõ. • 3: nhìn chung dễ hiểu, ngữ điệu và trọng âm cơ bản đúng."],
+    ["ic", "Interactive Communication (Tương tác)", 2, "5: chủ động bắt đầu và đáp lời, giữ cuộc trao đổi, đưa đến kết luận. • 3: đáp lời phù hợp, giữ được cuộc trao đổi khi có hỗ trợ."],
+    ["ga", "Global Achievement (Đánh giá chung)", 4, "5: xử lý tốt các câu hỏi, trả lời đầy đủ và mạch lạc, ít ngập ngừng. • 3: xử lý được câu hỏi về chủ đề quen thuộc, câu trả lời có liên quan."]
+  ];
+  const PHRASES = {
+    1: ["I'd say that… because…", "To be honest, I'm not really into…", "What I enjoy most is…", "For example, last weekend I…"],
+    2: ["Both photos show… but in the first one…, whereas in the second…", "It looks as if… / They might be…", "One advantage of… could be…", "I think the people in this photo are probably enjoying…"],
+    3: ["Shall we start with…? What do you think?", "That's a good point, but…", "I see what you mean, although…", "So, have we agreed that… is the most…?"],
+    4: ["In my opinion…", "It depends on… For instance…", "On the one hand… on the other hand…", "I'm not sure, but I suppose…"]
+  };
+  const Speak = {
+    steps: [], idx: -1, timer: null, endAt: 0, recorder: null, stream: null, recs: {}, micOn: false, running: false,
+    build(d) {
+      const st = [];
+      st.push({ part: 1, say: "Good morning. In this first part of the test, I'd like to ask you some questions about yourself.", wait: 0 });
+      d.part1.forEach(q => st.push({ part: 1, say: q, wait: 20, label: q }));
+      d.part2.forEach((t, i) => {
+        st.push({ part: 2, say: (i === 0 ? "In this part of the test, I'm going to give you two photographs. I'd like you to talk about them on your own for about a minute. " : "Now, here are two more photographs. ") + t.task, wait: 60, label: t.task, photos: t.photos, question: t.question });
+        st.push({ part: 2, say: t.followup, wait: 25, label: t.followup, photos: t.photos, question: t.question });
+      });
+      st.push({ part: 3, say: "Now, I'd like you to talk about something together for about two minutes. Here are some ideas and a question for you to discuss. First, you have some time to look at the task.", wait: 15, label: "Đọc đề (15 giây)", mind: true, noRec: true });
+      st.push({ part: 3, say: "Now, talk to each other about this question. " + d.part3.question, wait: 120, label: d.part3.question, mind: true });
+      st.push({ part: 3, say: "Thank you. Now you have about a minute to decide " + d.part3.decide, wait: 60, label: "Decide " + d.part3.decide, mind: true });
+      d.part4.forEach(q => st.push({ part: 4, say: q, wait: 40, label: q }));
+      st.push({ part: 4, say: "Thank you. That is the end of the test.", wait: 0 });
+      return st;
+    },
+    stop() {
+      clearInterval(Speak.timer); Speak.timer = null; Speak.running = false; Speak.idx = -1;
+      TTS.stop(); Speak.stopRec();
+    },
+    async mic(on) {
+      if (!on) { Speak.micOn = false; if (Speak.stream) { Speak.stream.getTracks().forEach(t => t.stop()); Speak.stream = null; } render(); return; }
+      if (!navigator.mediaDevices || !window.MediaRecorder) { toast("Trình duyệt không hỗ trợ ghi âm."); return; }
+      try {
+        Speak.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        Speak.micOn = true; render();
+      } catch (e) { toast("Không dùng được micro (chưa cho phép hoặc không có micro)."); }
+    },
+    startRec(i) {
+      if (!Speak.micOn || !Speak.stream) return;
+      try {
+        const chunks = [], r = new MediaRecorder(Speak.stream);
+        r.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        r.onstop = () => { if (chunks.length) { if (Speak.recs[i]) URL.revokeObjectURL(Speak.recs[i]); Speak.recs[i] = URL.createObjectURL(new Blob(chunks, { type: r.mimeType })); render(); } };
+        r.start(); Speak.recorder = r;
+      } catch (e) { /* bỏ qua */ }
+    },
+    stopRec() { if (Speak.recorder && Speak.recorder.state !== "inactive") Speak.recorder.stop(); Speak.recorder = null; },
+    run(from, onlyPart) {
+      Speak.stop();
+      const d = data();
+      Speak.steps = Speak.build(d);
+      Speak.running = true; Speak.onlyPart = onlyPart || null;
+      Speak.go(from);
+    },
+    go(i) {
+      clearInterval(Speak.timer); Speak.stopRec();
+      const st = Speak.steps;
+      if (i >= st.length || (Speak.onlyPart && st[i] && st[i].part !== Speak.onlyPart)) { Speak.finish(); return; }
+      Speak.idx = i; Speak.phase = "say"; render();
+      TTS.play([{ role: "F", text: st[i].say }], {
+        onEnd: () => {
+          if (Speak.idx !== i || !Speak.running) return;
+          if (!st[i].wait) { Speak.go(i + 1); return; }
+          Speak.phase = "answer"; Speak.endAt = Date.now() + st[i].wait * 1000;
+          if (!st[i].noRec) Speak.startRec(i);
+          render();
+          Speak.timer = setInterval(() => {
+            const left = (Speak.endAt - Date.now()) / 1000;
+            const bar = document.getElementById("spBar"), txt = document.getElementById("spLeft");
+            if (bar) bar.style.width = Math.max(0, 100 - left / st[i].wait * 100) + "%";
+            if (txt) txt.textContent = fmtTime(left);
+            if (left <= 0) Speak.go(i + 1);
+          }, 250);
+        }
+      });
+    },
+    finish() {
+      const s = sess();
+      Speak.stop();
+      if (!Speak.onlyPart || s.mode === "exam") { s.submitted = true; s.finishedAt = Date.now(); }
+      s.answers.done = true; saveSessions(); render();
+      toast("Đã xong. Nghe lại bản ghi và tự chấm ở cuối trang.");
+    },
+    render() {
+      const d = data(), s = sess(), exam = s.mode === "exam";
+      const st = Speak.running ? Speak.steps[Speak.idx] : null;
+      const actions = s.submitted ? "" : `<button class="btn btn-success" data-sk="sp-done">Kết thúc & tự chấm</button>`;
+      let stage = "";
+      if (st) {
+        const extra = st.photos ? `<div class="sp-q">${esc(st.question)}</div><div class="sp-photos">${st.photos.map((ph, k) => `<div class="sp-photo"><div class="em">${esc(ph.icon)}</div><div><strong>Photo ${k + 1}</strong><br>${esc(ph.text)}</div></div>`).join("")}</div>`
+          : st.mind ? Speak.mindmap(d.part3) : "";
+        stage = `<div class="sk-card sp-stage">
+          <div class="sp-head"><span class="badge spk">PART ${st.part}</span><span class="muted">Bước ${Speak.idx + 1}/${Speak.steps.length}</span>
+            <span class="sp-rec">${Speak.phase === "answer" && Speak.micOn && !st.noRec ? "🔴 Đang ghi âm" : ""}</span></div>
+          <div class="sp-say">${Speak.phase === "say" ? "🗣️ Giám khảo đang nói…" : "🎙️ Đến lượt bạn"}</div>
+          <p class="sp-text">${esc(st.say)}</p>${extra}
+          ${Speak.phase === "answer" ? `<div class="sp-timer"><div class="sp-bar"><div id="spBar"></div></div><span id="spLeft">${fmtTime((Speak.endAt - Date.now()) / 1000)}</span></div>` : ""}
+          <div class="ed-row"><button class="btn btn-primary" data-sk="sp-next">Tiếp ⏭</button><button class="btn btn-ghost" data-sk="sp-stop">Dừng</button></div>
+        </div>`;
+      }
+      const partsList = [1, 2, 3, 4].map(n => {
+        const info = { 1: ["Phỏng vấn", "~2 phút", "Giám khảo hỏi về bản thân bạn: sở thích, học tập, kế hoạch… Trả lời 2–3 câu, có lý do hoặc ví dụ."],
+          2: ["Nói một mình về 2 bức ảnh", "~4 phút", "So sánh 2 ảnh và trả lời câu hỏi in phía trên trong 1 phút, rồi trả lời ngắn một câu hỏi phụ."],
+          3: ["Thảo luận cùng bạn thi", "~4 phút", "Bàn về 5 gợi ý trong 2 phút rồi thống nhất lựa chọn trong 1 phút. Luyện một mình: tự nói cả hai phía, hoặc rủ một người bạn."],
+          4: ["Thảo luận mở rộng", "~4 phút", "Trả lời các câu hỏi rộng hơn liên quan đến chủ đề Part 3, nêu ý kiến và lý do."] }[n];
+        return `<div class="sp-part"><div><strong>Part ${n}: ${info[0]}</strong> <span class="muted">${info[1]}</span><p class="muted">${info[2]}</p>
+          <details><summary>Mẫu câu hữu ích</summary><ul>${PHRASES[n].map(x => `<li>${esc(x)}</li>`).join("")}</ul></details></div>
+          ${exam || Speak.running ? "" : `<button class="btn btn-ghost" data-sk-sp-part="${n}">▶ Luyện Part ${n}</button>`}</div>`;
+      }).join("");
+      const recList = Object.keys(Speak.recs).length ? `<div class="sk-card"><h3>Bản ghi của bạn</h3><p class="muted">Chỉ lưu tạm trong trang này, tải lại trang sẽ mất.</p>${Object.entries(Speak.recs).map(([i, url]) => {
+        const stp = Speak.steps[i] || {}; return `<div class="sp-recrow"><span><span class="badge spk">P${stp.part || ""}</span> ${esc(stp.label || "")}</span><audio controls src="${url}"></audio></div>`; }).join("")}</div>` : "";
+      const intro = `<div class="sk-card">
+        <h2 class="rp-title">Speaking – 4 phần (~14 phút)</h2>
+        <p class="muted">Giám khảo (giọng máy) đọc câu hỏi, sau đó đồng hồ đếm thời gian để bạn <strong>nói to</strong> câu trả lời. Bật ghi âm để nghe lại và tự đánh giá. ${exam ? "<strong>Thi thử:</strong> 4 phần chạy liên tục, không quay lại được." : ""}</p>
+        <div class="ed-row">
+          <button class="btn ${Speak.micOn ? "btn-ghost" : "btn-primary"}" data-sk="sp-mic">${Speak.micOn ? "🎙️ Tắt ghi âm" : "🎙️ Bật ghi âm"}</button>
+          ${Speak.running ? "" : `<button class="btn btn-success" data-sk="sp-all" ${s.submitted ? "disabled" : ""}>▶ ${exam ? "Bắt đầu thi Speaking" : "Chạy cả 4 phần"}</button>`}
+        </div></div>`;
+      return toolbar(actions) + `<div class="sk-body">${stage}${intro}${Speak.running ? "" : `<div class="sk-card">${partsList}</div>`}${recList}${s.answers.done || s.submitted ? Speak.assess() : ""}</div>`;
+    },
+    mindmap(p3) {
+      return `<div class="mindmap"><div class="mm-center">${esc(p3.question)}</div>${p3.prompts.map(x => `<div class="mm-item">${esc(x)}</div>`).join("")}</div>`;
+    },
+    assess() {
+      const s = sess(), sc = s.scores;
+      const opts = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
+      const all = S_CRITERIA.every(([c]) => typeof sc[c] === "number");
+      const total = S_CRITERIA.reduce((a, [c, , w]) => a + (Number(sc[c]) || 0) * w, 0);
+      return `<div class="sk-card sk-result"><h3>Tự chấm bài Speaking</h3>
+        <p class="muted">Nghe lại bản ghi, cho điểm 0–5 (được cho nửa điểm). 4 tiêu chí đầu nhân 2, đánh giá chung nhân 4 – giống cách giám khảo Cambridge tính, tổng tối đa 60.</p>
+        <table class="res-table"><thead><tr><th>Tiêu chí</th><th>Điểm</th><th>Hệ số</th></tr></thead><tbody>
+        ${S_CRITERIA.map(([c, name, w, help]) => `<tr><td><details><summary>${esc(name)}</summary><span class="muted">${esc(help)}</span></details></td>
+          <td><select data-sk-score="${c}"><option value="">–</option>${opts.map(x => `<option value="${x}" ${sc[c] === x ? "selected" : ""}>${x}</option>`).join("")}</select></td><td>×${w}</td></tr>`).join("")}
+        </tbody></table>
+        <div class="sk-total">Tổng: <strong>${total}/60</strong>${all ? scaleLine(total) : ""}</div>
+        <p class="muted res-note">Mức đạt B2 (160): 36/60 • C1 (180): 54/60.</p>
+        <button class="btn btn-primary" data-sk="save-score" ${all ? "" : "disabled"}>${s.saved ? "Cập nhật điểm vào lịch sử" : "Lưu điểm vào lịch sử"}</button></div>`;
+    },
+    save() {
+      const s = sess(), sc = s.scores;
+      const total = S_CRITERIA.reduce((a, [c, , w]) => a + (Number(sc[c]) || 0) * w, 0);
+      if (s.saved) app() && app().removeHistory(s.saved);
+      const e = addHistory({ pts: total, max: 60, correct: null, total: null, parts: [] });
+      s.saved = e.id; s.submitted = true; saveSessions(); render(); toast("Đã lưu điểm Speaking: " + total + "/60");
+    }
+  };
+
+  /* ---------- Render & sự kiện ---------- */
+  const MOD = { listening: L, writing: W, speaking: Speak };
+  function render() {
+    if (!cur.root) return;
+    const d = data();
+    if (!d) { cur.root.innerHTML = `<div class="sk-body"><div class="empty">Đề này chưa có phần ${PAPERS[cur.paper].name}. Hiện đã có đủ 5 kỹ năng: ${available().map(id => ((window.FCE_TESTS || []).find(t => t.id === id) || {}).label || id).join(", ") || "chưa có đề nào"}.</div></div>`; return; }
+    const focus = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.skText;
+    const pos = focus ? document.activeElement.selectionStart : 0;
+    const body = cur.root.querySelector(".sk-body"), y = body ? body.scrollTop : 0;
+    cur.root.innerHTML = MOD[cur.paper].render();
+    const nb = cur.root.querySelector(".sk-body"); if (nb) nb.scrollTop = y;
+    if (focus) { const t = cur.root.querySelector(`[data-sk-text="${focus}"]`); if (t) { t.focus(); t.setSelectionRange(pos, pos); } }
+  }
+  function onClick(e) {
+    const b = e.target.closest("[data-sk],[data-sk-mode],[data-sk-part],[data-sk-nav],[data-sk-play],[data-sk-ans],[data-sk-choose],[data-sk-sp-part]");
+    if (!b || b.disabled) return;
+    const s = sess();
+    if (b.dataset.skMode) return setMode(b.dataset.skMode);
+    if (b.dataset.skPart) { s.part = +b.dataset.skPart; saveSessions(); TTS.stop(); L.playingKey = null; render(); cur.root.querySelector(".sk-body").scrollTop = 0; return; }
+    if (b.dataset.skNav) { s.part += +b.dataset.skNav; saveSessions(); TTS.stop(); L.playingKey = null; render(); cur.root.querySelector(".sk-body").scrollTop = 0; return; }
+    if (b.dataset.skPlay) return L.play(b.dataset.skPlay);
+    if (b.dataset.skAns) {
+      if (s.submitted) return;
+      const n = b.dataset.skAns, v = b.dataset.v, p = data().parts.find(x => x.questions.some(q => String(q.n) === n));
+      if (L.checked(p)) return;
+      s.answers[n] = p.type === "mc" ? Number(v) : (s.answers[n] === v ? undefined : v);
+      saveSessions(); render(); return;
+    }
+    if (b.dataset.skChoose) { if (s.submitted) return; s.answers.choice = b.dataset.skChoose; saveSessions(); render(); return; }
+    if (b.dataset.skSpPart) return Speak.run(Speak.build(data()).findIndex(x => x.part === +b.dataset.skSpPart), +b.dataset.skSpPart);
+    switch (b.dataset.sk) {
+      case "reset": return reset();
+      case "check": { const p = data().parts[s.part]; s.checked[p.n] = true; saveSessions(); render(); return; }
+      case "submit": return MOD[cur.paper].submit();
+      case "download": return W.download();
+      case "save-score": return MOD[cur.paper].save();
+      case "sp-mic": return Speak.mic(!Speak.micOn);
+      case "sp-all": return Speak.run(0, null);
+      case "sp-next": return Speak.go(Speak.idx + 1);
+      case "sp-stop": Speak.stop(); render(); return;
+      case "sp-done": Speak.stop(); s.answers.done = true; s.submitted = true; s.finishedAt = Date.now(); saveSessions(); render(); return;
+    }
+  }
+  function onInput(e) {
+    const s = sess();
+    const inp = e.target.closest("[data-sk-input]");
+    if (inp) { s.answers[inp.dataset.skInput] = inp.value; saveSessions(); return; }
+    const ta = e.target.closest("[data-sk-text]");
+    if (ta) {
+      s.answers[ta.dataset.skText] = ta.value; saveSessions();
+      const n = words(ta.value), c = cur.root.querySelector(`[data-sk-count="${ta.dataset.skText}"]`);
+      if (c) { c.textContent = n + " từ" + (n && n < 140 ? " – chưa đủ 140 từ" : n > 190 ? " – vượt 190 từ" : ""); c.className = "w-count " + (n && (n < 140 || n > 190) ? "warn" : n ? "ok" : ""); }
+    }
+  }
+  function onChange(e) {
+    const s = sess();
+    const sel = e.target.closest("[data-sk-score]");
+    if (sel) { if (sel.value === "") delete s.scores[sel.dataset.skScore]; else s.scores[sel.dataset.skScore] = Number(sel.value); saveSessions(); render(); return; }
+    const r = e.target.closest("[data-sk-rate]");
+    if (r) { L.rate = Number(r.value); }
+  }
+  // Đồng hồ thi thử
+  setInterval(() => {
+    if (!cur.root || cur.root.hidden || !cur.paper || !data()) return;
+    const s = sess();
+    if (s.mode !== "exam" || !s.endsAt || s.submitted) return;
+    const left = (s.endsAt - Date.now()) / 1000, t = document.getElementById("skTimer");
+    if (t) { t.querySelector("span").textContent = fmtTime(left); t.classList.toggle("warn", left <= 300); }
+    if (left <= 0) {
+      if (cur.paper === "listening") L.submit(true);
+      else if (cur.paper === "writing") { s.submitted = true; s.finishedAt = Date.now(); saveSessions(); render(); toast("Hết giờ – bài Writing đã được nộp."); }
+    }
+  }, 1000);
+
+  const available = () => Object.keys(DATA).filter(id => DATA[id].listening && DATA[id].writing && DATA[id].speaking);
+
+  window.FCESkills = {
+    PAPERS,
+    has: (testId, paper) => !!(DATA[testId] && DATA[testId][paper]),
+    available,
+    /* Gắn vào khung #skillPane của trang Practice */
+    render(root, testId, paper) {
+      if (cur.root !== root) {
+        root.addEventListener("click", onClick);
+        root.addEventListener("input", onInput);
+        root.addEventListener("change", onChange);
+      }
+      if (cur.testId !== testId || cur.paper !== paper) { TTS.stop(); L.playingKey = null; if (Speak.running) Speak.stop(); }
+      cur.root = root; cur.testId = testId; cur.paper = paper;
+      render();
+    },
+    leave() { TTS.stop(); L.playingKey = null; if (Speak.running) Speak.stop(); },
+    startExam(testId, paper) {
+      const k = testId + ":" + paper, old = sessions[k];
+      if (old && old.mode === "exam" && !old.submitted && (old.endsAt ? old.endsAt > Date.now() : true) && Object.keys(old.answers).length) {
+        if (!confirm("Bài thi thử đang làm dở sẽ bị xoá. Bắt đầu lại?")) return false;
+      }
+      sessions[k] = newSess(paper, "exam"); saveSessions(); return true;
+    },
+    status(testId, paper) {
+      const s = sessions[testId + ":" + paper];
+      if (!s) return null;
+      return { mode: s.mode, submitted: s.submitted, running: s.mode === "exam" && !s.submitted && (!s.endsAt || s.endsAt > Date.now()), left: s.endsAt ? (s.endsAt - Date.now()) / 1000 : null };
+    }
+  };
+})();
