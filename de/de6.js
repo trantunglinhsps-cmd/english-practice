@@ -68,12 +68,12 @@ Some schools are now making cooking lessons [[21]], believing that the ability t
       title: "Key word transformation",
       instructions: "For questions 25–30, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
       questions: [
-        { n: 25, s1: "Nobody in the class was as tall as Peter.", key: "TALLEST", before: "Peter", after: "in the class.", ans: ["was the tallest", "was the tallest person", "was the tallest student", "was the tallest boy", "was the tallest pupil"], ex: "So sánh nhất: the tallest (in the class)." },
-        { n: 26, s1: "I find it difficult to understand his accent.", key: "DIFFICULTY", before: "I", after: "his accent.", ans: ["have difficulty understanding", "have difficulty in understanding"], ex: "have difficulty (in) doing sth." },
-        { n: 27, s1: "\"Have you finished your homework?\" my mother asked me.", key: "IF", before: "My mother asked me", after: "my homework.", ans: ["if i had finished", "if i'd finished"], ex: "Câu hỏi gián tiếp Yes/No: if + lùi thì (quá khứ hoàn thành)." },
-        { n: 28, s1: "My brother started work at the bank in 2020.", key: "WORKED", before: "My brother", after: "the bank since 2020.", ans: ["has worked at", "has worked for", "'s worked at", "'s worked for"], ex: "Hiện tại hoàn thành + since + mốc thời gian." },
-        { n: 29, s1: "The teacher made us rewrite the essay.", key: "WERE", before: "We", after: "the essay.", ans: ["were made to rewrite"], ex: "Bị động của make sb do: be made to do sth." },
-        { n: 30, s1: "I would prefer you not to smoke here.", key: "RATHER", before: "I'd", after: "smoke here.", ans: ["rather you didn't", "rather you did not"], ex: "would rather + S + quá khứ đơn (mong người khác làm/không làm)." }
+        { n: 25, s1: "Nobody in the class was as tall as Peter.", key: "TALLEST", before: "Peter", after: "in the class.", marks: "was | the tallest/the tallest person/the tallest student/the tallest boy/the tallest pupil", ans: ["was the tallest", "was the tallest person", "was the tallest student", "was the tallest boy", "was the tallest pupil"], ex: "So sánh nhất: the tallest (in the class)." },
+        { n: 26, s1: "I find it difficult to understand his accent.", key: "DIFFICULTY", before: "I", after: "his accent.", marks: "have difficulty/have difficulty in | understanding", ans: ["have difficulty understanding", "have difficulty in understanding"], ex: "have difficulty (in) doing sth." },
+        { n: 27, s1: "\"Have you finished your homework?\" my mother asked me.", key: "IF", before: "My mother asked me", after: "my homework.", marks: "if | i had finished/i'd finished", ans: ["if i had finished", "if i'd finished"], ex: "Câu hỏi gián tiếp Yes/No: if + lùi thì (quá khứ hoàn thành)." },
+        { n: 28, s1: "My brother started work at the bank in 2020.", key: "WORKED", before: "My brother", after: "the bank since 2020.", marks: "has worked/'s worked | at/for", ans: ["has worked at", "has worked for", "'s worked at", "'s worked for"], ex: "Hiện tại hoàn thành + since + mốc thời gian." },
+        { n: 29, s1: "The teacher made us rewrite the essay.", key: "WERE", before: "We", after: "the essay.", marks: "were made | to rewrite", ans: ["were made to rewrite"], ex: "Bị động của make sb do: be made to do sth." },
+        { n: 30, s1: "I would prefer you not to smoke here.", key: "RATHER", before: "I'd", after: "smoke here.", marks: "rather you | didn't/did not", ans: ["rather you didn't", "rather you did not"], ex: "would rather + S + quá khứ đơn (mong người khác làm/không làm)." }
       ]
     },
     {
