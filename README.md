@@ -3,6 +3,7 @@
 Web luyện thi Cambridge B2 First đủ 5 kỹ năng (Reading, Use of English, Listening, Writing, Speaking): học từ vựng theo chủ đề, luyện dictation, practice đề, thi thử, lịch sử làm bài, công cụ nhập đề.
 
 Thanh menu bên trái:
+- **Học** – *Từ vựng theo chủ đề* (Danh sách từ, Thẻ ghi nhớ, Trắc nghiệm, Nghe & viết, Điền từ vào câu, Trò chơi: Nối từ / Xếp chữ / Thử thách 60 giây, Đoán từ qua định nghĩa tiếng Anh), *Luyện Dictation*, *Luyện viết câu* (dịch câu Việt → Anh; tả tranh bằng từ cho sẵn, có từ gây nhiễu).
 - **Luyện tập** – 5 mục Reading, Use of English, Listening, Writing, Speaking. Chọn Part rồi chọn bài (lấy từ các đề), làm xong bấm Kiểm tra để xem đáp án và giải thích. **Ôn câu sai** gom mọi câu sai/đúng một phần (Reading, UoE, Listening) để làm lại; làm đúng thì câu đó được gỡ khỏi danh sách.
 - **Luyện đề** – mỗi đề một mục; mở đề sẽ thấy trang chọn kỹ năng.
 - **Thi thử** – làm như thi thật: tính giờ, chỉ xem đáp án sau khi nộp, không chuyển kỹ năng giữa chừng.
@@ -40,7 +41,9 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `data.js` | Đề 1–3 |
 | `de/de4.js` … `de/de8.js` | Đề 4–8 (mỗi đề một file) |
 | `vocab-data.js`, `vocab-data-2.js`, `vocab.js` | Từ vựng theo chủ đề (20 chủ đề) |
+| `vocab-defs.js` | Định nghĩa tiếng Anh của 240 từ (dùng cho tab Đoán từ) |
 | `dictation-data.js`, `dictation-data-2.js`, `dictation.js` | Luyện dictation (15 bài) |
+| `write-data.js`, `write.js` | Luyện viết câu: 40 câu dịch (5 bài) và 21 tranh tả bằng từ cho sẵn |
 | `editor.js` | Công cụ nhập đề |
 | `sync.js` | Đồng bộ tiến độ lên server PHP (không dùng trên GitHub Pages) |
 
@@ -58,7 +61,7 @@ Thêm một đề mới thành file riêng: tạo `de/de9.js` (chép cấu trúc
 
 Thêm Listening/Writing/Speaking cho đề khác: tạo `de/skills-t9.js` (chép cấu trúc từ `de/skills-t8.js`, đổi `.t8` thành `.t9`), rồi thêm vào `MODULES` trong `auth.js` trước `"skills.js"`.
 
-Ảnh Speaking Part 2: ảnh miễn phí từ [Unsplash](https://unsplash.com) (Unsplash License, dùng tự do, không cần xin phép), nhúng trực tiếp qua `img: "https://images.unsplash.com/photo-…"` trong `part2.photos`. Nếu ảnh không tải được (mất mạng), web tự hiện emoji `icon` thay thế. Đổi ảnh: tìm ảnh trên Unsplash (tránh ảnh "Unsplash+"), mở ảnh, chép mã sau `photo-` vào đường dẫn.
+Ảnh Speaking Part 2 và tab Tả tranh: ảnh miễn phí từ [Unsplash](https://unsplash.com) (Unsplash License, dùng tự do, không cần xin phép), nhúng trực tiếp qua `img: "https://images.unsplash.com/photo-…"` trong `part2.photos`. Nếu ảnh không tải được (mất mạng), web tự hiện emoji `icon` thay thế. Đổi ảnh: tìm ảnh trên Unsplash (tránh ảnh "Unsplash+"), mở ảnh, chép mã sau `photo-` vào đường dẫn.
 
 ## Xem thử trên máy
 

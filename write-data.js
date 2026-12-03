@@ -1,0 +1,156 @@
+/* Dữ liệu "Luyện viết câu" (tự soạn).
+   - FCE_WRITE_TRANSLATE: dịch câu tiếng Việt sang tiếng Anh. "en" là các đáp án được chấp nhận (câu đầu là đáp án mẫu).
+   - FCE_WRITE_PICTURE: tả tranh bằng từ cho sẵn. "need" = từ phù hợp với tranh (dạng gốc, được chia lại khi viết),
+     "extra" = từ gây nhiễu (không hợp với tranh), "model" = câu mẫu. Ảnh lấy từ Unsplash (Unsplash License). */
+window.FCE_WRITE_TRANSLATE = [
+  {
+    id: "tenses", level: "B1", title: "Hiện tại & quá khứ", vi: "Hiện tại đơn/tiếp diễn, quá khứ đơn/tiếp diễn, used to",
+    items: [
+      { vi: "Tôi thường đi làm bằng xe buýt.", hint: "Hiện tại đơn + trạng từ tần suất (usually) đứng trước động từ thường.",
+        en: ["I usually go to work by bus.", "I usually take the bus to work.", "I often go to work by bus.", "I normally go to work by bus."] },
+      { vi: "Lúc bạn gọi, tôi đang nấu bữa tối.", hint: "Quá khứ tiếp diễn (was cooking) bị cắt ngang bởi quá khứ đơn (called).",
+        en: ["I was cooking dinner when you called.", "When you called, I was cooking dinner.", "I was making dinner when you called.", "When you called, I was making dinner.", "I was cooking dinner when you phoned."] },
+      { vi: "Hôm qua chúng tôi đã đến thăm bảo tàng lịch sử.", hint: "Quá khứ đơn với mốc thời gian yesterday.",
+        en: ["We visited the history museum yesterday.", "Yesterday we visited the history museum.", "We went to the history museum yesterday.", "Yesterday we went to the history museum.", "We visited the museum of history yesterday."] },
+      { vi: "Cô ấy không thích uống cà phê vào buổi tối.", hint: "like + V-ing hoặc like + to V; ngôi thứ ba số ít dùng doesn't.",
+        en: ["She doesn't like drinking coffee in the evening.", "She doesn't like to drink coffee in the evening.", "She doesn't like coffee in the evening.", "She doesn't like drinking coffee in the evenings."] },
+      { vi: "Hồi nhỏ tôi từng sống ở nông thôn.", hint: "used to + V: thói quen/trạng thái trong quá khứ, nay không còn.",
+        en: ["I used to live in the countryside when I was a child.", "When I was a child, I used to live in the countryside.", "I used to live in the countryside when I was young.", "When I was young, I used to live in the countryside.", "I used to live in the countryside when I was little."] },
+      { vi: "Bây giờ bọn trẻ đang chơi ngoài vườn.", hint: "Hiện tại tiếp diễn: am/is/are + V-ing.",
+        en: ["The children are playing in the garden now.", "The kids are playing in the garden now.", "Now the children are playing in the garden.", "The children are playing in the garden at the moment.", "The children are playing outside in the garden now."] },
+      { vi: "Bạn đã làm gì vào cuối tuần trước?", hint: "Câu hỏi quá khứ đơn: What did you do…?",
+        en: ["What did you do last weekend?", "What did you do at the weekend?", "What did you do on the weekend?"] },
+      { vi: "Chuyến tàu khởi hành lúc 7 giờ sáng mai.", hint: "Hiện tại đơn dùng cho lịch trình cố định (tàu, xe, phim…).",
+        en: ["The train leaves at 7 am tomorrow.", "The train leaves at seven o'clock tomorrow morning.", "The train leaves at 7 o'clock tomorrow morning.", "The train departs at 7 am tomorrow.", "The train leaves at 7 tomorrow morning.", "The train leaves at seven tomorrow morning."] }
+    ]
+  },
+  {
+    id: "perfect", level: "B1+", title: "Hiện tại hoàn thành & tương lai", vi: "for/since, ever, just, yet, will, be going to, tương lai hoàn thành",
+    items: [
+      { vi: "Tôi đã sống ở Hà Nội được mười năm.", hint: "Hiện tại hoàn thành (tiếp diễn) + for + khoảng thời gian.",
+        en: ["I have lived in Hanoi for ten years.", "I have been living in Hanoi for ten years.", "I have lived in Hanoi for 10 years.", "I have been living in Hanoi for 10 years."] },
+      { vi: "Bạn đã bao giờ đến Nhật Bản chưa?", hint: "Have you ever been to…? (been to = đã từng đến rồi về).",
+        en: ["Have you ever been to Japan?", "Have you ever visited Japan?"] },
+      { vi: "Tôi vừa mới làm xong bài tập về nhà.", hint: "have just + V3: vừa mới làm xong.",
+        en: ["I have just finished my homework.", "I just finished my homework.", "I have just done my homework.", "I have just finished doing my homework."] },
+      { vi: "Chúng tôi vẫn chưa quyết định sẽ đi đâu.", hint: "haven't … yet; where to go = where we will go.",
+        en: ["We haven't decided where to go yet.", "We still haven't decided where to go.", "We haven't decided where we are going yet.", "We haven't decided where we will go yet.", "We haven't yet decided where to go.", "We still haven't decided where we are going."] },
+      { vi: "Tôi nghĩ ngày mai trời sẽ mưa.", hint: "Dự đoán: will hoặc be going to.",
+        en: ["I think it will rain tomorrow.", "I think it is going to rain tomorrow.", "I think it'll be rainy tomorrow."] },
+      { vi: "Tháng sau chúng tôi sẽ đi Đà Nẵng.", hint: "Kế hoạch đã sắp xếp: hiện tại tiếp diễn hoặc be going to.",
+        en: ["We are going to Da Nang next month.", "We are going to go to Da Nang next month.", "Next month we are going to Da Nang.", "We will go to Da Nang next month.", "We are travelling to Da Nang next month.", "We are visiting Da Nang next month."] },
+      { vi: "Cô ấy đã dạy tiếng Anh từ năm 2015.", hint: "Hiện tại hoàn thành (tiếp diễn) + since + mốc thời gian.",
+        en: ["She has taught English since 2015.", "She has been teaching English since 2015."] },
+      { vi: "Đến cuối năm nay, tôi sẽ tiết kiệm đủ tiền để mua một chiếc ô tô.", hint: "Tương lai hoàn thành: By + mốc, will have + V3.",
+        en: ["By the end of this year, I will have saved enough money to buy a car.", "I will have saved enough money to buy a car by the end of this year.", "By the end of the year, I will have saved enough money to buy a car.", "By the end of this year, I will have saved enough to buy a car."] }
+    ]
+  },
+  {
+    id: "conditionals", level: "B2", title: "Câu điều kiện & ước muốn", vi: "Điều kiện loại 1, 2, 3, wish, if only, unless, as long as",
+    items: [
+      { vi: "Nếu trời mưa, chúng tôi sẽ ở nhà.", hint: "Điều kiện loại 1: If + hiện tại đơn, will + V.",
+        en: ["If it rains, we will stay at home.", "If it rains, we will stay home.", "We will stay at home if it rains.", "We will stay home if it rains."] },
+      { vi: "Nếu tôi là bạn, tôi sẽ nhận công việc đó.", hint: "Điều kiện loại 2 để khuyên: If I were you, I would…",
+        en: ["If I were you, I would take that job.", "If I were you, I would accept that job.", "If I were you, I would take the job.", "If I were you, I would accept the job.", "If I was you, I would take that job.", "I would take that job if I were you."] },
+      { vi: "Nếu có nhiều thời gian hơn, tôi sẽ học chơi đàn piano.", hint: "Điều kiện loại 2 (không có thật ở hiện tại): If + quá khứ đơn, would + V.",
+        en: ["If I had more time, I would learn to play the piano.", "If I had more time, I would learn the piano.", "I would learn to play the piano if I had more time.", "If I had more time, I would learn how to play the piano."] },
+      { vi: "Nếu bạn dậy sớm hơn thì bạn đã không bị lỡ chuyến xe buýt.", hint: "Điều kiện loại 3: If + had V3, would have V3.",
+        en: ["If you had got up earlier, you wouldn't have missed the bus.", "If you had woken up earlier, you wouldn't have missed the bus.", "If you had gotten up earlier, you wouldn't have missed the bus.", "You wouldn't have missed the bus if you had got up earlier."] },
+      { vi: "Tôi ước tôi có thể nói tiếng Pháp.", hint: "wish + could/quá khứ đơn: ước điều không có thật ở hiện tại.",
+        en: ["I wish I could speak French.", "I wish I spoke French.", "I wish I was able to speak French."] },
+      { vi: "Giá mà hôm qua tôi đã không ăn nhiều như vậy.", hint: "wish / if only + had (not) V3: hối tiếc về quá khứ.",
+        en: ["I wish I hadn't eaten so much yesterday.", "If only I hadn't eaten so much yesterday.", "I wish I hadn't eaten that much yesterday.", "If only I hadn't eaten that much yesterday."] },
+      { vi: "Nếu bạn không học chăm chỉ, bạn sẽ không đỗ kỳ thi.", hint: "unless = if … not (động từ sau unless ở thể khẳng định).",
+        en: ["Unless you study hard, you won't pass the exam.", "You won't pass the exam unless you study hard.", "If you don't study hard, you won't pass the exam.", "You won't pass the exam if you don't study hard.", "Unless you work hard, you won't pass the exam."] },
+      { vi: "Tôi sẽ cho bạn mượn xe miễn là bạn lái cẩn thận.", hint: "as long as / provided (that) / providing: miễn là.",
+        en: ["I will lend you my car as long as you drive carefully.", "I will lend you my car provided that you drive carefully.", "I will lend you my car provided you drive carefully.", "I will lend you my car providing you drive carefully.", "I will lend you the car as long as you drive carefully.", "I will lend you my car so long as you drive carefully."] }
+    ]
+  },
+  {
+    id: "passive", level: "B2", title: "Bị động & câu tường thuật", vi: "Bị động các thì, have something done, tường thuật, It is said that…",
+    items: [
+      { vi: "Ngôi nhà này được xây vào năm 1990.", hint: "Bị động quá khứ đơn: was/were + V3.",
+        en: ["This house was built in 1990."] },
+      { vi: "Tiếng Anh được nói ở nhiều quốc gia.", hint: "Bị động hiện tại đơn: am/is/are + V3.",
+        en: ["English is spoken in many countries.", "English is spoken in a lot of countries.", "English is spoken in lots of countries."] },
+      { vi: "Xe của tôi đang được sửa.", hint: "Bị động hiện tại tiếp diễn: is/are being + V3.",
+        en: ["My car is being repaired.", "My car is being fixed.", "My car is being repaired at the moment.", "My car is being repaired now."] },
+      { vi: "Hôm qua tôi đi cắt tóc (thợ cắt cho tôi).", hint: "have/get something done: nhờ người khác làm.",
+        en: ["I had my hair cut yesterday.", "I got my hair cut yesterday.", "Yesterday I had my hair cut.", "Yesterday I got my hair cut."] },
+      { vi: "Cô ấy nói rằng cô ấy rất mệt.", hint: "Tường thuật: lùi thì (is → was).",
+        en: ["She said that she was very tired.", "She said she was very tired.", "She said that she was really tired.", "She said she was really tired."] },
+      { vi: "Anh ấy hỏi tôi sống ở đâu.", hint: "Câu hỏi tường thuật: không đảo ngữ, lùi thì (where I lived).",
+        en: ["He asked me where I lived.", "He asked where I lived.", "He asked me where I live.", "He asked me where I was living."] },
+      { vi: "Cô giáo bảo chúng tôi không được nói chuyện trong giờ học.", hint: "tell somebody (not) to do something.",
+        en: ["The teacher told us not to talk in class.", "The teacher told us not to talk during the lesson.", "The teacher told us not to talk during class.", "The teacher told us not to talk in the lesson.", "Our teacher told us not to talk in class."] },
+      { vi: "Người ta nói rằng anh ấy là một đầu bếp giỏi.", hint: "It is said that… / He is said to be…",
+        en: ["He is said to be a good cook.", "It is said that he is a good cook.", "He is said to be a good chef.", "It is said that he is a good chef.", "People say that he is a good cook.", "People say he is a good cook.", "They say that he is a good cook."] }
+    ]
+  },
+  {
+    id: "structures", level: "B2", title: "Mệnh đề quan hệ & cấu trúc FCE", vi: "who/which/that, be used to, so…that, although, afford, should, look forward to",
+    items: [
+      { vi: "Người phụ nữ sống cạnh nhà tôi là bác sĩ.", hint: "Mệnh đề quan hệ với who (chỉ người).",
+        en: ["The woman who lives next door to me is a doctor.", "The woman who lives next door is a doctor.", "The woman who lives next to me is a doctor.", "The woman living next door is a doctor.", "The woman that lives next door is a doctor.", "The woman who lives next to my house is a doctor."] },
+      { vi: "Đây là cuốn sách mà tôi đã kể với bạn.", hint: "Mệnh đề quan hệ làm tân ngữ (có thể bỏ that/which); giới từ about đứng cuối.",
+        en: ["This is the book I told you about.", "This is the book that I told you about.", "This is the book which I told you about.", "This is the book about which I told you."] },
+      { vi: "Tôi đã quen với việc dậy sớm.", hint: "be used to + V-ing: đã quen với.",
+        en: ["I am used to getting up early.", "I am used to waking up early.", "I have got used to getting up early.", "I got used to getting up early."] },
+      { vi: "Bộ phim chán đến nỗi chúng tôi bỏ về giữa chừng.", hint: "so + tính từ + that / such a + tính từ + danh từ + that.",
+        en: ["The film was so boring that we left halfway through.", "The movie was so boring that we left halfway through.", "It was such a boring film that we left halfway through.", "The film was so boring that we left in the middle.", "The film was so boring that we left before the end."] },
+      { vi: "Mặc dù trời lạnh, chúng tôi vẫn đi bơi.", hint: "Although/Even though + mệnh đề; Despite + danh từ/V-ing. Không dùng \"but\" cùng although.",
+        en: ["Although it was cold, we went swimming.", "Although it was cold, we still went swimming.", "Even though it was cold, we went swimming.", "Even though it was cold, we still went swimming.", "Despite the cold, we went swimming.", "We went swimming although it was cold.", "Despite the cold weather, we went swimming."] },
+      { vi: "Tôi không đủ tiền để mua chiếc điện thoại đó.", hint: "can't afford (to buy) / not have enough money to…",
+        en: ["I can't afford to buy that phone.", "I can't afford that phone.", "I don't have enough money to buy that phone.", "I haven't got enough money to buy that phone.", "I can't afford to buy that mobile phone."] },
+      { vi: "Bạn nên đi khám bác sĩ.", hint: "should / ought to / had better + V.",
+        en: ["You should see a doctor.", "You should go to the doctor.", "You ought to see a doctor.", "You had better see a doctor.", "You should go and see a doctor.", "You should go to see a doctor."] },
+      { vi: "Tôi rất mong được gặp lại bạn.", hint: "look forward to + V-ing (to là giới từ).",
+        en: ["I am really looking forward to seeing you again.", "I am looking forward to seeing you again.", "I look forward to seeing you again.", "I really look forward to seeing you again."] }
+    ]
+  }
+];
+
+window.FCE_WRITE_PICTURE = [
+  { img: "1758270705518-b61b40527e76", need: ["student", "gather", "laptop", "discuss", "project"], extra: ["kitchen", "sleep", "rain"],
+    model: ["A group of students have gathered around a laptop to discuss their project."] },
+  { img: "1758612214848-04e700d192ce", need: ["woman", "wear", "headphones", "laptop", "home"], extra: ["crowd", "football", "cook"],
+    model: ["A woman is wearing headphones and working on her laptop at home."] },
+  { img: "1674230316788-d9c8b92f0d63", need: ["girl", "laugh", "tent", "forest", "camping"], extra: ["office", "computer", "bored"],
+    model: ["Two girls are laughing next to their tent while they are camping in the forest."] },
+  { img: "1781439943579-7a4e198c52e9", need: ["tourist", "take", "photo", "river", "city"], extra: ["farm", "tractor", "snow"],
+    model: ["Some tourists are taking photos of the city from beside the river."] },
+  { img: "1574943320219-553eb213f72d", need: ["farmer", "drive", "tractor", "field", "work"], extra: ["beach", "laptop", "dance"],
+    model: ["A farmer is working in a field and driving a large tractor."] },
+  { img: "1587582423116-ec07293f0395", need: ["builder", "stand", "wooden", "frame", "house"], extra: ["swim", "library", "delicious"],
+    model: ["A builder is standing on a wooden frame, helping to build a new house."] },
+  { img: "1662496165488-e991adef3ac7", need: ["parents", "baby", "celebrate", "birthday", "cake"], extra: ["exam", "traffic", "tired"],
+    model: ["The parents are celebrating their baby's birthday with a cake."] },
+  { img: "1759694384846-fe2e5c46e76e", need: ["basketball", "player", "stand", "together", "team"], extra: ["kitchen", "painting", "quiet"],
+    model: ["The basketball players are standing together as a team before the match."] },
+  { img: "1638598124048-10c5b3f2f964", need: ["surgeon", "wear", "mask", "operation", "hospital"], extra: ["holiday", "guitar", "picnic"],
+    model: ["Some surgeons wearing green gowns and masks are carrying out an operation in a hospital."] },
+  { img: "1761839257664-ecba169506c1", need: ["seller", "arrange", "fresh", "vegetable", "market"], extra: ["snow", "desk", "sad"],
+    model: ["A seller is arranging fresh vegetables on a stall at the market."] },
+  { img: "1764006145420-df3006edf060", need: ["woman", "help", "elderly", "man", "wheelchair"], extra: ["stadium", "homework", "fast"],
+    model: ["A young woman is helping an elderly man to walk next to his wheelchair."] },
+  { img: "1664382953647-5c6c76dd63b9", need: ["teacher", "help", "student", "laptop", "explain"], extra: ["beach", "cook", "noisy"],
+    model: ["A teacher is helping a student with her work on the laptop and explaining what to do."] },
+  { img: "1725215956940-91f616b95443", need: ["woman", "concentrate", "play", "music", "violin"], extra: ["football", "garden", "hungry"],
+    model: ["A woman is concentrating hard as she plays music on her violin."] },
+  { img: "1565035010268-a3816f98589a", need: ["excited", "crowd", "concert", "raise", "hands"], extra: ["library", "alone", "sleepy"],
+    model: ["An excited crowd at a concert are raising their hands in the air."] },
+  { img: "1665413811870-5b29a250f64a", need: ["fan", "stadium", "cheer", "team", "match"], extra: ["hospital", "quiet", "cook"],
+    model: ["Thousands of fans in the stadium are cheering for their team during the match."] },
+  { img: "1758687125866-6b9d86d41cc5", need: ["father", "son", "sofa", "watch", "television"], extra: ["mountain", "run", "exam"],
+    model: ["A father and his son are relaxing on the sofa and watching television together."] },
+  { img: "1577896849786-738ed6c78bd3", need: ["family", "fun", "play", "board", "game"], extra: ["office", "rain", "argue"],
+    model: ["The family are having fun playing a board game together."] },
+  { img: "1717753045265-fa6ab160384a", need: ["family", "ride", "bike", "path", "forest"], extra: ["kitchen", "computer", "swim"],
+    model: ["A family are riding their bikes along a path through the forest."] },
+  { img: "1622021142947-da7dedc7c39a", need: ["chef", "cook", "kitchen", "prepare", "food"], extra: ["beach", "ball", "sleep"],
+    model: ["A chef is cooking in the kitchen and preparing food for the customers."] },
+  { img: "1752250135835-0b3640b7c559", need: ["elderly", "men", "chess", "bench", "park"], extra: ["swim", "classroom", "angry"],
+    model: ["Two elderly men are playing chess on a bench in the park."] },
+  { img: "1714646184215-f7af62f72f80", need: ["young", "men", "play", "video", "game"], extra: ["farm", "umbrella", "cook"],
+    model: ["Two young men are playing a video game together and having fun."] }
+];

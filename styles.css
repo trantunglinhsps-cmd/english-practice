@@ -693,3 +693,80 @@ body.booting > * { visibility: hidden; }
 }
 
 .d-voice { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+
+/* ---------- Từ vựng: Điền từ, Trò chơi, Đoán từ ---------- */
+.v-note { font-size: 13px; margin: 6px 0 10px; }
+.vgap-sentence { font-size: 19px; line-height: 1.7; margin: 8px 0 18px; }
+.vgap { display: inline-block; min-width: 80px; padding: 0 8px; border-bottom: 2px solid var(--primary); color: var(--primary); font-weight: 700; text-align: center; }
+.vgap.ok { color: var(--success); border-color: var(--success); }
+.vgap.bad { color: var(--danger); border-color: var(--danger); }
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.game-card { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-align: left; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); color: var(--text); cursor: pointer; font: inherit; }
+.game-card:hover { border-color: var(--primary); }
+.game-card .ic { font-size: 30px; }
+.game-card strong { font-size: 16px; }
+.game-card .best { font-size: 12.5px; font-weight: 700; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 2px 10px; }
+.game-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.m-col { display: flex; flex-direction: column; gap: 8px; }
+.m-item { padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 15px; text-align: left; cursor: pointer; transition: all .15s; }
+.m-item:hover:not(:disabled) { border-color: var(--primary); }
+.m-item.sel { border-color: var(--primary); background: var(--primary-soft); }
+.m-item.wrong { border-color: var(--danger); background: var(--danger-soft); animation: shake .3s; }
+.m-item.done { border-color: var(--success); background: var(--success-soft); color: var(--success); opacity: .55; cursor: default; }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.s-hint { font-size: 16px; margin: 6px 0 14px; }
+.s-hint .pos, .v-note .pos { font-size: 12px; font-style: italic; color: var(--muted); margin-right: 4px; }
+.s-slots { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; min-height: 46px; }
+.s-slot { display: inline-grid; place-items: center; width: 38px; height: 44px; border-bottom: 3px solid var(--border-strong); font-size: 22px; font-weight: 800; text-transform: lowercase; }
+.s-slot.on { border-color: var(--primary); color: var(--primary); }
+.s-slots.ok .s-slot { border-color: var(--success); color: var(--success); }
+.s-slots.bad .s-slot { border-color: var(--danger); color: var(--danger); }
+.s-gap { display: inline-block; width: 14px; }
+.s-tiles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.s-tile { width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
+.s-tile:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.s-tile:disabled { opacity: .25; cursor: default; }
+.quiz-q.flash-ok { animation: flashok .4s; }
+.quiz-q.flash-bad { animation: flashbad .4s; }
+@keyframes flashok { from { color: var(--success); } }
+@keyframes flashbad { from { color: var(--danger); } }
+.guess-def { font-size: 19px; line-height: 1.6; font-style: italic; margin: 10px 0 8px; padding: 14px 16px; border-left: 4px solid var(--primary); background: var(--bg-soft); border-radius: 0 12px 12px 0; }
+.g-pattern { font-family: ui-monospace, Menlo, monospace; font-weight: 700; color: var(--primary); letter-spacing: 1px; }
+
+/* ---------- Luyện viết câu ---------- */
+.w-h2 { font-size: 18px; margin: 26px 0 6px; }
+.w-pic-card { max-width: 640px; margin-top: 10px; }
+.w-vi { font-size: 21px; font-weight: 700; line-height: 1.5; margin: 16px 0 10px; }
+.w-hint { font-size: 14px; color: var(--text-2); background: var(--primary-soft); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; }
+.w-input { width: 100%; font-size: 16.5px; line-height: 1.5; resize: vertical; }
+.w-input.w-ok { border-color: var(--success); }
+.w-input.w-close { border-color: #d97706; }
+.w-input.w-bad { border-color: var(--danger); }
+.w-actions { margin-top: 12px; align-items: center; }
+.w-diff { font-size: 15.5px; margin-top: 8px; color: var(--text); }
+.w-answers { margin-top: 12px; padding: 12px 14px; border: 1px dashed var(--border-strong); border-radius: 12px; font-size: 15px; line-height: 1.7; }
+.w-answers strong { display: block; margin-bottom: 2px; }
+.w-review { text-align: left; margin: 14px 0; display: flex; flex-direction: column; gap: 8px; }
+.w-pic { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.w-photo { margin: 0; border-radius: 12px; overflow: hidden; background: var(--bg-soft); aspect-ratio: 4 / 3; position: relative; }
+.w-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.w-photo figcaption { display: none; position: absolute; inset: 0; place-items: center; text-align: center; padding: 16px; }
+.w-photo.failed figcaption { display: grid; }
+.w-side p { margin: 0 0 10px; line-height: 1.55; }
+.w-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.w-chip { padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.w-chip:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.w-chip:disabled { cursor: default; }
+.w-chip.ok { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+.w-chip.bad { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); text-decoration: line-through; }
+.w-chip.miss { border-style: dashed; color: var(--muted); }
+.w-chip.dim { opacity: .4; text-decoration: line-through; }
+.w-notes { margin: 6px 0 0; padding-left: 4px; list-style: none; color: var(--text-2); }
+.w-notes li.ok { color: var(--success); }
+@media (max-width: 720px) {
+  .w-pic { grid-template-columns: 1fr; }
+  .match-board { gap: 8px; }
+  .m-item { font-size: 14px; padding: 10px; }
+  .vgap-sentence, .w-vi { font-size: 17px; }
+}
