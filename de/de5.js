@@ -68,12 +68,12 @@ However, city life also brings dangers. Traffic is a major cause of [[22]], and 
       title: "Key word transformation",
       instructions: "For questions 25–30, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
       questions: [
-        { n: 25, s1: "I'm sorry I didn't call you yesterday.", key: "APOLOGISE", before: "I", after: "calling you yesterday.", ans: ["apologise for not"], ex: "apologise for (not) doing sth." },
-        { n: 26, s1: "It took us three hours to drive to the coast.", key: "SPENT", before: "We", after: "to the coast.", ans: ["spent three hours driving"], ex: "spend + thời gian + V-ing." },
-        { n: 27, s1: "There weren't many people at the meeting.", key: "FEW", before: "There were", after: "at the meeting.", ans: ["very few people", "only a few people", "few people"], ex: "very few + danh từ số nhiều = rất ít." },
-        { n: 28, s1: "Simon regrets selling his old car.", key: "WISH", before: "Simon", after: "his old car.", ans: ["wishes he hadn't sold", "wishes he had not sold"], ex: "Tiếc nuối quá khứ: wish + quá khứ hoàn thành." },
-        { n: 29, s1: "I'm sure Jane didn't steal the money.", key: "CAN'T", before: "Jane", after: "the money.", ans: ["can't have stolen"], ex: "Suy đoán phủ định chắc chắn về quá khứ: can't have + V3." },
-        { n: 30, s1: "We postponed the match because of the storm.", key: "PUT", before: "The match", after: "because of the storm.", ans: ["was put off"], ex: "put off = hoãn; bị động: was put off." }
+        { n: 25, s1: "I'm sorry I didn't call you yesterday.", key: "APOLOGISE", before: "I", after: "calling you yesterday.", marks: "apologise | for not", ans: ["apologise for not"], ex: "apologise for (not) doing sth." },
+        { n: 26, s1: "It took us three hours to drive to the coast.", key: "SPENT", before: "We", after: "to the coast.", marks: "spent three hours | driving", ans: ["spent three hours driving"], ex: "spend + thời gian + V-ing." },
+        { n: 27, s1: "There weren't many people at the meeting.", key: "FEW", before: "There were", after: "at the meeting.", marks: "very few/only a few/few | people", ans: ["very few people", "only a few people", "few people"], ex: "very few + danh từ số nhiều = rất ít." },
+        { n: 28, s1: "Simon regrets selling his old car.", key: "WISH", before: "Simon", after: "his old car.", marks: "wishes he | hadn't sold/had not sold", ans: ["wishes he hadn't sold", "wishes he had not sold"], ex: "Tiếc nuối quá khứ: wish + quá khứ hoàn thành." },
+        { n: 29, s1: "I'm sure Jane didn't steal the money.", key: "CAN'T", before: "Jane", after: "the money.", marks: "can't have | stolen", ans: ["can't have stolen"], ex: "Suy đoán phủ định chắc chắn về quá khứ: can't have + V3." },
+        { n: 30, s1: "We postponed the match because of the storm.", key: "PUT", before: "The match", after: "because of the storm.", marks: "was put | off", ans: ["was put off"], ex: "put off = hoãn; bị động: was put off." }
       ]
     },
     {
