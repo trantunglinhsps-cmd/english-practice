@@ -68,12 +68,12 @@ However, attitudes are beginning to change. Second-hand clothes are becoming inc
       title: "Key word transformation",
       instructions: "For questions 25–30, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.",
       questions: [
-        { n: 25, s1: "You must not use your phone during the exam.", key: "ALLOWED", before: "You", after: "your phone during the exam.", ans: ["are not allowed to use", "aren't allowed to use"], ex: "be not allowed to do sth = không được phép." },
-        { n: 26, s1: "It was a mistake for me to lend him money.", key: "SHOULD", before: "I", after: "him money.", ans: ["shouldn't have lent", "should not have lent"], ex: "shouldn't have + V3 = lẽ ra không nên làm (nhưng đã làm)." },
-        { n: 27, s1: "The children were so excited that they couldn't sleep.", key: "TOO", before: "The children were", after: "sleep.", ans: ["too excited to"], ex: "too + adj + to do sth." },
-        { n: 28, s1: "I'm not used to getting up so early.", key: "ACCUSTOMED", before: "I", after: "getting up so early.", ans: ["am not accustomed to", "'m not accustomed to"], ex: "be accustomed to + V-ing = quen với." },
-        { n: 29, s1: "She started learning Chinese when she was ten.", key: "SINCE", before: "She", after: "she was ten.", ans: ["has been learning chinese since", "has learned chinese since", "has learnt chinese since", "'s been learning chinese since"], ex: "Hiện tại hoàn thành (tiếp diễn) + since + mốc thời gian." },
-        { n: 30, s1: "It's a pity we didn't take more photos.", key: "ONLY", before: "If", after: "more photos.", ans: ["only we had taken", "only we'd taken"], ex: "If only + quá khứ hoàn thành = giá mà (tiếc về quá khứ)." }
+        { n: 25, s1: "You must not use your phone during the exam.", key: "ALLOWED", before: "You", after: "your phone during the exam.", marks: "are not allowed/aren't allowed | to use", ans: ["are not allowed to use", "aren't allowed to use"], ex: "be not allowed to do sth = không được phép." },
+        { n: 26, s1: "It was a mistake for me to lend him money.", key: "SHOULD", before: "I", after: "him money.", marks: "shouldn't have/should not have | lent", ans: ["shouldn't have lent", "should not have lent"], ex: "shouldn't have + V3 = lẽ ra không nên làm (nhưng đã làm)." },
+        { n: 27, s1: "The children were so excited that they couldn't sleep.", key: "TOO", before: "The children were", after: "sleep.", marks: "too excited | to", ans: ["too excited to"], ex: "too + adj + to do sth." },
+        { n: 28, s1: "I'm not used to getting up so early.", key: "ACCUSTOMED", before: "I", after: "getting up so early.", marks: "am not/'m not | accustomed to", ans: ["am not accustomed to", "'m not accustomed to"], ex: "be accustomed to + V-ing = quen với." },
+        { n: 29, s1: "She started learning Chinese when she was ten.", key: "SINCE", before: "She", after: "she was ten.", marks: "has been learning/has learned/has learnt/'s been learning | chinese since", ans: ["has been learning chinese since", "has learned chinese since", "has learnt chinese since", "'s been learning chinese since"], ex: "Hiện tại hoàn thành (tiếp diễn) + since + mốc thời gian." },
+        { n: 30, s1: "It's a pity we didn't take more photos.", key: "ONLY", before: "If", after: "more photos.", marks: "only we had/only we'd | taken", ans: ["only we had taken", "only we'd taken"], ex: "If only + quá khứ hoàn thành = giá mà (tiếc về quá khứ)." }
       ]
     },
     {
