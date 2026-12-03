@@ -165,9 +165,9 @@ I have now completed the race four times. People often ask me why I keep going b
 
   {
     id: "t2",
-    label: "Đề 2 (P1–4)",
-    title: "Đề 2 – Use of English (Part 1–4)",
-    examMinutes: 45,
+    label: "Đề 2 (Full P1–7)",
+    title: "Đề 2 – Reading & Use of English (Part 1–7)",
+    examMinutes: 75,
     parts: [
       {
         n: 1, section: "READING", type: "mc-cloze", points: 1,
@@ -239,15 +239,99 @@ Critics point out, however, that the [[21]] of batteries has an environmental im
           { n: 29, s1: "I'd prefer to stay at home tonight.", key: "RATHER", before: "I", after: "at home tonight.", marks: "would rather/'d rather | stay", ans: ["would rather stay", "'d rather stay"], ex: "would rather + V nguyên mẫu." },
           { n: 30, s1: "He started playing the guitar ten years ago.", key: "BEEN", before: "He", after: "the guitar for ten years.", marks: "has been/'s been | playing", ans: ["has been playing", "'s been playing"], ex: "Hiện tại hoàn thành tiếp diễn + for + khoảng thời gian." }
         ]
+      },
+      {
+        n: 5, section: "READING", type: "mc-reading", points: 2,
+        heading: "Part 5: Multiple choice",
+        title: "On air",
+        instructions: "You are going to read an article by a student who started a school podcast. For questions 31–36, choose the answer (A, B, C or D) which you think fits best according to the text.",
+        passage: `It began as a joke. My friend Lucas and I complained constantly that the school newsletter was boring – lists of sports results, reminders about lost property, nothing anyone actually wanted to read. One lunchtime he said, half seriously, that we should make our own news programme. I pointed out that neither of us knew anything about recording, editing or, for that matter, journalism. "That's what makes it interesting," he replied. By the end of the week he had borrowed a microphone from his uncle and booked the music room for Thursday afternoons.
+
+Our first episode was, to put it kindly, a disaster. We had decided not to write a script because we wanted it to sound natural. In practice, this meant long silences, both of us talking at once, and a ten-minute discussion of the canteen menu that went nowhere. When we played it back, Lucas laughed so hard he had to leave the room. I didn't find it funny at all. I had imagined something polished and professional, and the gap between that and what we had produced made me want to give up immediately.
+
+It was our head of English, Mr Okafor, who persuaded us to continue. He had overheard the recording through the music room door and, rather than criticising it, asked whether he could listen to the whole thing. Afterwards he told us that the best moment was a two-minute interview with the school caretaker, which we had almost cut. "People like hearing voices they don't usually hear," he said. "Find more of those."
+
+That advice shaped everything we did afterwards. Instead of talking to each other, we started talking to people around the school whose stories nobody had asked about: the dinner lady who had worked there for thirty years, a Year 7 student who had arrived from abroad knowing no English, the groundsman who knew the name of every bird on the playing fields. We still didn't write full scripts, but we prepared our questions carefully and learned to stay quiet while people answered. Some of our best material came from the pauses we had once been so afraid of.
+
+Listener numbers grew slowly. For the first term only our families and a few teachers listened, and I had to stop myself checking the figures every hour. Then an episode about the caretaker's hobby – he builds model ships inside bottles – was shared by the local newspaper, and suddenly we had hundreds of listeners, many of whom had no connection with the school at all. Lucas was thrilled. I was mostly nervous, because I knew it meant people would now expect every episode to be just as good.
+
+We have now made over forty episodes, and I have become much more relaxed about mistakes. Not every interview works, and some weeks we have nothing worth broadcasting. But I have learned that the things I was most anxious about at the start – sounding unprofessional, having nothing important to say – matter far less than I thought. What listeners respond to is honesty. Next year Lucas and I leave for different universities, and we are training a group of younger students to take over. I have told them exactly what Mr Okafor told us.`,
+        questions: [
+          { n: 31, q: "What was the writer's first reaction to Lucas's idea?", opts: ["She was excited because she had always wanted to be a journalist.", "She was worried that the school would not allow it.", "She doubted it would work because they lacked the necessary skills.", "She was keen as long as they could use proper equipment."], ans: 2, ex: "Đoạn 1: \"neither of us knew anything about recording, editing or… journalism\" – nghi ngờ vì thiếu kỹ năng." },
+          { n: 32, q: "How did the writer feel after hearing the first episode?", opts: ["amused by the mistakes they had made", "disappointed that it was so far from what she had imagined", "annoyed that Lucas had not prepared properly", "relieved that it was not any longer"], ans: 1, ex: "Đoạn 2: \"I had imagined something polished… the gap… made me want to give up\"." },
+          { n: 33, q: "Why did Mr Okafor think the interview with the caretaker was successful?", opts: ["It was short and well organised.", "It featured someone listeners rarely hear from.", "The caretaker was a confident speaker.", "It gave useful information about the school."], ans: 1, ex: "Đoạn 3: \"People like hearing voices they don't usually hear\"." },
+          { n: 34, q: "What does \"those\" refer to in the third paragraph?", opts: ["interviews with teachers", "short recordings", "unplanned moments", "voices that people seldom hear"], ans: 3, ex: "\"those\" thay cho \"voices they don't usually hear\" ở câu ngay trước." },
+          { n: 35, q: "When the newspaper shared an episode, the writer felt", opts: ["under pressure to keep the quality high.", "proud that strangers were listening.", "pleased because Lucas was so happy.", "annoyed that she had wasted time checking the figures."], ans: 0, ex: "Đoạn 5: \"I was mostly nervous… people would now expect every episode to be just as good\"." },
+          { n: 36, q: "What is the main point the writer makes in the final paragraph?", opts: ["Being genuine matters more than being perfect.", "Professional standards are essential for success.", "The podcast will probably end when they leave school.", "Younger students need more training than they did."], ans: 0, ex: "Đoạn 6: \"What listeners respond to is honesty\"; lo lắng về sự chuyên nghiệp \"matter far less than I thought\"." }
+        ]
+      },
+      {
+        n: 6, section: "READING", type: "gapped", points: 2,
+        heading: "Part 6: Gapped text",
+        title: "Life in a Lighthouse",
+        subtitle: "When Clare and Martin Doyle bought a disused lighthouse on a remote stretch of coast, their friends thought they had lost their minds.",
+        instructions: "You are going to read an article about a couple who live in a lighthouse. Six sentences have been removed from the article. Choose from the sentences A–G the one which fits each gap (37–42). There is one extra sentence which you do not need to use.",
+        passage: `The lighthouse stands on a narrow point of rock at the end of a two-kilometre track, and when the tide comes in, the track disappears under the sea twice a day. [[37]] "We had to check the tide tables before we could even go shopping," Clare laughs. "It changes the way you plan absolutely everything."
+
+The couple first saw the building on holiday six years ago. It had been empty since the light was automated in the 1990s, and the local council was looking for a buyer willing to restore it. [[38]] Martin, a retired engineer, was more cautious. "I could see how much work it needed. The roof leaked, the windows were broken, and there was no electricity at all."
+
+Restoring the lighthouse took almost three years. [[39]] Every bag of cement, every pane of glass and every piece of furniture had to be carried along the track or, when the weather allowed, brought in by boat. On several occasions, storms destroyed work they had only just finished.
+
+Living in such an isolated place has required other adjustments too. There is no mobile signal on the point, and the internet connection is slow and unreliable. [[40]] "At first I found it frustrating," Martin admits. "Now I think it's the best thing about living here. We actually talk to each other in the evenings."
+
+The couple are not completely alone, however. [[41]] Some come to photograph the building, others to watch the seals that gather on the rocks below. Clare has started offering short guided tours of the tower, and the money helps to pay for the constant repairs.
+
+Would they recommend the experience to others? Clare hesitates. [[42]] "You have to love wild weather and your own company. If you need shops and neighbours, this is not the place for you. But for us, waking up every morning to the sound of the sea is worth all the difficulties."`,
+        sentences: {
+          A: "The biggest difficulty was not the building work itself but getting materials to the site.",
+          B: "She says it is certainly not a life that would suit everyone.",
+          C: "In summer, a steady stream of visitors walks out along the track at low tide.",
+          D: "Clare fell in love with the place immediately.",
+          E: "The original lighthouse keepers were often responsible for rescuing sailors in trouble.",
+          F: "Watching films or making video calls is usually out of the question.",
+          G: "For the first year, that meant timing every trip to the mainland very carefully."
+        },
+        questions: [
+          { n: 37, ans: "G", ex: "\"that\" = việc con đường ngập nước hai lần mỗi ngày; câu sau nói phải xem bảng thuỷ triều trước khi đi chợ." },
+          { n: 38, ans: "D", ex: "Đối lập: Clare thích ngay – \"Martin… was more cautious\"." },
+          { n: 39, ans: "A", ex: "Câu sau giải thích: mọi vật liệu đều phải khiêng hoặc chở bằng thuyền tới." },
+          { n: 40, ans: "F", ex: "Hệ quả của mạng chậm, không sóng điện thoại; \"At first I found it frustrating\"." },
+          { n: 41, ans: "C", ex: "\"Some come to photograph…\" – \"Some\" là một phần trong số khách tham quan." },
+          { n: 42, ans: "B", ex: "Clare trả lời câu hỏi có nên khuyên người khác không; câu sau giải thích vì sao không hợp với mọi người." }
+        ]
+      },
+      {
+        n: 7, section: "READING", type: "matching", points: 1,
+        heading: "Part 7: Multiple matching",
+        title: "Working while the world sleeps",
+        instructions: "You are going to read an article in which four people talk about working at night. For questions 43–52, choose from the people (A–D). The people may be chosen more than once.",
+        people: [
+          { id: "A", name: "Hana – nurse", text: `I've worked night shifts on a children's ward for six years. People assume nights are quieter, but in many ways they're more demanding, because there are fewer staff and you often have to make decisions without a senior doctor beside you. That responsibility frightened me at first; now it's what I value most about the job. The hardest part is sleeping during the day. I've bought blackout curtains and I wear earplugs, but if a neighbour starts drilling, that's it. My friends have mostly stopped inviting me to things, which I understand, but it does sometimes make me feel cut off.` },
+          { id: "B", name: "Diego – radio presenter", text: `I present a phone-in programme from midnight until four. Most of my listeners are people who are awake when they don't want to be: new parents, people who can't sleep, shift workers on their break. The calls can be surprisingly personal. A woman once rang just to say it was the first anniversary of her husband's death and she needed to talk to someone. I'd never had any training for that kind of conversation, and I worried for days that I'd said the wrong thing. I chose nights deliberately, because the station lets me pick all the music, which would never happen during the day.` },
+          { id: "C", name: "Grace – astronomer", text: `Working at an observatory on a mountain means my nights depend entirely on the weather. If it's cloudy, there's nothing to observe, and I can spend a whole week of nights doing paperwork. When conditions are perfect, though, there's nowhere I'd rather be. Because telescope time is shared with researchers around the world, every hour is planned months in advance, so a technical problem can be very stressful. I live on the mountain for ten days at a time, then go home for ten. My family found the rhythm odd at first, but it actually means I get more uninterrupted time with them than most parents do.` },
+          { id: "D", name: "Sam – night porter", text: `I'm the only member of staff on duty in a small hotel between eleven at night and seven in the morning, so I deal with everything: late arrivals, guests who've locked themselves out, the occasional complaint about noise. I took the job while I was studying for an accountancy qualification, because quiet nights meant I could revise at the desk. I passed my exams two years ago, but I've stayed on, partly because I'd miss the people – you get to know the regular guests surprisingly well. The one thing I've never got used to is eating dinner at three in the morning. My body still thinks it's wrong.` }
+        ],
+        questions: [
+          { n: 43, q: "says the job involves more responsibility at night than people might expect", ans: "A", ex: "\"People assume nights are quieter… make decisions without a senior doctor\"." },
+          { n: 44, q: "originally took the job because it allowed time for something else", ans: "D", ex: "\"quiet nights meant I could revise at the desk\"." },
+          { n: 45, q: "has had to handle an emotional situation without being prepared for it", ans: "B", ex: "Cuộc gọi của người vợ goá – \"I'd never had any training for that kind of conversation\"." },
+          { n: 46, q: "says their working pattern has an unexpected benefit for family life", ans: "C", ex: "\"I get more uninterrupted time with them than most parents do\"." },
+          { n: 47, q: "finds that noise can stop them from resting properly", ans: "A", ex: "\"if a neighbour starts drilling, that's it\"." },
+          { n: 48, q: "chose to work at night because of the freedom it gives them", ans: "B", ex: "\"I chose nights deliberately, because the station lets me pick all the music\"." },
+          { n: 49, q: "sometimes spends long periods doing routine tasks", ans: "C", ex: "Trời nhiều mây thì \"a whole week of nights doing paperwork\"." },
+          { n: 50, q: "has continued in the job after their original reason for doing it no longer applied", ans: "D", ex: "\"I passed my exams two years ago, but I've stayed on\"." },
+          { n: 51, q: "feels their social life has suffered", ans: "A", ex: "\"My friends have mostly stopped inviting me… make me feel cut off\"." },
+          { n: 52, q: "says that their mealtimes still feel unnatural", ans: "D", ex: "\"eating dinner at three in the morning… My body still thinks it's wrong\"." }
+        ]
       }
     ]
   },
 
   {
     id: "t3",
-    label: "Đề 3 (P1–4)",
-    title: "Đề 3 – Use of English (Part 1–4)",
-    examMinutes: 45,
+    label: "Đề 3 (Full P1–7)",
+    title: "Đề 3 – Reading & Use of English (Part 1–7)",
+    examMinutes: 75,
     parts: [
       {
         n: 1, section: "READING", type: "mc-cloze", points: 1,
@@ -318,6 +402,90 @@ Many learners give up because progress seems [[21]] slow. The key to success is 
           { n: 28, s1: "Please don't tell anyone about this.", key: "KEEP", before: "Please", after: "yourself.", marks: "keep this/keep it | to", ans: ["keep this to", "keep it to"], ex: "keep sth to yourself = giữ bí mật." },
           { n: 29, s1: "It would be a good idea for you to book tickets in advance.", key: "BETTER", before: "You", after: "tickets in advance.", marks: "had better/'d better | book", ans: ["had better book", "'d better book"], ex: "had better + V nguyên mẫu." },
           { n: 30, s1: "The exam was easier than I expected.", key: "AS", before: "The exam was", after: "I expected.", marks: "not as/not so | difficult as/hard as", ans: ["not as difficult as", "not as hard as", "not so difficult as", "not so hard as"], ex: "not as + adj + as = không… bằng." }
+        ]
+      },
+      {
+        n: 5, section: "READING", type: "mc-reading", points: 2,
+        heading: "Part 5: Multiple choice",
+        title: "Waiting for wolves",
+        instructions: "You are going to read an extract from an article by a wildlife photographer. For questions 31–36, choose the answer (A, B, C or D) which you think fits best according to the text.",
+        passage: `I had been told that wildlife photography was ninety per cent waiting, but I don't think I truly understood what that meant until my first professional assignment. A nature magazine had agreed – somewhat to my surprise – to send me to a national park in the mountains to photograph wild wolves. I had sold them a few pictures of birds before, but this was different: a full feature, with a deadline and an editor expecting results. I spent the whole journey going over everything that could go wrong, and by the time I arrived I had convinced myself that the magazine had made a mistake in choosing me.
+
+My guide was a local shepherd called Ernesto, who had spent most of his life in the mountains and, I was told, knew the wolves better than any scientist. He was not what I had expected. He spoke very little, did not seem at all impressed by my expensive equipment, and on our first morning simply pointed at a hillside and said, "They will cross there. Maybe today, maybe next week." Then he sat down, took out a newspaper and began to read.
+
+For the first three days, nothing happened. We arrived in the dark, sat behind a low wall of stones he had built years before, and left in the dark. I tried to stay alert, scanning the hillside through my lens until my eyes ached, while Ernesto dozed or did crosswords. By the fourth day I was frustrated and, I'm ashamed to admit, beginning to wonder whether he was taking the job seriously. When I hinted at this, he looked at me with something like pity. "You are watching too hard," he said. "They can feel it."
+
+I didn't understand what he meant at the time, and I'm not sure I fully do now. But something about the comment made me relax. I stopped staring through the camera and started simply looking at the landscape: the way the light changed on the rocks, the movement of the grass, the birds that came and went. For the first time since arriving, I began to enjoy being there, rather than seeing every empty hour as a failure.
+
+On the sixth morning, Ernesto touched my arm without a word. Three wolves were moving along the ridge exactly where he had pointed, their grey coats almost invisible against the stone. My hands were trembling as I lifted the camera. I took perhaps forty pictures in under a minute, and then they were gone. Most of the photographs were blurred or badly framed. Two were good. One of them later appeared on the cover of the magazine.
+
+People sometimes ask me what the secret of wildlife photography is, and they are usually disappointed by my answer. It isn't the equipment, though that helps, or even technical skill. It's the ability to be patient without becoming desperate – to be ready for the moment while accepting that it may never come. I learned that from a man who, as far as I know, has never owned a camera.`,
+        questions: [
+          { n: 31, q: "How did the writer feel on the way to the national park?", opts: ["excited about the challenge ahead", "unsure whether the writer was the right person for the job", "confident because of previous success with the magazine", "worried that the equipment might not work"], ans: 1, ex: "Đoạn 1: \"I had convinced myself that the magazine had made a mistake in choosing me\"." },
+          { n: 32, q: "What surprised the writer about Ernesto at first?", opts: ["his detailed scientific knowledge", "his long explanations of how wolves behave", "his enthusiasm for photography", "his apparent lack of interest in the writer's work"], ans: 3, ex: "Đoạn 2: ít nói, \"did not seem at all impressed by my expensive equipment\", ngồi đọc báo." },
+          { n: 33, q: "On the fourth day, the writer", opts: ["suspected that Ernesto was not making enough effort.", "suggested moving to a different location.", "fell asleep while watching the hillside.", "considered returning home early."], ans: 0, ex: "Đoạn 3: \"beginning to wonder whether he was taking the job seriously\"." },
+          { n: 34, q: "What did Ernesto mean when he said \"You are watching too hard\"?", opts: ["The writer should use a different lens.", "The writer needed to take more breaks.", "The writer's anxiety was getting in the way.", "The wolves could see the camera."], ans: 2, ex: "Đoạn 3–4: sự căng thẳng cản trở; khi thư giãn, người viết mới bắt đầu quan sát và tận hưởng." },
+          { n: 35, q: "How does the writer describe the photographs taken on the sixth morning?", opts: ["They were all of excellent quality.", "Most were poor, but a couple were successful.", "They were ruined because the writer was shaking.", "There were too few to choose from."], ans: 1, ex: "Đoạn 5: \"Most of the photographs were blurred… Two were good\"." },
+          { n: 36, q: "According to the writer, the most important quality for a wildlife photographer is", opts: ["a calm acceptance that success is not guaranteed.", "having the right equipment.", "a high level of technical skill.", "detailed knowledge of the local area."], ans: 0, ex: "Đoạn 6: \"patient without becoming desperate… accepting that it may never come\"." }
+        ]
+      },
+      {
+        n: 6, section: "READING", type: "gapped", points: 2,
+        heading: "Part 6: Gapped text",
+        title: "A Day with a Zookeeper",
+        subtitle: "Head keeper Priya Raman explains what really goes on behind the scenes at a city zoo.",
+        instructions: "You are going to read an article about a zookeeper. Six sentences have been removed from the article. Choose from the sentences A–G the one which fits each gap (37–42). There is one extra sentence which you do not need to use.",
+        passage: `Most visitors imagine that a zookeeper's day is spent feeding animals and cleaning enclosures. Those things are certainly part of it, but they take up less time than people think. [[37]] Every animal has a file, and keepers write down everything from how much it has eaten to small changes in its behaviour.
+
+My day starts at seven, two hours before the gates open. The first job is to check every animal in my section, which includes the giraffes, the zebras and a family of red pandas. [[38]] A giraffe that is standing slightly differently or a panda that hasn't touched its breakfast might be the first sign of illness, and catching problems early can make an enormous difference.
+
+Much of the rest of the morning is taken up with what we call enrichment. [[39]] We might hide food inside cardboard boxes, hang branches at different heights or introduce new smells into an enclosure. The red pandas, for example, love searching for bamboo shoots we've buried in their straw.
+
+Training is another important part of the job, though it isn't about teaching tricks. [[40]] Our giraffes, for instance, have learned to stand still and lift a foot when asked, which means the vet can check their hooves without having to put them to sleep.
+
+In the afternoon I usually give a talk to visitors. I enjoy this more than I expected to, although the questions can be challenging. [[41]] I try to answer honestly, even when the subject is difficult, such as why some animals are kept in zoos at all.
+
+People often ask whether I get attached to the animals. Of course I do – it would be impossible not to. [[42]] When one of our older zebras died last year, several of us were genuinely upset for weeks. But you learn to accept it as part of the job, and to focus on giving every animal the best life you can while it is with you.`,
+        sentences: {
+          A: "This means giving animals activities that encourage their natural behaviour and stop them from getting bored.",
+          B: "You spend more time with them than with most of the people in your life.",
+          C: "A surprising amount of the job involves keeping detailed records.",
+          D: "Children in particular ask things that I have never thought about before.",
+          E: "Many zoos now breed endangered species so that they can later be released into the wild.",
+          F: "I'm not just counting them; I'm looking for anything unusual.",
+          G: "It's about getting animals used to procedures that help us care for them."
+        },
+        questions: [
+          { n: 37, ans: "C", ex: "Câu sau nói về hồ sơ của từng con vật – \"keepers write down everything\"." },
+          { n: 38, ans: "F", ex: "\"anything unusual\" → câu sau: con hươu đứng khác thường, gấu trúc không ăn." },
+          { n: 39, ans: "A", ex: "Giải thích \"enrichment\"; câu sau đưa ví dụ giấu thức ăn, treo cành cây." },
+          { n: 40, ans: "G", ex: "\"it isn't about teaching tricks\" → \"It's about…\"; ví dụ hươu nhấc chân để bác sĩ thú y kiểm tra." },
+          { n: 41, ans: "D", ex: "Nối tiếp \"the questions can be challenging\"." },
+          { n: 42, ans: "B", ex: "Giải thích vì sao không thể không gắn bó với các con vật." }
+        ]
+      },
+      {
+        n: 7, section: "READING", type: "matching", points: 1,
+        heading: "Part 7: Multiple matching",
+        title: "Festivals to remember",
+        instructions: "You are going to read an article in which four people describe a festival they went to. For questions 43–52, choose from the people (A–D). The people may be chosen more than once.",
+        people: [
+          { id: "A", name: "Marco – lantern festival", text: `I'd seen photographs of thousands of lanterns rising into the night sky and assumed the real thing couldn't possibly match them. I was wrong – if anything, the photos don't do it justice. What I hadn't expected was how crowded it would be. We waited in a field for nearly four hours before the lanterns were released, and at times it was quite uncomfortable. I also felt slightly uneasy about the impact on nature, since the lanterns have to come down somewhere. The organisers now use materials that break down naturally, which reassured me a little. Would I go again? Probably not, but I'm very glad I went once.` },
+          { id: "B", name: "Freya – folk music festival", text: `It's a tiny festival – maybe five hundred people – held in a farmer's field on an island. I first went by accident: my ferry was cancelled and I was stuck there for the weekend. I've been back every year since. There's no big stage and no famous names; musicians just sit in a circle and anyone can join in. The first year I only listened, but the second time someone handed me a fiddle and I played badly for an hour and loved every minute. The weather is usually terrible, which is part of the experience. Nobody expects comfort, so nobody complains.` },
+          { id: "C", name: "Kenji – tomato festival", text: `My friends persuaded me to go, and I'll admit I was reluctant. Throwing tomatoes at strangers for an hour didn't sound like my idea of fun, and I hate getting dirty. Once it started, though, I couldn't stop laughing. It's impossible to stay serious when you're covered in tomato juice and so is everyone around you. The clean-up afterwards was remarkably efficient – within a couple of hours the streets looked almost normal again. My one piece of advice: wear goggles. I didn't, and I spent the evening with very sore eyes.` },
+          { id: "D", name: "Amara – food festival", text: `I've lived in the same city all my life, but I'd never been to its food festival until a friend asked me to volunteer. I spent three days on a stall run by a family from East Africa, helping to serve dishes I'd never tasted before. By the end I could explain every item on the menu. It completely changed how I see my own neighbourhood – I'd walked past their restaurant for years without ever going in. The work was exhausting, and on the last day I could barely stand, but I've signed up again for next year, this time to run a stall of my own.` }
+        ],
+        questions: [
+          { n: 43, q: "found the event even better than pictures had suggested", ans: "A", ex: "\"the photos don't do it justice\"." },
+          { n: 44, q: "discovered the festival by chance", ans: "B", ex: "\"I first went by accident: my ferry was cancelled\"." },
+          { n: 45, q: "did not want to go at first", ans: "C", ex: "\"My friends persuaded me to go… I was reluctant\"." },
+          { n: 46, q: "learned something new about the place where they live", ans: "D", ex: "\"It completely changed how I see my own neighbourhood\"." },
+          { n: 47, q: "had concerns about the effect of the event on the environment", ans: "A", ex: "\"uneasy about the impact on nature, since the lanterns have to come down somewhere\"." },
+          { n: 48, q: "took part actively after only watching the first time", ans: "B", ex: "\"The first year I only listened, but the second time… handed me a fiddle\"." },
+          { n: 49, q: "had a minor physical problem because of a lack of preparation", ans: "C", ex: "\"wear goggles. I didn't… very sore eyes\"." },
+          { n: 50, q: "intends to take on a bigger role next time", ans: "D", ex: "\"this time to run a stall of my own\"." },
+          { n: 51, q: "says that poor conditions are accepted by everyone there", ans: "B", ex: "\"Nobody expects comfort, so nobody complains\"." },
+          { n: 52, q: "was impressed by how quickly things returned to normal", ans: "C", ex: "\"within a couple of hours the streets looked almost normal again\"." }
         ]
       }
     ]
