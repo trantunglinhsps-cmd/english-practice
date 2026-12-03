@@ -73,7 +73,7 @@
           <button class="btn btn-ghost sm" data-d="slow">🐢 Nghe chậm</button>
           <label class="ed-field inline"><span>Tốc độ</span>
             <select class="input sel" data-d-change="rate">${[[0.7, "Chậm"], [0.85, "Vừa"], [1, "Bình thường"]].map(([v, l]) => `<option value="${v}" ${Number(st.rate) === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
-          ${voices.length > 1 ? `<label class="ed-field inline"><span>Giọng</span><select class="input sel" data-d-change="voice" data-css="max-width:200px">${voices.map(v => `<option value="${esc(v.voiceURI)}" ${cv && cv.voiceURI === v.voiceURI ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select></label>` : ""}
+          ${voices.length ? `<span class="ed-field inline d-voice"><span>Giọng</span><strong>${cv ? esc(cv.name) : "mặc định"}</strong><button class="link" data-go="settings:voice">Đổi trong Cài đặt</button></span>` : ""}
         </div>
         <textarea class="input dict-input ${r ? (r.acc === 100 ? "correct" : "wrong") : ""}" id="dictInput" placeholder="Gõ câu bạn nghe được…" spellcheck="false" autocapitalize="off" ${st.checked ? "disabled" : ""}>${esc(st.value)}</textarea>
         <div class="legend"><span><span class="kbd">Enter</span> ${st.checked ? "sang câu tiếp" : "kiểm tra"}</span><span><span class="kbd">Shift</span>+<span class="kbd">Enter</span> xuống dòng</span><span><span class="kbd">Ctrl</span>+<span class="kbd">Space</span> nghe lại</span></div>

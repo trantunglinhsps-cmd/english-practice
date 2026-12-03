@@ -691,3 +691,5 @@ body.booting > * { visibility: hidden; }
   .pick-wrap { padding: 16px 14px 48px; }
   .crumb { font-size: 13.5px; }
 }
+
+.d-voice { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }

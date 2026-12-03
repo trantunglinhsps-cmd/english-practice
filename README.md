@@ -39,8 +39,8 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `de/skills-t1.js` … `de/skills-t8.js` | Nội dung Listening/Writing/Speaking của Đề 1–8 |
 | `data.js` | Đề 1–3 |
 | `de/de4.js` … `de/de8.js` | Đề 4–8 (mỗi đề một file) |
-| `vocab-data.js`, `vocab.js` | Từ vựng theo chủ đề |
-| `dictation-data.js`, `dictation.js` | Luyện dictation |
+| `vocab-data.js`, `vocab-data-2.js`, `vocab.js` | Từ vựng theo chủ đề (20 chủ đề) |
+| `dictation-data.js`, `dictation-data-2.js`, `dictation.js` | Luyện dictation (15 bài) |
 | `editor.js` | Công cụ nhập đề |
 | `sync.js` | Đồng bộ tiến độ lên server PHP (không dùng trên GitHub Pages) |
 
