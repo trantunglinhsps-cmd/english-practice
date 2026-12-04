@@ -896,3 +896,34 @@ body.booting > * { visibility: hidden; }
 .step:not(:disabled):hover { border-color: var(--primary); }
 .resume-note { margin: 6px 0 2px; }
 #dictationView .panel:focus { outline: none; }
+
+/* Đăng nhập Firebase & trang quản lý người dùng (admin.html) */
+.auth-forgot { display: block; margin: 10px auto 0; }
+.admin-page .topbar { justify-content: space-between; }
+.admin-back { color: inherit; text-decoration: none; }
+.admin-main { max-width: 1240px; }
+.admin-msg { max-width: 620px; margin: 40px auto; }
+.admin-msg h2 { margin-top: 0; }
+.admin-tools { margin-bottom: 14px; gap: 14px; }
+.admin-tools #q { flex: 1 1 260px; width: auto; }
+.admin-table-wrap { padding: 0; overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.admin-table th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); padding: 12px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.admin-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.admin-table tr.locked td { opacity: .6; }
+.admin-table tr.open td { background: var(--bg-soft); }
+.admin-table tr.detail td { background: var(--bg-soft); padding-top: 4px; }
+.badge.bad { background: #fee2e2; color: #b91c1c; }
+.admin-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.admin-detail h4 { margin: 6px 0 8px; }
+.admin-detail ul { margin: 0; padding-left: 18px; line-height: 1.7; }
+.admin-mini { border-collapse: collapse; font-size: 13px; width: 100%; }
+.admin-mini th, .admin-mini td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--border); }
+.admin-actions { margin-top: 14px; gap: 8px; }
+.btn.danger { color: var(--danger); }
+.admin-page .admin-back { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); color: #fff; }
+.auth-google { margin-top: 14px; }
+.auth-or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.google-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.g-logo { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0); color: #fff; font-weight: 800; font-size: 13px; }

@@ -6,8 +6,17 @@
   "use strict";
 
   const API = (window.FCE_API_BASE || "../api/") + "fce_progress.php";
+  /* Có BACKEND (Firebase – xem cloud.js): đồng bộ mọi mục của tài khoản. Không có: API PHP, chỉ các mục trong KEYS. */
+  const BACKEND = window.FCE_SYNC_BACKEND || null;
   const KEYS = ["sessions", "history", "customTests", "vocab", "dictation", "dictRate", "voice", "skills"];
   const NS = window.FCE_NS;
+  const SKIP = ["_sync", "view", "viewArg"];
+  const syncable = name => BACKEND ? !SKIP.includes(name) : KEYS.includes(name);
+  function localNames() {
+    const out = [];
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(NS)) out.push(k.slice(NS.length)); }
+    return out;
+  }
   const META = NS + "_sync";
   const origSet = Storage.prototype.setItem, origRemove = Storage.prototype.removeItem;
 
@@ -28,12 +37,12 @@
     status = s;
     const el = document.getElementById("menuMode"), btn = document.getElementById("userBtn");
     const text = {
-      synced: "☁️ Đã lưu lên server" + (lastSaved ? " lúc " + fmt(lastSaved) : ""),
+      synced: "☁️ Đã lưu lên mạng" + (lastSaved ? " lúc " + fmt(lastSaved) : ""),
       saving: "☁️ Đang lưu tiến độ…",
-      error: "⚠️ Chưa lưu được lên server – sẽ tự thử lại",
-      offline: "⚠️ Không kết nối được server – tiến độ tạm lưu trên máy này",
+      error: "⚠️ Chưa lưu được lên mạng – sẽ tự thử lại",
+      offline: "⚠️ Không kết nối được mạng – tiến độ tạm lưu trên máy này",
       expired: "⚠️ Phiên đăng nhập đã hết hạn – hãy đăng xuất rồi đăng nhập lại",
-      toolarge: "⚠️ Dữ liệu quá lớn để lưu lên server (giới hạn 1 MB)"
+      toolarge: "⚠️ Dữ liệu quá lớn để lưu lên mạng (giới hạn 1 MB)"
     }[s];
     if (el && text) el.textContent = text;
     if (btn) btn.classList.toggle("sync-warn", ["error", "offline", "expired", "toolarge"].includes(s));
@@ -51,6 +60,11 @@
 
   /* ---------- Tải về khi mở trang ---------- */
   async function init() {
+    let keys = {};
+    if (BACKEND) {
+      try { keys = await BACKEND.get(); }
+      catch (e) { install(); setStatus(e.message === "expired" ? "expired" : "offline"); return; }
+    } else {
     let res;
     try {
       const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 7000);
@@ -60,9 +74,11 @@
     if (res.status === 401) { install(); setStatus("expired"); return; }
     let keys = {};
     try { if (!res.ok) throw new Error(); keys = (await res.json()).keys || {}; } catch (e) { install(); setStatus("offline"); return; }
+    }
 
     const now = Date.now();
-    KEYS.forEach(k => {
+    const names = BACKEND ? [...new Set(Object.keys(keys).concat(localNames()))].filter(syncable) : KEYS;
+    names.forEach(k => {
       const s = keys[k] && typeof keys[k] === "object" ? keys[k] : null;
       const st = s ? Number(s.t) || 0 : 0, lt = meta.t[k] || 0, hasLocal = rawGet(NS + k) !== null;
       if (k === "history") {
@@ -90,7 +106,7 @@
   function track(k, removed, v) {
     if (typeof k !== "string" || !k.startsWith(NS)) return;
     const name = k.slice(NS.length);
-    if (!KEYS.includes(name)) return;
+    if (!syncable(name)) return;
     meta.t[name] = Date.now();
     if (name === "history" && (removed || v === "[]")) meta.cl = Date.now();
     saveMeta();
@@ -122,6 +138,17 @@
     dirty.clear();
     if (!keepalive) { inflight = true; setStatus("saving"); }
     try {
+      if (BACKEND) {
+        try { await BACKEND.put(body.keys); }
+        catch (e) {
+          if (e.message === "expired" || e.message === "permission_denied") { sent.forEach(k => dirty.add(k)); setStatus("expired"); return; }
+          if (e.message === "toolarge") { setStatus("toolarge"); return; }
+          throw e;
+        }
+        lastSaved = new Date(); retry = 0;
+        if (!dirty.size) setStatus("synced"); else schedule(1500);
+        return;
+      }
       const res = await fetch(API, {
         method: "POST", credentials: "same-origin", keepalive: !!keepalive && json.length < 60000,
         headers: { "Content-Type": "application/json", Accept: "application/json" }, body: json

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261204k">
+  <link rel="stylesheet" href="styles.css?v=20261204p">
 </head>
 <body class="booting">
   <!-- ===== Đăng nhập ===== -->
@@ -26,8 +26,14 @@
         <button type="button" data-auth-tab="register">Tạo tài khoản</button>
       </div>
       <form id="authForm" novalidate>
-        <label class="ed-field"><span>Tên đăng nhập</span>
-          <input class="input" id="authUser" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="30">
+        <label class="ed-field" id="nameRow" hidden><span>Họ tên (hiện trong lời chúc mừng)</span>
+          <input class="input" id="authName" name="name" autocomplete="name" maxlength="40">
+        </label>
+        <label class="ed-field"><span id="authUserLabel">Tên đăng nhập</span>
+          <input class="input" id="authUser" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required maxlength="80">
+        </label>
+        <label class="ed-field" id="emailRow" hidden><span>Email <em class="muted">(không bắt buộc – để tự lấy lại mật khẩu khi quên)</em></span>
+          <input class="input" id="authEmail" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80">
         </label>
         <label class="ed-field"><span>Mật khẩu</span>
           <span class="pw-wrap">
@@ -42,7 +48,12 @@
         <div class="auth-error" id="authError" role="alert" hidden></div>
         <div class="auth-info" id="authInfo" role="status" hidden></div>
         <button class="btn btn-primary full" id="authSubmit" type="submit">Đăng nhập</button>
+        <button type="button" class="link auth-forgot" id="forgotBtn" hidden>Quên mật khẩu?</button>
       </form>
+      <div class="auth-google" id="googleBox" hidden>
+        <div class="auth-or"><span>hoặc</span></div>
+        <button type="button" class="btn btn-ghost full google-btn" id="googleBtn"><span class="g-logo" aria-hidden="true">G</span> Đăng nhập bằng Google</button>
+      </div>
       <p class="auth-mode muted" id="authMode"></p>
       <button type="button" class="btn btn-ghost full" id="restoreBtn" hidden>⬆️ Khôi phục tài khoản từ file tiến độ</button>
       <input type="file" id="restoreFile" accept=".json,application/json" hidden>
@@ -68,6 +79,7 @@
         </button>
         <div class="menu" id="userMenu" hidden>
           <div class="menu-head"><strong id="menuName"></strong><span class="muted" id="menuMode"></span></div>
+          <a class="menu-item neutral" id="adminLink" href="admin.html" hidden>🛠️ Quản lý người dùng</a>
           <button class="menu-item neutral" id="exportProgressBtn">⬇️ Xuất tiến độ ra file</button>
           <button class="menu-item neutral" id="importProgressBtn">⬆️ Nhập tiến độ từ file</button>
           <input type="file" id="progressFile" accept=".json,application/json" hidden>
@@ -153,6 +165,7 @@
   <div class="toast" id="toast" hidden></div>
 
   <!-- auth.js kiểm tra đăng nhập, sau đó mới nạp các module còn lại -->
-  <script src="auth.js?v=20261204k"></script>
+  <script src="firebase-config.js?v=20261204p"></script>
+  <script src="auth.js?v=20261204p"></script>
 </body>
 </html>

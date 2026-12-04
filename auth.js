@@ -1,4 +1,6 @@
-/* FCE Practice AI – đăng nhập bằng tên đăng nhập + mật khẩu.
+/* FCE Practice AI – đăng nhập.
+   - Đã điền firebase-config.js: đăng nhập bằng email trên Firebase, tiến độ lưu trên mạng (cloud.js + sync.js), quản lý ở admin.html.
+   Nếu chưa điền Firebase thì đăng nhập bằng tên đăng nhập + mật khẩu:
    - Trên hosting có PHP: dùng API sẵn có của dự án (api/auth.php – mật khẩu băm bcrypt, cookie phiên đã ký).
    - Khi không có PHP (vd GitHub Pages, hoặc mở trên máy): chế độ cục bộ, tài khoản và tiến độ lưu trên trình duyệt này
      (mật khẩu băm PBKDF2). Học viên chuyển sang máy khác bằng Xuất/Nhập tiến độ trong menu tài khoản.
@@ -10,7 +12,7 @@
   const EMBEDDED = /\/fce\//.test(location.pathname);
   const API_BASE = window.FCE_API_BASE = EMBEDDED ? "../api/" : "api/";
   const API = API_BASE + "auth.php";
-  const VER = "20261204k"; // tăng số này mỗi lần sửa để trình duyệt tải bản mới
+  const VER = "20261204p"; // tăng số này mỗi lần sửa để trình duyệt tải bản mới
   const NAME_RE = /^[A-Za-z0-9._-]{3,30}$/;
   const MODULES = ["levels.js", "steps.js", "data.js", "de/de4.js", "de/de5.js", "de/de6.js", "de/de7.js", "de/de8.js", "de/skills-t1.js", "de/skills-t2.js", "de/skills-t3.js", "de/skills-t4.js", "de/skills-t5.js", "de/skills-t6.js", "de/skills-t7.js", "de/skills-t8.js", "vocab-data.js", "vocab-data-2.js", "dictation-data.js", "dictation-data-2.js","dictation-data-3.js", "vocab-defs.js","vocab-data-3.js", "write-data.js","write-data-2.js", "vocab.js", "dictation.js", "write.js", "grader.js", "skills.js", "editor.js", "app.js"];
   const $ = s => document.querySelector(s);
@@ -32,7 +34,9 @@
     if (m.type === "attributes" && m.target.hasAttribute("data-css")) m.target.style.cssText = m.target.getAttribute("data-css");
   })).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-css"] });
 
-  let mode = "server";     // "server" | "local"
+  let mode = "server";     // "server" | "local" | "cloud" (Firebase)
+  const CLOUD = !!(window.FCE_FIREBASE && window.FCE_FIREBASE.apiKey);
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   let tab = "login";       // "login" | "register"
 
   const ERRORS = {
@@ -49,7 +53,21 @@
     restore_bad: "File này không phải file tiến độ của FCE Practice.",
     restore_old: "File này được xuất từ phiên bản cũ nên chưa có thông tin tài khoản. Hãy tạo tài khoản cùng tên, rồi vào menu tài khoản → Nhập tiến độ từ file.",
     no_crypto: "Trình duyệt không hỗ trợ mã hoá mật khẩu ở chế độ cục bộ (cần mở qua http://localhost hoặc https).",
-    network: "Không kết nối được server. Kiểm tra mạng rồi thử lại."
+    network: "Không kết nối được server. Kiểm tra mạng rồi thử lại.",
+    email_taken: "Email này đã được dùng để tạo tài khoản. Hãy đăng nhập, hoặc bấm \"Quên mật khẩu?\".",
+    no_email: "Tài khoản này không khai báo email nên không tự lấy lại mật khẩu được. Hãy nhờ người quản lý lớp hỗ trợ.",
+    reset_unknown: "Không tìm thấy tài khoản với tên đăng nhập hoặc email này.",
+    cancelled: "",
+    popup_blocked: "Trình duyệt đã chặn cửa sổ đăng nhập Google. Hãy cho phép cửa sổ bật lên (popup) cho trang này rồi bấm lại, hoặc đăng nhập bằng tên đăng nhập/email.",
+    bad_email: "Email chưa đúng định dạng (ví dụ: ten@gmail.com).",
+    bad_name: "Hãy nhập họ tên (2–40 ký tự).",
+    bad_password_cloud: "Mật khẩu cần ít nhất 8 ký tự.",
+    account_disabled: "Tài khoản này đã bị quản trị viên tạm khoá. Hãy liên hệ người quản lý lớp.",
+    permission_denied: "Không có quyền truy cập dữ liệu. Có thể tài khoản đã bị khoá hoặc Firestore Rules chưa đúng.",
+    cloud_load: "Không tải được Firebase. Kiểm tra mạng (hoặc tắt trình chặn quảng cáo) rồi tải lại trang.",
+    cloud_error: "Có lỗi khi kết nối Firebase. Vui lòng thử lại.",
+    bad_config: "Cấu hình Firebase chưa đúng (apiKey). Kiểm tra lại file firebase-config.js theo FIREBASE.md, bước 4.",
+    bad_domain: "Tên miền này chưa được phép đăng nhập. Vào Firebase Console → Authentication → Settings → Authorized domains để thêm (FIREBASE.md, bước 2)."
   };
 
   /* ---------- Server ---------- */
@@ -131,6 +149,14 @@
     document.querySelectorAll("[data-auth-tab]").forEach(b => b.classList.toggle("active", b.dataset.authTab === t));
     $("#confirmRow").hidden = t !== "register";
     $("#authHint").hidden = t !== "register";
+    if (mode === "cloud") {
+      const reg = t === "register";
+      $("#nameRow").hidden = !reg; $("#emailRow").hidden = !reg;
+      $("#authUserLabel").textContent = reg ? "Tên đăng nhập" : "Tên đăng nhập hoặc email";
+      $("#authHint").textContent = "Tên đăng nhập 3–30 ký tự (chữ không dấu, số, dấu . _ -). Mật khẩu ít nhất 8 ký tự. Có Gmail thì bấm \"Đăng nhập bằng Google\" cho nhanh.";
+      $("#forgotBtn").hidden = reg;
+      $("#googleBox").hidden = false;
+    }
     $("#authSubmit").textContent = t === "register" ? "Tạo tài khoản" : "Đăng nhập";
     $("#authPass").setAttribute("autocomplete", t === "register" ? "new-password" : "current-password");
     showError("");
@@ -146,7 +172,9 @@
     document.body.classList.remove("booting");
     $("#authScreen").hidden = false;
     $("#appShell").hidden = true;
-    $("#authMode").innerHTML = mode === "local"
+    $("#authMode").innerHTML = mode === "cloud"
+      ? "Đăng nhập bằng tên đăng nhập, email hoặc Google. Tiến độ học được <strong>lưu trên mạng</strong> – học trên máy nào cũng được."
+      : mode === "local"
       ? "Tài khoản và tiến độ học được lưu <strong>trên trình duyệt của máy này</strong>. Muốn học tiếp trên máy khác, hãy dùng <em>Xuất tiến độ ra file</em> trong menu tài khoản."
       : EMBEDDED ? "Dùng chung tài khoản với website CareerAssistantAI." : "";
     $("#authMode").hidden = !$("#authMode").innerHTML;
@@ -167,6 +195,7 @@
   $("#authForm").addEventListener("submit", async e => {
     e.preventDefault();
     const username = $("#authUser").value.trim(), password = $("#authPass").value;
+    if (mode === "cloud") return cloudSubmit(username, password);
     if (tab === "register") {
       if (!NAME_RE.test(username)) return showError("bad_username");
       if (password.length < 8 || password.length > 72 || password.toLowerCase() === username.toLowerCase()) return showError("bad_password");
@@ -187,6 +216,60 @@
     }
   });
 
+  /* ---------- Firebase ---------- */
+  async function cloudSubmit(id, password) {
+    const name = $("#authName").value.trim().replace(/\s+/g, " "), email = $("#authEmail").value.trim();
+    if (tab === "register") {
+      if (name.length < 2 || name.length > 40) return showError("bad_name");
+      if (!NAME_RE.test(id)) return showError("bad_username");
+      if (email && !EMAIL_RE.test(email)) return showError("bad_email");
+      if (password.length < 8) return showError("bad_password_cloud");
+      if (password !== $("#authPass2").value) return showError("mismatch");
+    } else if (!id || !password) return showError("invalid_credentials");
+    const btn = $("#authSubmit");
+    btn.disabled = true; btn.textContent = "Đang xử lý…"; showError("");
+    try {
+      const u = tab === "register" ? await window.FCECloud.register(id, password, name, email) : await window.FCECloud.login(id, password);
+      $("#authPass").value = ""; $("#authPass2").value = "";
+      start(u);
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = tab === "register" ? "Tạo tài khoản" : "Đăng nhập";
+    }
+  }
+  $("#forgotBtn").addEventListener("click", async () => {
+    const id = $("#authUser").value.trim();
+    if (!id) { showInfo("Gõ tên đăng nhập hoặc email vào ô phía trên rồi bấm lại \"Quên mật khẩu?\"."); $("#authUser").focus(); return; }
+    showError("");
+    try { await window.FCECloud.resetPassword(id); showInfo("Đã gửi email đặt lại mật khẩu tới địa chỉ đã đăng ký. Kiểm tra cả thư mục Spam."); }
+    catch (err) { showError(err.message); }
+  });
+  $("#googleBtn").addEventListener("click", async () => {
+    const btn = $("#googleBtn"); btn.disabled = true; showError("");
+    try { const u = await window.FCECloud.loginGoogle(); if (u) start(u); }
+    catch (err) { if (err.message !== "cancelled") showError(err.message); }
+    finally { btn.disabled = false; }
+  });
+  /* Lần đầu đăng nhập Firebase trên máy có tài khoản cũ (lưu trên trình duyệt): đề nghị chuyển tiến độ cũ sang. */
+  function maybeMigrate(uid) {
+    const flag = "fce.migrated:" + uid;
+    if (lsGet(flag, false)) return;
+    const ns = window.FCE_NS, mine = Object.keys(localStorage).filter(k => k.startsWith(ns) && !k.endsWith(":_sync"));
+    const olds = Object.values(lsGet(LOCAL_ACC, {})).map(a => a.u).filter(u => Object.keys(localStorage).some(k => k.startsWith("fce:" + u.toLowerCase() + ":")));
+    if (!olds.length) return;
+    lsSet(flag, true);
+    const hasProgress = mine.some(k => /:(level|vocab|dictation|history|writeTr)$/.test(k));
+    const pick = olds.length === 1 ? olds[0] : prompt(`Máy này có tiến độ của các tài khoản cũ: ${olds.join(", ")}.\nGõ tên tài khoản muốn chuyển sang tài khoản email này (để trống nếu không chuyển):`, olds[0]);
+    if (!pick || !olds.includes(pick)) return;
+    if (!confirm(`Chuyển tiến độ học của tài khoản cũ "${pick}" (lưu trên máy này) sang tài khoản ${window.FCE_USER.email || window.FCE_USER.username || window.FCE_USER.name}?` + (hasProgress ? "\nTiến độ hiện có của tài khoản email sẽ bị thay thế." : ""))) return;
+    const src = "fce:" + pick.toLowerCase() + ":";
+    Object.keys(localStorage).filter(k => k.startsWith(src)).forEach(k => {
+      const name = k.slice(src.length);
+      if (name !== "_sync") localStorage.setItem(ns + name, localStorage.getItem(k));
+    });
+  }
+
   /* ---------- Vào ứng dụng ---------- */
   function loadScripts(list) {
     return list.reduce((p, src) => p.then(() => new Promise((res, rej) => {
@@ -199,8 +282,9 @@
   function start(user) {
     if (started) { location.reload(); return; }
     started = true;
-    window.FCE_USER = { name: user.name, mode };
-    window.FCE_NS = "fce:" + String(user.name).toLowerCase() + ":";
+    window.FCE_USER = { name: user.name, mode, email: user.email, username: user.username, uid: user.uid, admin: !!user.admin };
+    window.FCE_NS = mode === "cloud" ? "fce:u:" + user.uid + ":" : "fce:" + String(user.name).toLowerCase() + ":";
+    if ($("#adminLink")) $("#adminLink").hidden = !user.admin;
     document.body.classList.remove("booting");
     $("#authScreen").hidden = true;
     $("#appShell").hidden = false;
@@ -209,8 +293,8 @@
     $("#menuMode").textContent = mode === "local" ? "Tiến độ lưu trên trình duyệt của máy này" : "Đang tải tiến độ…";
     $("#userAvatar").textContent = (user.name[0] || "H").toUpperCase();
     // Tài khoản server: tải tiến độ từ server về trước khi các module đọc localStorage
-    const ready = mode === "server"
-      ? loadScripts(["sync.js"]).then(() => window.FCESync.init()).catch(() => { /* vẫn học được, chỉ không đồng bộ */ })
+    const ready = mode === "server" || mode === "cloud"
+      ? loadScripts(["sync.js"]).then(() => window.FCESync.init()).then(() => { if (mode === "cloud") maybeMigrate(user.uid); }).catch(() => { /* vẫn học được, chỉ không đồng bộ */ })
       : Promise.resolve();
     ready.then(() => loadScripts(MODULES)).catch(err => {
       document.querySelector(".content").innerHTML = `<div class="page"><div class="empty">Không tải được ${err.message}. Hãy tải lại trang.</div></div>`;
@@ -229,6 +313,10 @@
     if (mode === "server") {
       try { if (window.FCESync) await window.FCESync.flush(); } catch (e) { /* vẫn thoát */ }
       try { await serverPost({ action: "logout" }); } catch (e) { /* vẫn thoát */ }
+    }
+    else if (mode === "cloud") {
+      try { if (window.FCESync) await window.FCESync.flush(); } catch (e) { /* vẫn thoát */ }
+      try { await window.FCECloud.logout(); } catch (e) { /* vẫn thoát */ }
     }
     else { try { localStorage.removeItem(LOCAL_SES); } catch (e) { /* bỏ qua */ } }
     location.reload();
@@ -301,6 +389,17 @@
   });
 
   (async function boot() {
+    if (CLOUD) {
+      mode = "cloud";
+      try {
+        await loadScripts(["cloud.js"]);
+        const u = await window.FCECloud.currentUser();
+        if (u) return start(u);
+      } catch (err) {
+        setTab("login"); showLogin(); showError(err.message === "account_disabled" ? "account_disabled" : "cloud_load"); return;
+      }
+      setTab("login"); showLogin(); return;
+    }
     const s = await detectServer();
     mode = s.mode;
     if (mode === "server" && s.user) return start(s.user);

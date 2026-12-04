@@ -10,7 +10,9 @@ Thanh menu bên trái:
 - **Thi thử** – làm như thi thật: tính giờ, chỉ xem đáp án sau khi nộp, không chuyển kỹ năng giữa chừng.
 - **Cài đặt** – Giọng đọc (dùng cho cả web) và Giao diện sáng/tối/theo hệ thống.
 
-Web là các file HTML/CSS/JS tĩnh, chạy miễn phí trên **GitHub Pages**. Tài khoản và tiến độ học lưu trên trình duyệt của từng học viên (đổi máy: menu tài khoản → *Xuất / Nhập tiến độ*).
+Web là các file HTML/CSS/JS tĩnh, chạy miễn phí trên **GitHub Pages**. Mặc định tài khoản và tiến độ học lưu trên trình duyệt của từng học viên (đổi máy: menu tài khoản → *Xuất / Nhập tiến độ*).
+
+**Quản lý người dùng:** làm theo [FIREBASE.md](FIREBASE.md) (miễn phí, khoảng 15 phút) để mọi người đăng nhập bằng email, tiến độ lưu trên mạng và bạn xem/quản lý tất cả tài khoản ở trang `admin.html`.
 
 ## Cập nhật web (mỗi lần sửa)
 
@@ -35,6 +37,11 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 |---|---|
 | `index.html`, `styles.css` | Giao diện |
 | `auth.js` | Đăng nhập, menu tài khoản, xuất/nhập tiến độ |
+| `firebase-config.js` | Cấu hình Firebase và email quản trị (để `null` = không dùng Firebase) |
+| `cloud.js` | Đăng nhập email và lưu tiến độ trên Firebase |
+| `admin.html`, `admin.js` | Trang quản lý người dùng (chỉ email quản trị) |
+| `firestore.rules` | Quyền truy cập dữ liệu, dán vào Firebase Console |
+| `FIREBASE.md` | Hướng dẫn bật Firebase từng bước |
 | `steps.js` | Thanh tiến độ dạng ô số (bấm để xem lại câu đã làm) và khoá phím Enter sau khi chấm, dùng chung cho Dictation, Luyện viết câu, Từ vựng |
 | `levels.js` | Cấp độ, danh hiệu, huy hiệu, cộng XP, màn chúc mừng lên cấp |
 | `sounds/applause.mp3` | Tiếng vỗ tay khi lên cấp |
@@ -49,7 +56,7 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `dictation-data.js`, `dictation-data-2.js`, `dictation-data-3.js`, `dictation.js` | Luyện dictation (15 bài × 20 câu) |
 | `write-data.js`, `write-data-2.js`, `write.js` | Luyện viết câu: 100 câu dịch (5 bài × 20), 120 câu viết lại (6 bài × 20) và 21 tranh tả bằng từ cho sẵn |
 | `editor.js` | Công cụ nhập đề |
-| `sync.js` | Đồng bộ tiến độ lên server PHP (không dùng trên GitHub Pages) |
+| `sync.js` | Đồng bộ tiến độ lên Firebase (hoặc server PHP nếu có) |
 
 Thêm một đề mới thành file riêng: tạo `de/de9.js` (chép cấu trúc từ `de/de8.js`), rồi thêm `"de/de9.js"` vào danh sách `MODULES` trong `auth.js`.
 

@@ -1,0 +1,48 @@
+rules_version = '2';
+// Firestore Rules cho FCE Practice – chép toàn bộ file này vào Firebase Console → Firestore Database → Rules → Publish.
+// ĐỔI email-cua-ban@example.com thành email quản trị của bạn (trùng với FCE_ADMINS trong firebase-config.js).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['trantunglinhsps@gmail.com'];
+    }
+    function isMe(uid) { return request.auth != null && request.auth.uid == uid; }
+    function notLocked(uid) {
+      return !exists(/databases/$(database)/documents/users/$(uid))
+        || get(/databases/$(database)/documents/users/$(uid)).data.get('disabled', false) != true;
+    }
+
+    // Tên đăng nhập → email đăng nhập. Ai cũng tra được TỪNG tên (cần để đăng nhập bằng tên),
+    // nhưng không ai (trừ quản trị) liệt kê được danh sách.
+    match /usernames/{name} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if request.auth != null
+        && name.matches('^[a-z0-9._-]{3,30}$')
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email;
+      allow delete: if isAdmin();
+    }
+
+    // Hồ sơ người dùng: tên, email, ngày đăng ký, lần học gần nhất, tóm tắt tiến độ
+    match /users/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow create: if isMe(uid) && !('disabled' in request.resource.data);
+      // Người dùng tự cập nhật hồ sơ của mình nhưng không được tự mở khoá hay đổi email/ngày đăng ký
+      allow update: if isAdmin()
+        || (isMe(uid) && notLocked(uid)
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['disabled', 'email', 'username', 'createdAt']));
+      allow delete: if isAdmin();
+    }
+
+    // Toàn bộ tiến độ học (mỗi người một tài liệu)
+    match /progress/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow create, update: if isMe(uid) && notLocked(uid);
+      allow delete: if isAdmin();
+    }
+  }
+}
