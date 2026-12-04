@@ -825,3 +825,44 @@ body.booting > * { visibility: hidden; }
 .w-resume { color: var(--primary); font-weight: 600; }
 .w-resume-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; border-color: var(--primary); background: var(--primary-soft); }
 .part-nav .ed-row { gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Pastel card colours (8-colour rotation) ---------- */
+:root { --p1-bg: #ecfdf5; --p1-bd: #bbf7d0; --p1-ac: #059669; --p2-bg: #eff6ff; --p2-bd: #bfdbfe; --p2-ac: #2563eb; --p3-bg: #f5f3ff; --p3-bd: #ddd6fe; --p3-ac: #7c3aed; --p4-bg: #fff7ed; --p4-bd: #fed7aa; --p4-ac: #ea580c; --p5-bg: #fff1f2; --p5-bd: #fecdd3; --p5-ac: #e11d48; --p6-bg: #fefce8; --p6-bd: #fde68a; --p6-ac: #ca8a04; --p7-bg: #f0fdfa; --p7-bd: #99f6e4; --p7-ac: #0d9488; --p8-bg: #fdf4ff; --p8-bd: #f5d0fe; --p8-ac: #c026d3; --c-icon: rgba(255, 255, 255, .75); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --p1-bg: #0c2a21; --p1-bd: #14532d; --p1-ac: #6ee7b7; --p2-bg: #0e1d38; --p2-bd: #1e3a8a; --p2-ac: #93c5fd; --p3-bg: #1c1736; --p3-bd: #4c1d95; --p3-ac: #c4b5fd; --p4-bg: #2b1a0d; --p4-bd: #7c2d12; --p4-ac: #fdba74; --p5-bg: #2b111a; --p5-bd: #881337; --p5-ac: #fda4af; --p6-bg: #27220b; --p6-bd: #713f12; --p6-ac: #fde047; --p7-bg: #082624; --p7-bd: #134e4a; --p7-ac: #5eead4; --p8-bg: #28112d; --p8-bd: #701a75; --p8-ac: #f0abfc; --c-icon: rgba(255, 255, 255, .06); } }
+:root[data-theme="dark"] { --p1-bg: #0c2a21; --p1-bd: #14532d; --p1-ac: #6ee7b7; --p2-bg: #0e1d38; --p2-bd: #1e3a8a; --p2-ac: #93c5fd; --p3-bg: #1c1736; --p3-bd: #4c1d95; --p3-ac: #c4b5fd; --p4-bg: #2b1a0d; --p4-bd: #7c2d12; --p4-ac: #fdba74; --p5-bg: #2b111a; --p5-bd: #881337; --p5-ac: #fda4af; --p6-bg: #27220b; --p6-bd: #713f12; --p6-ac: #fde047; --p7-bg: #082624; --p7-bd: #134e4a; --p7-ac: #5eead4; --p8-bg: #28112d; --p8-bd: #701a75; --p8-ac: #f0abfc; --c-icon: rgba(255, 255, 255, .06); }
+.topic-grid > :nth-child(8n+1), .feature-grid > :nth-child(8n+1), .set-grid > :nth-child(8n+1), .pick-grid > :nth-child(8n+1), .game-grid > :nth-child(8n+1), .stats > :nth-child(8n+1), .lv-badges > :nth-child(8n+1), .theme-opts > :nth-child(8n+1) { --c-bg: var(--p1-bg); --c-bd: var(--p1-bd); --c-ac: var(--p1-ac); }
+.topic-grid > :nth-child(8n+2), .feature-grid > :nth-child(8n+2), .set-grid > :nth-child(8n+2), .pick-grid > :nth-child(8n+2), .game-grid > :nth-child(8n+2), .stats > :nth-child(8n+2), .lv-badges > :nth-child(8n+2), .theme-opts > :nth-child(8n+2) { --c-bg: var(--p2-bg); --c-bd: var(--p2-bd); --c-ac: var(--p2-ac); }
+.topic-grid > :nth-child(8n+3), .feature-grid > :nth-child(8n+3), .set-grid > :nth-child(8n+3), .pick-grid > :nth-child(8n+3), .game-grid > :nth-child(8n+3), .stats > :nth-child(8n+3), .lv-badges > :nth-child(8n+3), .theme-opts > :nth-child(8n+3) { --c-bg: var(--p3-bg); --c-bd: var(--p3-bd); --c-ac: var(--p3-ac); }
+.topic-grid > :nth-child(8n+4), .feature-grid > :nth-child(8n+4), .set-grid > :nth-child(8n+4), .pick-grid > :nth-child(8n+4), .game-grid > :nth-child(8n+4), .stats > :nth-child(8n+4), .lv-badges > :nth-child(8n+4), .theme-opts > :nth-child(8n+4) { --c-bg: var(--p4-bg); --c-bd: var(--p4-bd); --c-ac: var(--p4-ac); }
+.topic-grid > :nth-child(8n+5), .feature-grid > :nth-child(8n+5), .set-grid > :nth-child(8n+5), .pick-grid > :nth-child(8n+5), .game-grid > :nth-child(8n+5), .stats > :nth-child(8n+5), .lv-badges > :nth-child(8n+5), .theme-opts > :nth-child(8n+5) { --c-bg: var(--p5-bg); --c-bd: var(--p5-bd); --c-ac: var(--p5-ac); }
+.topic-grid > :nth-child(8n+6), .feature-grid > :nth-child(8n+6), .set-grid > :nth-child(8n+6), .pick-grid > :nth-child(8n+6), .game-grid > :nth-child(8n+6), .stats > :nth-child(8n+6), .lv-badges > :nth-child(8n+6), .theme-opts > :nth-child(8n+6) { --c-bg: var(--p6-bg); --c-bd: var(--p6-bd); --c-ac: var(--p6-ac); }
+.topic-grid > :nth-child(8n+7), .feature-grid > :nth-child(8n+7), .set-grid > :nth-child(8n+7), .pick-grid > :nth-child(8n+7), .game-grid > :nth-child(8n+7), .stats > :nth-child(8n+7), .lv-badges > :nth-child(8n+7), .theme-opts > :nth-child(8n+7) { --c-bg: var(--p7-bg); --c-bd: var(--p7-bd); --c-ac: var(--p7-ac); }
+.topic-grid > :nth-child(8n+8), .feature-grid > :nth-child(8n+8), .set-grid > :nth-child(8n+8), .pick-grid > :nth-child(8n+8), .game-grid > :nth-child(8n+8), .stats > :nth-child(8n+8), .lv-badges > :nth-child(8n+8), .theme-opts > :nth-child(8n+8) { --c-bg: var(--p8-bg); --c-bd: var(--p8-bd); --c-ac: var(--p8-ac); }
+.topic, .feature, .exam-card, .pick-card, .game-card, .stat, .theme-opt:not(.active) { background: var(--c-bg, var(--surface)); border-color: var(--c-bd, var(--border)); }
+.topic:hover, .feature:hover, .pick-card:not([disabled]):hover, .game-card:hover { border-color: var(--c-ac, var(--primary)); box-shadow: 0 6px 18px -8px var(--c-ac, var(--primary)); }
+.topic .ic, .feature .f-ic, .game-card .ic { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--c-icon); }
+.topic .progress, .exam-card .progress { background: var(--c-icon); border-color: var(--c-bd, var(--border)); }
+.topic .progress > span, .exam-card .progress > span { background: var(--c-ac, var(--success)); }
+.stat .v { color: var(--c-ac, var(--text)); }
+.lv-badge.got { background: var(--c-bg); border-color: var(--c-ac); }
+
+/* ---------- Full-screen level-up celebration ---------- */
+.lv-celebrate { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 50% 40%, rgba(79, 70, 229, .55), rgba(2, 6, 23, .85)); animation: celIn .3s ease-out; }
+.lv-celebrate.out { animation: celOut .25s ease-in forwards; }
+.lv-confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lv-cel-card { position: relative; width: min(440px, 100%); text-align: center; padding: 30px 26px 24px; border-radius: 24px; background: var(--surface); color: var(--text); box-shadow: 0 30px 80px rgba(0, 0, 0, .45); border: 3px solid #fbbf24; animation: celPop .6s cubic-bezier(.2, 1.6, .4, 1); overflow: hidden; }
+.lv-cel-rays { position: absolute; left: 50%; top: 120px; width: 560px; height: 560px; margin: -280px 0 0 -280px; background: repeating-conic-gradient(rgba(251, 191, 36, .16) 0 10deg, transparent 10deg 20deg); border-radius: 50%; animation: spin 14s linear infinite; pointer-events: none; }
+.lv-cel-card > *:not(.lv-cel-rays) { position: relative; }
+.lv-cel-k { font-weight: 800; color: #d97706; font-size: 14px; letter-spacing: .3px; }
+.lv-cel-ic { font-size: 96px; line-height: 1.1; margin: 10px 0 4px; animation: celBounce 1.2s ease-in-out infinite; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .2)); }
+.lv-cel-t { font-size: 28px; font-weight: 900; background: linear-gradient(90deg, #7c3aed, #db2777, #f59e0b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lv-cel-m { font-size: 17px; margin: 8px 0 4px; }
+.lv-cel-n { font-size: 13.5px; color: var(--muted); margin: 6px 0 18px; }
+.lv-cel-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.lv-cel-actions .btn-primary { font-size: 16px; padding: 12px 26px; }
+@keyframes celIn { from { opacity: 0; } }
+@keyframes celOut { to { opacity: 0; transform: scale(1.03); } }
+@keyframes celPop { from { opacity: 0; transform: scale(.4) rotate(-6deg); } }
+@keyframes celBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.06); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lv-cel-ic, .lv-cel-rays, .lv-cel-card { animation: none; } }

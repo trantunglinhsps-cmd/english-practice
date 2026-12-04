@@ -10,7 +10,7 @@
   const EMBEDDED = /\/fce\//.test(location.pathname);
   const API_BASE = window.FCE_API_BASE = EMBEDDED ? "../api/" : "api/";
   const API = API_BASE + "auth.php";
-  const VER = "20261204d"; // tăng số này mỗi lần sửa để trình duyệt tải bản mới
+  const VER = "20261204e"; // tăng số này mỗi lần sửa để trình duyệt tải bản mới
   const NAME_RE = /^[A-Za-z0-9._-]{3,30}$/;
   const MODULES = ["levels.js", "data.js", "de/de4.js", "de/de5.js", "de/de6.js", "de/de7.js", "de/de8.js", "de/skills-t1.js", "de/skills-t2.js", "de/skills-t3.js", "de/skills-t4.js", "de/skills-t5.js", "de/skills-t6.js", "de/skills-t7.js", "de/skills-t8.js", "vocab-data.js", "vocab-data-2.js", "dictation-data.js", "dictation-data-2.js", "vocab-defs.js", "write-data.js", "vocab.js", "dictation.js", "write.js", "grader.js", "skills.js", "editor.js", "app.js"];
   const $ = s => document.querySelector(s);
