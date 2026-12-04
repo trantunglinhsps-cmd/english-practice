@@ -80,13 +80,18 @@
      Khoá "R|t1|5|23" (Reading/UoE: đề, Part, câu) hoặc "L|t1|2|12" (Listening). Làm đúng khi ôn → gỡ khỏi danh sách. */
   const MKEY = window.FCE_NS + "mistakes";
   let mistakes = store.get(MKEY, {});
+  const XP = (n, k) => window.FCELevel ? window.FCELevel.add(n, k) : 0;
+  const AWARD = id => { if (window.FCELevel) window.FCELevel.badge(id); };
   function recordMistakes(prefix, testId, n, list) {
+    const before = Object.keys(mistakes).length;
     list.forEach(([qn, st]) => {
       const k = [prefix, testId, n, qn].join("|");
+      if (st === "ok") XP(1, "Q|" + k);
       if (st === "ok") delete mistakes[k];
       else if (st === "bad" || st === "half") mistakes[k] = { st, at: Date.now() };
     });
     store.set(MKEY, mistakes);
+    if (before >= 3 && !Object.keys(mistakes).length) AWARD("review");
   }
   function recordPart(testId, p) {
     recordMistakes("R", testId, p.n, p.questions.map(q => {
@@ -495,7 +500,7 @@
     const item = (go, ic, label, extra) => `<button class="nav-item${go === active ? " active" : ""}" data-go="${go}"><span class="ni">${ic}</span><span class="nl">${label}</span>${extra || ""}</button>`;
     const nm = mistakeCount("all");
     document.getElementById("sideNav").innerHTML =
-      item("home", "🏠", "Tổng quan") +
+      item("home", "🏠", "Tổng quan") + item("level", "🏅", "Cấp độ & danh hiệu") +
       `<div class="nav-label">Học</div>` + item("vocab", "📚", "Từ vựng theo chủ đề") + item("dictation", "🎧", "Luyện Dictation") + item("sentence", "📝", "Luyện viết câu") +
       `<div class="nav-label">Luyện tập</div>` +
       Object.entries(SKILLS).map(([k, S]) => item("drill:" + k, S.ic, S.name)).join("") +
@@ -507,7 +512,7 @@
       `<div class="nav-label">Giáo viên</div>` + item("editor", "✏️", "Soạn đề");
   }
 
-  const VIEWS = ["home", "vocab", "dictation", "sentence", "practice", "exam", "history", "editor", "drill", "review", "settings"];
+  const VIEWS = ["home", "level", "vocab", "dictation", "sentence", "practice", "exam", "history", "editor", "drill", "review", "settings"];
   function render() {
     if (!VIEWS.includes(state.view)) state.view = "home";
     if (state.view === "drill" && !SKILLS[state.arg]) state.arg = "reading";
@@ -529,6 +534,7 @@
       case "vocab": if (window.FCEVocab) window.FCEVocab.render(); break;
       case "dictation": if (window.FCEDictation) window.FCEDictation.render(); break;
       case "sentence": if (window.FCESentence) window.FCESentence.render(); break;
+      case "level": if (window.FCELevel) window.FCELevel.render(); break;
       case "drill": renderDrill(state.arg); break;
       case "review": renderReview(); break;
       case "settings": renderSettings(state.arg); break;
@@ -783,6 +789,7 @@
     ];
     document.getElementById("homeView").innerHTML = `<div class="page">
       <div class="page-head"><div><h1>${hello}, ${esc(name)}!</h1><p class="muted">Hôm nay bạn muốn luyện gì?</p></div></div>
+      ${window.FCELevel ? window.FCELevel.homeCard() : ""}
       <div class="stats">
         <div class="stat"><div class="v">${h.length}</div><div class="l">Lần nộp đề</div></div>
         <div class="stat"><div class="v">${avg}</div><div class="l">Điểm đề trung bình</div></div>
@@ -994,6 +1001,8 @@
     s.checked[p.n] = true; save();
     recordPart(test().id, p);
     const sc = partScore(p);
+    XP(5, "P|" + sessKey() + "|" + p.n);
+    if (sc.total >= 3 && sc.correct === sc.total) AWARD("perfect");
     render();
     el.right.scrollTop = 0;
     toast(`${state.drill ? "" : "Part " + p.n + ": "}${sc.correct}/${sc.total} câu đúng${sc.partial ? ", " + sc.partial + " câu đúng một phần" : ""}`);
@@ -1023,6 +1032,7 @@
     }
     s.submitted = true; s.finishedAt = Date.now();
     t.parts.forEach(p => recordPart(t.id, p));
+    XP(20, "E|" + t.id + "|" + s.mode);
     const parts = t.parts.map(partScore);
     const entry = {
       id: Date.now(), testId: t.id, testLabel: t.label, mode: s.mode, date: s.finishedAt,

@@ -40,6 +40,9 @@
   }
   // drill: luyện tập theo Part (mục LUYỆN TẬP) – { part, only: [số câu] | null (ôn câu sai), key, review, next: nhãn nút tiếp }
   const cur = { testId: null, paper: null, root: null, drill: null };
+  const XP = (n, k) => window.FCELevel ? window.FCELevel.add(n, k) : 0;
+  const BADGE = id => { if (window.FCELevel) window.FCELevel.badge(id); };
+
   const sessKey = () => (cur.drill ? cur.drill.key : cur.testId + ":" + cur.paper);
   function sess() {
     const k = sessKey();
@@ -466,6 +469,7 @@
       L.halt();
       s.submitted = true; s.finishedAt = Date.now(); saveSessions();
       d.parts.forEach(L.record);
+      XP(20, "EL|" + cur.testId);
       const parts = d.parts.map(L.partScore);
       const pts = parts.reduce((a, x) => a + x.pts, 0);
       addHistory({ pts, max: 30, correct: pts, total: 30, parts });
@@ -576,7 +580,9 @@
       const n1 = words(s.answers.p1), n2 = words(s.answers.p2);
       if (!s.answers.choice && !confirm("Bạn chưa chọn đề Part 2. Vẫn nộp bài?")) return;
       if ((n1 < 140 || n2 < 140) && !confirm(`Part 1: ${n1} từ, Part 2: ${n2} từ (yêu cầu 140–190). Vẫn nộp bài?`)) return;
-      s.submitted = true; s.finishedAt = Date.now(); saveSessions(); render();
+      s.submitted = true; s.finishedAt = Date.now(); saveSessions();
+      if (n1 + n2 >= 80) XP(15, "W|" + cur.testId + "|" + (cur.drill ? cur.drill.n : "all"));
+      render();
       toast("Đã nộp bài. Hãy xem bài mẫu và tự chấm ở cuối trang.");
       syncApp();
     },
@@ -742,7 +748,9 @@
       const s = sess();
       Speak.stop();
       if (!Speak.onlyPart || s.mode === "exam") { s.submitted = true; s.finishedAt = Date.now(); }
-      s.answers.done = true; saveSessions(); render();
+      s.answers.done = true; saveSessions();
+      XP(15, "S|" + cur.testId + "|" + (Speak.onlyPart || "all"));
+      render();
       toast("Đã xong. Nghe lại bản ghi và tự chấm ở cuối trang.");
     },
     render() {
@@ -912,7 +920,7 @@
       case "sp-all": return Speak.run(0, null);
       case "sp-next": return Speak.go(Speak.idx + 1);
       case "sp-stop": Speak.stop(); render(); return;
-      case "sp-done": Speak.stop(); s.answers.done = true; s.submitted = true; s.finishedAt = Date.now(); saveSessions(); render(); syncApp(); return;
+      case "sp-done": XP(15, "S|" + cur.testId + "|" + (Speak.onlyPart || "all")); Speak.stop(); s.answers.done = true; s.submitted = true; s.finishedAt = Date.now(); saveSessions(); render(); syncApp(); return;
     }
   }
   function onInput(e) {

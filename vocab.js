@@ -65,6 +65,9 @@
   const view = () => { const v = document.querySelector(".view:not([hidden])"); return v ? v.id.replace("View", "") : ""; };
   const st = { topic: null, tab: "list", flash: null, quiz: null, spell: null, gap: null, game: null, guess: null };
   const DEFS = window.FCE_VOCAB_DEFS || {};
+  const XP = (n, k) => window.FCELevel ? window.FCELevel.add(n, k) : 0;
+  const BADGE = id => { if (window.FCELevel) window.FCELevel.badge(id); };
+
   const topic = () => TOPICS.find(t => t.id === st.topic);
 
   /* ---------- Render ---------- */
@@ -416,12 +419,12 @@
       case "quizPick": {
         const q = st.quiz.qs[st.quiz.i];
         q.picked = q.opts[Number(b.dataset.k)];
-        const ok = q.picked === q.w; if (ok) st.quiz.score++;
+        const ok = q.picked === q.w; if (ok) { st.quiz.score++; XP(1, "V|" + t.id + "|" + q.w.w + "|quiz"); }
         mark(t, q.w, ok); render();
         const n = root.querySelector("#quizNext"); if (n) n.focus();
         break;
       }
-      case "quizNext": st.quiz.i++; render(); break;
+      case "quizNext": st.quiz.i++; if (st.quiz.i >= st.quiz.qs.length) { XP(5, "VQ|" + t.id); if (st.quiz.score === st.quiz.qs.length && st.quiz.qs.length >= 5) BADGE("perfect"); } render(); break;
       case "quizNew": newQuiz(t); render(); break;
       case "spellSay": speak(st.spell.order[st.spell.i].w); break;
       case "spellNext":
@@ -432,12 +435,12 @@
       case "gapPick": {
         const q = st.gap.qs[st.gap.i];
         q.picked = q.opts[Number(b.dataset.k)];
-        const ok = q.picked === q.w; if (ok) st.gap.score++;
+        const ok = q.picked === q.w; if (ok) { st.gap.score++; XP(1, "V|" + t.id + "|" + q.w.w + "|gap"); }
         mark(t, q.w, ok); render();
         const n = root.querySelector("#gapNext"); if (n) n.focus();
         break;
       }
-      case "gapNext": st.gap.i++; render(); break;
+      case "gapNext": st.gap.i++; if (st.gap.i >= st.gap.qs.length) { XP(5, "VG|" + t.id); if (st.gap.score === st.gap.qs.length && st.gap.qs.length >= 5) BADGE("perfect"); } render(); break;
       case "gapNew": newGap(t); render(); break;
       case "gameMenu": stopGame(); st.game = null; render(); break;
       case "gameStart": newGame(t, b.dataset.game); render(); break;
@@ -445,7 +448,7 @@
         const g = st.game, side = b.dataset.side, w = (side === "L" ? g.left : g.right)[Number(b.dataset.k)];
         if (g.wrong) break;
         if (!g.sel || g.sel.side === side) { g.sel = { side, w }; render(); break; }
-        if (g.sel.w === w) { g.done.push(w); g.sel = null; if (g.done.length === g.left.length) g.end = Date.now(); render(); break; }
+        if (g.sel.w === w) { g.done.push(w); g.sel = null; if (g.done.length === g.left.length) { g.end = Date.now(); XP(5, "VM|" + t.id); } render(); break; }
         g.mistakes++; g.wrong = { [g.sel.side]: g.sel.w, [side]: w }; g.sel = null; render();
         setTimeout(() => { if (st.game === g) { g.wrong = null; render(); } }, 650);
         break;
@@ -457,7 +460,7 @@
         const w = g.ws[g.i], letters = lettersOf(w.w);
         if (g.picked.length === letters.length) {
           const ok = g.picked.map(i => g.tiles[i].c).join("") === letters;
-          g.state = ok ? "ok" : "bad"; if (ok) { g.score++; mark(t, w, true); }
+          g.state = ok ? "ok" : "bad"; if (ok) { g.score++; mark(t, w, true); XP(1, "V|" + t.id + "|" + w.w + "|scr"); }
         }
         render();
         const n = root.querySelector("#scrNext"); if (n) n.focus();
@@ -470,7 +473,7 @@
       case "speedPick": {
         const g = st.game; if (g.over) break;
         const ok = g.q.opts[Number(b.dataset.k)] === g.q.w;
-        g.total++; if (ok) g.score++; g.flash = ok ? "flash-ok" : "flash-bad";
+        g.total++; if (ok) { g.score++; XP(1, "V|" + t.id + "|" + g.q.w.w + "|speed"); } g.flash = ok ? "flash-ok" : "flash-bad";
         g.q = speedQ(t); render(); break;
       }
       case "guessHint": st.guess.hint = Math.min(2, st.guess.hint + 1); st.guess.value = (root.querySelector("#guessInput") || {}).value || ""; render(); break;
@@ -486,7 +489,7 @@
       const g = st.guess, w = g.order[g.i], inp = root.querySelector("#guessInput");
       if (!inp.value.trim()) return;
       g.value = inp.value; g.checked = true; g.ok = normGuess(inp.value) === normGuess(w.w);
-      if (g.ok) g.score++;
+      if (g.ok) { g.score++; XP(1, "V|" + st.topic + "|" + w.w + "|guess"); }
       mark(topic(), w, g.ok); render();
       const n = root.querySelector("#guessNext"); if (n) n.focus();
       return;
@@ -496,7 +499,7 @@
     const s = st.spell, w = s.order[s.i], inp = root.querySelector("#spellInput");
     if (!inp.value.trim()) return;
     s.value = inp.value; s.checked = true; s.ok = normWord(inp.value) === normWord(w.w);
-    if (s.ok) s.score++;
+    if (s.ok) { s.score++; XP(1, "V|" + st.topic + "|" + w.w + "|spell"); }
     mark(topic(), w, s.ok); render();
     const n = root.querySelector("#spellNext"); if (n) n.focus();
   });

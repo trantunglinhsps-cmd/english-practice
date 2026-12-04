@@ -6,6 +6,7 @@
 
   const TR = window.FCE_WRITE_TRANSLATE || [];
   const PIC = window.FCE_WRITE_PICTURE || [];
+  const RW = window.FCE_WRITE_REWRITE || [];
   const NS = window.FCE_NS || "fce:";
   const store = {
     get(k, d) { try { const v = localStorage.getItem(NS + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -15,6 +16,9 @@
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const imgURL = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=70`;
   const speak = t => { if (window.FCESpeak) window.FCESpeak.speak(t); };
+  const XP = (n, k) => window.FCELevel ? window.FCELevel.add(n, k) : 0;
+  const BADGE = id => { if (window.FCELevel) window.FCELevel.badge(id); };
+
 
   const root = document.getElementById("sentenceView");
   const st = { mode: null, set: null, i: 0, value: "", checked: false, res: null, hint: false, results: [], pic: null };
@@ -29,6 +33,7 @@
       .replace(/n't\b/g, " not").replace(/\bi'm\b/g, "i am").replace(/'re\b/g, " are").replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/'d\b/g, dHad ? " had" : " would")
       .replace(/\b(he|she|it|that|there|what|who|where|here|this)'s\b/g, "$1 is")
       .replace(/\bha noi\b/g, "hanoi").replace(/\bdanang\b/g, "da nang").replace(/\bgonna\b/g, "going to")
+      .replace(/\b(\w{3,})iz(e|ed|es|ing)\b/g, "$1is$2").replace(/\bpractic(e|ed|es|ing)\b/g, "practis$1")
       .replace(/[^a-z0-9\s]/g, " ");
     return x.split(/\s+/).filter(Boolean).map(w => NUM[w] ? String(NUM[w]) : w);
   }
@@ -57,19 +62,23 @@
   }
 
   /* ---------- Trang chọn bài ---------- */
+  function setCard(s) {
+    const p = trProg[s.id];
+    return `<div class="exam-card"><div class="ed-row"><span class="badge ${s.id.startsWith("rw-") ? "uoe" : "read"}">${esc(s.level)}</span><span class="t">${esc(s.title)}</span></div>
+      <div class="muted">${esc(s.vi)} • ${s.items.length} câu</div>
+      ${p ? `<div class="progress"><span data-css="width:${p.best}%"></span></div><div class="muted sm">Cao nhất ${p.best}% • lần gần nhất ${p.last}%</div>` : `<div class="muted sm">Chưa luyện</div>`}
+      <div><button class="btn btn-primary" data-w="trStart" data-id="${s.id}">${p ? "Luyện lại" : "Bắt đầu"}</button></div></div>`;
+  }
   function renderHome() {
     const picDone = PIC.filter(p => picProg[p.img] >= 4).length;
     root.innerHTML = `<div class="page">
-      <div class="page-head"><div><h1>📝 Luyện viết câu</h1><p class="muted">Luyện viết câu tiếng Anh đúng ngữ pháp: dịch câu tiếng Việt và tả tranh bằng từ cho sẵn.</p></div></div>
+      <div class="page-head"><div><h1>📝 Luyện viết câu</h1><p class="muted">Luyện viết câu tiếng Anh đúng ngữ pháp: dịch câu tiếng Việt, viết lại câu và tả tranh bằng từ cho sẵn.</p></div></div>
       <h2 class="w-h2">🇻🇳 → 🇬🇧 Dịch câu</h2>
       <p class="muted">Đọc câu tiếng Việt và viết câu tiếng Anh tương ứng. Có nhiều cách viết đúng; hệ thống không tính viết tắt, dấu câu và chữ hoa.</p>
-      <div class="set-grid">${TR.map(s => {
-        const p = trProg[s.id];
-        return `<div class="exam-card"><div class="ed-row"><span class="badge read">${esc(s.level)}</span><span class="t">${esc(s.title)}</span></div>
-          <div class="muted">${esc(s.vi)} • ${s.items.length} câu</div>
-          ${p ? `<div class="progress"><span data-css="width:${p.best}%"></span></div><div class="muted sm">Cao nhất ${p.best}% • lần gần nhất ${p.last}%</div>` : `<div class="muted sm">Chưa luyện</div>`}
-          <div><button class="btn btn-primary" data-w="trStart" data-id="${s.id}">${p ? "Luyện lại" : "Bắt đầu"}</button></div></div>`;
-      }).join("")}</div>
+      <div class="set-grid">${TR.map(setCard).join("")}</div>
+      <h2 class="w-h2">✏️ Viết lại câu</h2>
+      <p class="muted">Viết lại câu sao cho nghĩa không đổi: bắt đầu bằng phần cho sẵn, hoặc dùng từ khoá in hoa (không đổi dạng từ khoá) như Use of English Part 4.</p>
+      <div class="set-grid">${RW.map(setCard).join("")}</div>
       <h2 class="w-h2">🖼️ Tả tranh bằng từ cho sẵn</h2>
       <div class="exam-card w-pic-card"><div class="ed-row"><span class="badge wri">B1–B2</span><span class="t">Nhìn tranh, viết 1–2 câu</span></div>
         <div class="muted">Mỗi tranh có 8 từ gợi ý: 5 từ hợp với tranh và 3 từ gây nhiễu. Dùng ít nhất 4 từ phù hợp (được chia lại: số nhiều, V-ing…) và tránh từ không hợp với tranh. ${PIC.length} tranh.</div>
@@ -79,7 +88,9 @@
   }
 
   /* ---------- Dịch câu ---------- */
-  const curSet = () => TR.find(s => s.id === st.set);
+  const curSet = () => TR.concat(RW).find(s => s.id === st.set);
+  const isPrefix = (a, b) => a.length <= b.length && a.every((w, k) => w === b[k]);
+  const hasSeq = (need, toks) => toks.some((_, k) => need.every((w, j) => toks[k + j] === w));
   function renderTranslate() {
     const set = curSet(), total = set.items.length;
     if (st.i >= total) return renderTrSummary(set);
@@ -87,13 +98,15 @@
     const vmsg = r ? { ok: "✓ Chính xác!", close: "≈ Gần đúng – xem lại phần tô màu.", bad: "✗ Chưa đúng." }[r.verdict] : "";
     root.innerHTML = `<div class="page">
       <button class="back" data-w="home">← Chọn bài khác</button>
-      <div class="page-head"><div><h1>🇻🇳 → 🇬🇧 ${esc(set.title)}</h1><p class="muted">Trình độ ${esc(set.level)} • Câu ${st.i + 1}/${total}</p></div></div>
+      <div class="page-head"><div><h1>${it.q ? "✏️" : "🇻🇳 → 🇬🇧"} ${esc(set.title)}</h1><p class="muted">Trình độ ${esc(set.level)} • Câu ${st.i + 1}/${total}</p></div></div>
       <div class="panel">
         <div class="progress"><span data-css="width:${Math.round(st.i / total * 100)}%"></span></div>
-        <div class="w-vi">${esc(it.vi)}</div>
+        ${it.q ? `<div class="w-orig"><span class="muted sm">Câu gốc</span><div class="w-vi">${esc(it.q)}</div></div>
+          <div class="w-task">${it.key ? `Viết lại câu, dùng từ <span class="w-key">${esc(it.key)}</span> (không đổi dạng từ khoá).` : `Viết lại câu, bắt đầu bằng: <strong>${esc(it.start)} …</strong>`}</div>`
+          : `<div class="w-vi">${esc(it.vi)}</div>`}
         ${st.hint || r ? `<div class="w-hint">💡 ${esc(it.hint)}</div>` : ""}
-        <textarea class="input w-input ${r ? "w-" + r.verdict : ""}" id="wInput" rows="2" placeholder="Viết câu tiếng Anh…" spellcheck="false" ${r ? "disabled" : ""}>${esc(st.value)}</textarea>
-        ${r ? `<div class="feedback ${r.verdict === "bad" ? "bad" : r.verdict === "close" ? "half" : "ok"}"><strong>${vmsg}</strong> ${r.verdict !== "ok" ? `Giống đáp án gần nhất ${Math.round(r.sim * 100)}%.` : ""}
+        <textarea class="input w-input ${r ? "w-" + r.verdict : ""}" id="wInput" rows="2" placeholder="Viết câu tiếng Anh…" spellcheck="false" ${r ? "disabled" : ""}>${esc(st.value || (!r && it.start ? it.start + " " : ""))}</textarea>
+        ${r ? `<div class="feedback ${r.verdict === "bad" ? "bad" : r.verdict === "close" ? "half" : "ok"}"><strong>${vmsg}</strong> ${r.note ? esc(r.note) + " " : ""}${r.verdict !== "ok" ? `Giống đáp án gần nhất ${Math.round(r.sim * 100)}%.` : ""}
             ${r.verdict !== "ok" && st.value.trim() ? `<div class="diff w-diff">${diffHTML(r.parts)}</div><div class="muted sm">Xanh: đúng • Đỏ gạch: thừa/sai • Vàng: thiếu • Xanh đậm: từ đúng thay cho từ sai</div>` : ""}</div>
           <div class="w-answers"><strong>Đáp án tham khảo</strong>${[r.ans].concat(it.en.filter(a => a !== r.ans)).slice(0, 4).map(a => `<div>• ${esc(a)} <button class="link" data-w="say" data-text="${esc(a)}" aria-label="Nghe">🔊</button></div>`).join("")}</div>
           <div class="part-nav"><span></span><button class="btn btn-primary" data-w="trNext" id="wNext">${st.i + 1 < total ? "Câu tiếp theo →" : "Xem kết quả"}</button></div>`
@@ -107,10 +120,15 @@
   function trCheck(show) {
     const inp = root.querySelector("#wInput"), it = curSet().items[st.i];
     st.value = inp ? inp.value : "";
-    if (!show && !st.value.trim()) { inp && inp.focus(); return; }
-    st.res = show && !st.value.trim() ? { verdict: "bad", sim: 0, parts: [], ans: it.en[0] } : grade(it, st.value);
+    const blank = !st.value.trim() || (it.start && normT(st.value).join(" ") === normT(it.start).join(" "));
+    if (!show && blank) { inp && inp.focus(); return; }
+    st.res = show && blank ? { verdict: "bad", sim: 0, parts: [], ans: it.en[0] } : grade(it, st.value);
     if (show && st.res.verdict !== "ok") st.res.verdict = "bad";
+    // Viết lại câu: phải bắt đầu đúng phần cho sẵn / phải có từ khoá
+    if (!blank && it.start && !isPrefix(normT(it.start), normT(st.value))) { st.res.verdict = "bad"; st.res.note = `Câu phải bắt đầu bằng "${it.start}".`; }
+    if (!blank && it.key && !hasSeq(normT(it.key), normT(st.value))) { st.res.verdict = "bad"; st.res.note = `Câu phải dùng từ khoá "${it.key}".`; }
     st.results[st.i] = st.res.verdict === "ok" ? 1 : st.res.verdict === "close" ? 0.5 : 0;
+    if (st.res.verdict === "ok") XP(1, "T|" + st.set + "|" + st.i);
     renderTranslate();
   }
   function renderTrSummary(set) {
@@ -118,10 +136,11 @@
     if (!st.saved) {
       const p = trProg[set.id] || { best: 0 };
       trProg[set.id] = { best: Math.max(p.best, pct), last: pct }; store.set("writeTr", trProg); st.saved = true;
+      XP(5, "TS|" + set.id); if (pct === 100) BADGE("perfect");
     }
     root.innerHTML = `<div class="page"><button class="back" data-w="home">← Chọn bài khác</button>
       <div class="panel result-big"><div class="v">${pct}%</div><p>${got}/${set.items.length} điểm (đúng = 1, gần đúng = 0,5). ${pct >= 80 ? "Rất tốt! 🎉" : pct >= 50 ? "Khá tốt – luyện lại để nhớ cấu trúc nhé." : "Đọc lại gợi ý ngữ pháp và thử lại nhé."}</p>
-        <div class="w-review">${set.items.map((it, k) => `<div class="rv-row"><span class="badge ${st.results[k] === 1 ? "read" : st.results[k] ? "uoe" : "wri"}">${st.results[k] === 1 ? "Đúng" : st.results[k] ? "Gần đúng" : "Sai"}</span><span>${esc(it.vi)}<br><span class="muted">${esc(it.en[0])}</span></span></div>`).join("")}</div>
+        <div class="w-review">${set.items.map((it, k) => `<div class="rv-row"><span class="badge ${st.results[k] === 1 ? "read" : st.results[k] ? "uoe" : "wri"}">${st.results[k] === 1 ? "Đúng" : st.results[k] ? "Gần đúng" : "Sai"}</span><span>${esc(it.vi || it.q)}<br><span class="muted">${esc(it.en[0])}</span></span></div>`).join("")}</div>
         <div class="flash-actions"><button class="btn btn-ghost" data-w="home">Bài khác</button><button class="btn btn-primary" data-w="trStart" data-id="${set.id}">Luyện lại</button></div></div></div>`;
   }
 
@@ -220,6 +239,7 @@
         const z = st.pic, inp = root.querySelector("#wInput"), p = PIC[z.order[z.i]];
         z.value = inp.value; if (!z.value.trim()) { inp.focus(); break; }
         z.res = picCheck(z.value, p);
+        if (z.res.pass) XP(2, "WP|" + p.img);
         picProg[p.img] = Math.max(picProg[p.img] || 0, z.res.bad.length ? Math.min(3, z.res.used.length) : z.res.used.length); store.set("writePic", picProg);
         render(); break;
       }
@@ -244,7 +264,7 @@
     render,
     stats() {
       const vals = Object.values(trProg);
-      return { sets: vals.length, totalSets: TR.length, pics: PIC.filter(p => picProg[p.img] >= 4).length, totalPics: PIC.length };
+      return { sets: vals.length, totalSets: TR.length + RW.length, pics: PIC.filter(p => picProg[p.img] >= 4).length, totalPics: PIC.length };
     }
   };
 })();

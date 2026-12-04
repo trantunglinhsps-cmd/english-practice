@@ -3,7 +3,8 @@
 Web luyện thi Cambridge B2 First đủ 5 kỹ năng (Reading, Use of English, Listening, Writing, Speaking): học từ vựng theo chủ đề, luyện dictation, practice đề, thi thử, lịch sử làm bài, công cụ nhập đề.
 
 Thanh menu bên trái:
-- **Học** – *Từ vựng theo chủ đề* (Danh sách từ, Thẻ ghi nhớ, Trắc nghiệm, Nghe & viết, Điền từ vào câu, Trò chơi: Nối từ / Xếp chữ / Thử thách 60 giây, Đoán từ qua định nghĩa tiếng Anh), *Luyện Dictation*, *Luyện viết câu* (dịch câu Việt → Anh; tả tranh bằng từ cho sẵn, có từ gây nhiễu).
+- **Cấp độ & danh hiệu** – luyện tập được cộng XP (điểm chăm chỉ), lên 10 cấp từ 🐣 Tân binh mới nở đến 👑 Huyền thoại FCE, kèm 4 huy hiệu (học 7 ngày liền, học trước 7 giờ sáng, ôn hết câu sai, đúng 100% một bài). XP chỉ tăng; mỗi câu chỉ tính một lần mỗi ngày. Sửa danh hiệu/mốc XP trong `levels.js` (mảng `LEVELS`).
+- **Học** – *Từ vựng theo chủ đề* (Danh sách từ, Thẻ ghi nhớ, Trắc nghiệm, Nghe & viết, Điền từ vào câu, Trò chơi: Nối từ / Xếp chữ / Thử thách 60 giây, Đoán từ qua định nghĩa tiếng Anh), *Luyện Dictation*, *Luyện viết câu* (dịch câu Việt → Anh; viết lại câu giữ nguyên nghĩa theo phần mở đầu hoặc từ khoá kiểu FCE Part 4; tả tranh bằng từ cho sẵn, có từ gây nhiễu).
 - **Luyện tập** – 5 mục Reading, Use of English, Listening, Writing, Speaking. Chọn Part rồi chọn bài (lấy từ các đề), làm xong bấm Kiểm tra để xem đáp án và giải thích. **Ôn câu sai** gom mọi câu sai/đúng một phần (Reading, UoE, Listening) để làm lại; làm đúng thì câu đó được gỡ khỏi danh sách.
 - **Luyện đề** – mỗi đề một mục; mở đề sẽ thấy trang chọn kỹ năng.
 - **Thi thử** – làm như thi thật: tính giờ, chỉ xem đáp án sau khi nộp, không chuyển kỹ năng giữa chừng.
@@ -34,6 +35,7 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 |---|---|
 | `index.html`, `styles.css` | Giao diện |
 | `auth.js` | Đăng nhập, menu tài khoản, xuất/nhập tiến độ |
+| `levels.js` | Cấp độ, danh hiệu, huy hiệu, cộng XP |
 | `app.js` | Thanh menu, Luyện tập theo Part, Ôn câu sai, Luyện đề, Thi thử, Cài đặt, chấm điểm, lịch sử |
 | `grader.js` | Chấm sơ bộ Writing/Speaking ngay trên trình duyệt (không dùng AI) |
 | `skills.js` | Bài Listening, Writing, Speaking (giọng đọc của trình duyệt, ghi âm, tự chấm) |
@@ -43,7 +45,7 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `vocab-data.js`, `vocab-data-2.js`, `vocab.js` | Từ vựng theo chủ đề (20 chủ đề) |
 | `vocab-defs.js` | Định nghĩa tiếng Anh của 240 từ (dùng cho tab Đoán từ) |
 | `dictation-data.js`, `dictation-data-2.js`, `dictation.js` | Luyện dictation (15 bài) |
-| `write-data.js`, `write.js` | Luyện viết câu: 40 câu dịch (5 bài) và 21 tranh tả bằng từ cho sẵn |
+| `write-data.js`, `write.js` | Luyện viết câu: 40 câu dịch (5 bài), 60 câu viết lại (6 bài) và 21 tranh tả bằng từ cho sẵn |
 | `editor.js` | Công cụ nhập đề |
 | `sync.js` | Đồng bộ tiến độ lên server PHP (không dùng trên GitHub Pages) |
 

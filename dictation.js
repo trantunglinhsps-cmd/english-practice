@@ -11,6 +11,9 @@
   };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const S = () => window.FCESpeak;
+  const XP = (n, k) => window.FCELevel ? window.FCELevel.add(n, k) : 0;
+  const BADGE = id => { if (window.FCELevel) window.FCELevel.badge(id); };
+
 
   const root = document.getElementById("dictationView");
   let progress = store.get("dictation", {});
@@ -120,6 +123,7 @@
       const p = progress[st.set] || { best: 0 };
       progress[st.set] = { best: Math.max(p.best || 0, avg), last: avg, date: Date.now() };
       store.set("dictation", progress); st.saved = true;
+      XP(5, "DS|" + st.set); if (avg === 100) BADGE("perfect");
     }
     root.innerHTML = `<div class="page">
       <button class="back" data-d="back">← Chọn bài khác</button>
@@ -137,7 +141,9 @@
     st.value = ta.value;
     if (!st.value.trim()) { ta.focus(); return; }
     const set = curSet(), r = diff(set.sentences[st.i], st.value);
-    r.typed = st.value; st.results[st.i] = r; st.checked = true; render();
+    r.typed = st.value; st.results[st.i] = r; st.checked = true;
+    XP(r.acc === 100 ? 2 : r.acc >= 80 ? 1 : 0, "D|" + st.set + "|" + st.i);
+    render();
   }
   function next() { S().stop(); st.i++; st.value = ""; st.checked = false; st.plays = 0; render(); if (st.i < curSet().sentences.length) setTimeout(() => play(), 300); }
 

@@ -154,3 +154,159 @@ window.FCE_WRITE_PICTURE = [
   { img: "1714646184215-f7af62f72f80", need: ["young", "men", "play", "video", "game"], extra: ["farm", "umbrella", "cook"],
     model: ["Two young men are playing a video game together and having fun."] }
 ];
+
+/* Viết lại câu (giữ nguyên nghĩa). Mỗi câu có "q" = câu gốc và một trong hai yêu cầu:
+   "start" = bắt đầu bằng phần cho sẵn; "key" = bắt buộc dùng từ khoá (không đổi dạng), kiểu Use of English Part 4.
+   "en" = các đáp án được chấp nhận (câu đầu là đáp án mẫu). */
+window.FCE_WRITE_REWRITE = [
+  {
+    id: "rw-tenses", level: "B1+", title: "Thì & mốc thời gian", vi: "for/since, ago, the last time, never… before, used to",
+    items: [
+      { q: "I started learning English five years ago.", start: "I have", hint: "started … ago → have been V-ing / have V3 + for.",
+        en: ["I have been learning English for five years.", "I have learnt English for five years.", "I have learned English for five years.", "I have been learning English for 5 years."] },
+      { q: "The last time I saw Mai was in 2020.", start: "I haven't", hint: "The last time … was in → haven't V3 + since.",
+        en: ["I haven't seen Mai since 2020."] },
+      { q: "This is the first time I have eaten sushi.", start: "I have never", hint: "the first time → have never … before.",
+        en: ["I have never eaten sushi before."] },
+      { q: "It's three years since we moved here.", start: "We moved", hint: "It's + khoảng thời gian + since → quá khứ đơn + ago.",
+        en: ["We moved here three years ago.", "We moved here 3 years ago."] },
+      { q: "He hasn't phoned me for a month.", start: "The last time", hint: "haven't V3 for → The last time + quá khứ đơn + was … ago.",
+        en: ["The last time he phoned me was a month ago.", "The last time he called me was a month ago."] },
+      { q: "When did you start working here?", start: "How long", hint: "When did you start…? → How long have you been V-ing?",
+        en: ["How long have you been working here?", "How long have you worked here?"] },
+      { q: "My grandfather smoked in the past, but he doesn't now.", start: "My grandfather used", hint: "used to + V: thói quen trong quá khứ nay không còn.",
+        en: ["My grandfather used to smoke.", "My grandfather used to smoke, but he doesn't now.", "My grandfather used to smoke but he doesn't any more."] },
+      { q: "We left before the end of the film.", start: "The film", hint: "Quá khứ hoàn thành phủ định: hadn't V3 … when …",
+        en: ["The film hadn't ended when we left.", "The film hadn't finished when we left.", "The film had not ended when we left."] },
+      { q: "Getting up so early is new for me and I find it difficult.", key: "USED", hint: "not be used to + V-ing: chưa quen với việc gì.",
+        en: ["I am not used to getting up so early.", "I am not used to getting up early.", "I am not used to waking up so early."] },
+      { q: "I haven't been to the cinema for ages.", start: "It's ages", hint: "It's ages since + quá khứ đơn.",
+        en: ["It's ages since I went to the cinema.", "It's ages since I last went to the cinema.", "It's ages since I have been to the cinema."] }
+    ]
+  },
+  {
+    id: "rw-passive", level: "B1+", title: "Câu bị động", vi: "Bị động các thì, động từ khuyết thiếu, have something done, It is said…",
+    items: [
+      { q: "Someone stole my bike last night.", start: "My bike", hint: "Bị động quá khứ đơn: was + V3.",
+        en: ["My bike was stolen last night."] },
+      { q: "They are building a new hospital in our town.", start: "A new hospital", hint: "Bị động hiện tại tiếp diễn: is being + V3.",
+        en: ["A new hospital is being built in our town."] },
+      { q: "People say that the castle is haunted.", start: "The castle", hint: "People say that S + V → S + is said to + V.",
+        en: ["The castle is said to be haunted."] },
+      { q: "They will announce the results tomorrow.", start: "The results", hint: "Bị động tương lai: will be + V3.",
+        en: ["The results will be announced tomorrow."] },
+      { q: "Somebody has broken the window.", start: "The window", hint: "Bị động hiện tại hoàn thành: has been + V3.",
+        en: ["The window has been broken."] },
+      { q: "A mechanic is repairing my car at the moment.", key: "HAVING", hint: "have something done ở thì hiện tại tiếp diễn: am having + O + V3.",
+        en: ["I am having my car repaired at the moment.", "I am having my car repaired.", "I am having my car repaired by a mechanic at the moment.", "I am having my car repaired by a mechanic."] },
+      { q: "Shakespeare wrote Romeo and Juliet.", start: "Romeo and Juliet", hint: "Bị động quá khứ + by + tác nhân.",
+        en: ["Romeo and Juliet was written by Shakespeare."] },
+      { q: "You must switch off your phones during the exam.", start: "Phones", hint: "Bị động với động từ khuyết thiếu: must be + V3.",
+        en: ["Phones must be switched off during the exam.", "Phones must be turned off during the exam."] },
+      { q: "Nobody told me about the meeting.", start: "I", hint: "Nobody + V khẳng định → bị động phủ định: wasn't + V3.",
+        en: ["I wasn't told about the meeting.", "I was not told about the meeting."] },
+      { q: "The hairdresser cut my hair yesterday.", start: "I had", hint: "have something done: nhờ người khác làm.",
+        en: ["I had my hair cut yesterday.", "I had my hair cut by the hairdresser yesterday."] }
+    ]
+  },
+  {
+    id: "rw-reported", level: "B2", title: "Câu tường thuật", vi: "Lùi thì, câu hỏi, mệnh lệnh, suggest/apologise/advise/deny",
+    items: [
+      { q: "\"I am tired,\" said Lan.", start: "Lan said that", hint: "Lùi thì: am → was; I → she.",
+        en: ["Lan said that she was tired."] },
+      { q: "\"Where do you live?\" he asked me.", start: "He asked me", hint: "Câu hỏi tường thuật: không đảo ngữ, lùi thì.",
+        en: ["He asked me where I lived."] },
+      { q: "\"Don't touch the paintings,\" the guide told us.", start: "The guide told us", hint: "Mệnh lệnh phủ định: tell someone not to + V.",
+        en: ["The guide told us not to touch the paintings."] },
+      { q: "\"I will call you tomorrow,\" she said to me.", start: "She told me", hint: "will → would; tomorrow → the next day / the following day.",
+        en: ["She told me that she would call me the next day.", "She told me she would call me the next day.", "She told me that she would call me the following day.", "She told me she would call me the following day."] },
+      { q: "\"Are you coming to the party?\" Nam asked me.", start: "Nam asked me", hint: "Câu hỏi Yes/No: if / whether + S + V (lùi thì).",
+        en: ["Nam asked me if I was coming to the party.", "Nam asked me whether I was coming to the party."] },
+      { q: "\"Let's go to the beach,\" said Hoa.", key: "SUGGESTED", hint: "suggest + V-ing / suggest (that) we (should) + V.",
+        en: ["Hoa suggested going to the beach.", "Hoa suggested that we go to the beach.", "Hoa suggested that we should go to the beach.", "Hoa suggested we go to the beach.", "Hoa suggested we should go to the beach."] },
+      { q: "\"I'm sorry I'm late,\" said Minh.", key: "APOLOGISED", hint: "apologise for + V-ing.",
+        en: ["Minh apologised for being late.", "Minh apologised for arriving late.", "Minh apologised for coming late."] },
+      { q: "\"You should revise more,\" my teacher said to me.", key: "ADVISED", hint: "advise someone to + V.",
+        en: ["My teacher advised me to revise more."] },
+      { q: "\"I didn't break the vase,\" said Tom.", key: "DENIED", hint: "deny + V-ing / deny having V3.",
+        en: ["Tom denied breaking the vase.", "Tom denied having broken the vase.", "Tom denied that he had broken the vase."] },
+      { q: "\"Can you help me with my bags?\" the old lady asked me.", start: "The old lady asked me", hint: "ask someone to + V (lời nhờ).",
+        en: ["The old lady asked me to help her with her bags.", "The old lady asked me if I could help her with her bags.", "The old lady asked me whether I could help her with her bags."] }
+    ]
+  },
+  {
+    id: "rw-conditionals", level: "B2", title: "Câu điều kiện & ước muốn", vi: "Điều kiện loại 1, 2, 3, unless, as long as, in case, wish",
+    items: [
+      { q: "I don't have a car, so I can't drive to work.", start: "If I had", hint: "Điều kiện loại 2: If + quá khứ đơn, could/would + V.",
+        en: ["If I had a car, I could drive to work.", "If I had a car, I would drive to work.", "If I had a car, I would be able to drive to work."] },
+      { q: "Hurry up or you'll miss the bus.", start: "If you don't", hint: "Điều kiện loại 1: If you don't…, you will…",
+        en: ["If you don't hurry up, you will miss the bus.", "If you don't hurry, you will miss the bus."] },
+      { q: "I'm sorry I didn't study harder.", start: "I wish", hint: "Hối tiếc quá khứ: wish + had V3.",
+        en: ["I wish I had studied harder."] },
+      { q: "It's a pity I can't speak Japanese.", start: "I wish", hint: "Ước ở hiện tại: wish + could + V.",
+        en: ["I wish I could speak Japanese.", "I wish I spoke Japanese."] },
+      { q: "She missed the train because she got up late.", start: "If she hadn't", hint: "Điều kiện loại 3: If + hadn't V3, wouldn't have V3.",
+        en: ["If she hadn't got up late, she wouldn't have missed the train.", "If she hadn't gotten up late, she wouldn't have missed the train.", "If she hadn't woken up late, she wouldn't have missed the train."] },
+      { q: "You won't pass unless you work harder.", start: "If you", hint: "unless = if … not.",
+        en: ["If you don't work harder, you won't pass.", "If you don't work harder, you will not pass the exam.", "If you don't work harder, you won't pass the exam."] },
+      { q: "I'll lend you the money, but only if you pay me back next week.", key: "LONG", hint: "as long as = miễn là.",
+        en: ["I'll lend you the money as long as you pay me back next week.", "I'll lend you the money as long as you pay it back next week."] },
+      { q: "Take an umbrella because it might rain.", key: "CASE", hint: "in case + hiện tại đơn: phòng khi.",
+        en: ["Take an umbrella in case it rains."] },
+      { q: "My neighbours make a lot of noise and I don't like it.", start: "I wish my neighbours", hint: "Phàn nàn về thói quen người khác: wish + would(n't) + V.",
+        en: ["I wish my neighbours wouldn't make so much noise.", "I wish my neighbours didn't make so much noise.", "I wish my neighbours wouldn't make a lot of noise.", "I wish my neighbours didn't make a lot of noise.", "I wish my neighbours would make less noise.", "I wish my neighbours made less noise."] },
+      { q: "Without your help, I wouldn't have finished the project.", start: "If you", hint: "Without + N = If … hadn't …",
+        en: ["If you hadn't helped me, I wouldn't have finished the project.", "If you had not helped me, I would not have finished the project."] }
+    ]
+  },
+  {
+    id: "rw-compare", level: "B1+", title: "So sánh, too/enough, so/such", vi: "So sánh hơn/nhất, as…as, too/enough, so…that, such…that, the more…the more",
+    items: [
+      { q: "No one in the class is taller than Tuan.", start: "Tuan is", hint: "No one … -er than X → X is the -est.",
+        en: ["Tuan is the tallest in the class.", "Tuan is the tallest person in the class.", "Tuan is the tallest student in the class.", "Tuan is taller than anyone else in the class.", "Tuan is taller than everyone else in the class."] },
+      { q: "This book is less interesting than that one.", start: "That book is", hint: "less … than → đảo hai vế, dùng more … than.",
+        en: ["That book is more interesting than this one."] },
+      { q: "My brother isn't as old as me.", start: "I am", hint: "not as … as → so sánh hơn.",
+        en: ["I am older than my brother.", "I am older than my brother is."] },
+      { q: "The coffee was too hot for me to drink.", start: "The coffee was so", hint: "too … to → so … that + S + couldn't.",
+        en: ["The coffee was so hot that I couldn't drink it.", "The coffee was so hot I couldn't drink it."] },
+      { q: "He is too young to drive a car.", key: "ENOUGH", hint: "too young → not old enough.",
+        en: ["He isn't old enough to drive a car.", "He is not old enough to drive a car.", "He isn't old enough to drive."] },
+      { q: "The weather was so bad that we stayed at home.", start: "It was such", hint: "such + (a/an) + adj + N + that. weather không đếm được → không có \"a\".",
+        en: ["It was such bad weather that we stayed at home.", "It was such bad weather that we stayed home."] },
+      { q: "I've never seen such a beautiful beach.", start: "It's the most", hint: "never seen such … → the most … I have ever seen.",
+        en: ["It's the most beautiful beach I have ever seen.", "It's the most beautiful beach that I have ever seen."] },
+      { q: "If you practise more, you will become more confident.", start: "The more you practise,", hint: "The more …, the more …",
+        en: ["The more you practise, the more confident you will become.", "The more you practise, the more confident you become.", "The more you practise, the more confident you will be."] },
+      { q: "Hanoi is not as hot as Ho Chi Minh City.", start: "Ho Chi Minh City is", hint: "not as … as → so sánh hơn, đảo hai vế.",
+        en: ["Ho Chi Minh City is hotter than Hanoi."] },
+      { q: "The test was easier than I expected.", key: "AS", hint: "easier than → not as difficult/hard as.",
+        en: ["The test wasn't as difficult as I expected.", "The test wasn't as hard as I expected.", "The test was not as difficult as I had expected.", "The test wasn't as difficult as I had expected."] }
+    ]
+  },
+  {
+    id: "rw-fce", level: "B2", title: "Từ khoá kiểu FCE Part 4", vi: "Động từ khuyết thiếu, rather, mind, despite, phrasal verbs, spend",
+    items: [
+      { q: "It wasn't necessary for you to bring a present.", key: "NEED", hint: "didn't need to + V / needn't have + V3.",
+        en: ["You didn't need to bring a present.", "You needn't have brought a present.", "You did not need to bring a present."] },
+      { q: "I'd prefer to stay at home tonight.", key: "RATHER", hint: "would rather + V (không có to).",
+        en: ["I'd rather stay at home tonight.", "I'd rather stay home tonight."] },
+      { q: "It's possible that she forgot about the meeting.", key: "MAY", hint: "Phỏng đoán quá khứ: may have + V3.",
+        en: ["She may have forgotten about the meeting.", "She may have forgotten the meeting."] },
+      { q: "I'm sure he isn't at home, because the lights are off.", key: "CAN'T", hint: "Chắc chắn là không: can't be.",
+        en: ["He can't be at home, because the lights are off.", "He can't be at home because the lights are off.", "He can't be at home."] },
+      { q: "Mai is a very good piano player.", key: "PLAYS", hint: "a good player → plays … well.",
+        en: ["Mai plays the piano very well.", "Mai plays piano very well."] },
+      { q: "Could you turn the music down, please?", key: "MIND", hint: "Would you mind + V-ing?",
+        en: ["Would you mind turning the music down, please?", "Would you mind turning the music down?", "Would you mind turning down the music?", "Would you mind turning down the music, please?", "Do you mind turning the music down?"] },
+      { q: "Although it rained heavily, the match continued.", key: "DESPITE", hint: "Despite + N / V-ing / the fact that.",
+        en: ["Despite the heavy rain, the match continued.", "Despite heavy rain, the match continued.", "Despite the fact that it rained heavily, the match continued.", "The match continued despite the heavy rain.", "Despite it raining heavily, the match continued."] },
+      { q: "They cancelled the concert because of the storm.", key: "CALLED", hint: "call off = cancel (huỷ).",
+        en: ["They called off the concert because of the storm.", "They called the concert off because of the storm."] },
+      { q: "I think you should take a break.", key: "BETTER", hint: "had better + V (lời khuyên mạnh).",
+        en: ["You had better take a break.", "I think you had better take a break."] },
+      { q: "It took me two hours to write the essay.", key: "SPENT", hint: "It took me + time + to V → I spent + time + V-ing.",
+        en: ["I spent two hours writing the essay.", "I spent 2 hours writing the essay.", "I spent two hours on the essay."] }
+    ]
+  }
+];
