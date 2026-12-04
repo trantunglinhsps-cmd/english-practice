@@ -881,3 +881,18 @@ body.booting > * { visibility: hidden; }
 .dr-set { background: var(--c-icon, var(--bg-soft)); border-top-color: var(--c-bd, var(--border)); border-right-color: var(--c-bd, var(--border)); border-bottom-color: var(--c-bd, var(--border)); }
 .dr-set:not(.ok):not(.mid):not(.bad):not(.doing):not(.done) { border-left-color: var(--c-bd, var(--border)); }
 .dr-set:hover { border-color: var(--c-ac, var(--primary)); box-shadow: 0 4px 12px -6px var(--c-ac, var(--primary)); }
+
+/* Thanh tiến độ dạng ô số (dictation, viết câu, từ vựng) */
+.steps-wrap { margin: 10px 0 4px; }
+.steps-meta { margin-bottom: 6px; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.step { min-width: 32px; height: 32px; padding: 0 6px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer; }
+.step:disabled { cursor: default; opacity: .55; }
+.step.s-ok { background: var(--p1-bg); border-color: var(--p1-bd); color: var(--p1-ac); opacity: 1; }
+.step.s-half { background: var(--p6-bg); border-color: var(--p6-bd); color: var(--p6-ac); opacity: 1; }
+.step.s-bad { background: var(--p5-bg); border-color: var(--p5-bd); color: var(--p5-ac); opacity: 1; }
+.step.s-skip { background: var(--bg-soft); border-style: dashed; color: var(--muted); opacity: 1; }
+.step.cur { outline: 2px solid var(--primary); outline-offset: 1px; color: var(--text); opacity: 1; }
+.step:not(:disabled):hover { border-color: var(--primary); }
+.resume-note { margin: 6px 0 2px; }
+#dictationView .panel:focus { outline: none; }

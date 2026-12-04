@@ -17,8 +17,26 @@
 
   const root = document.getElementById("dictationView");
   let progress = store.get("dictation", {});
-  const st = { set: null, i: 0, value: "", checked: false, results: [], plays: 0, playing: false, rate: store.get("dictRate", 0.85), custom: null, composing: false };
+  const st = { set: null, i: 0, value: "", checked: false, results: [], values: [], plays: 0, playing: false, rate: store.get("dictRate", 0.85), custom: null, composing: false };
   const curSet = () => (st.set === "custom" ? st.custom : SETS.find(s => s.id === st.set));
+
+  /* ---------- Lưu bài đang làm dở ----------
+     dictCur = { [mã bài]: { i, values: [chữ đã gõ], results: [kết quả | { skip: true } | null = chưa làm], at } } */
+  let cur = store.get("dictCur", {});
+  function saveCur() {
+    if (!st.set || st.set === "custom" || st.saved) return;
+    const set = curSet();
+    if (st.i >= set.sentences.length) { delete cur[st.set]; }
+    else { st.values[st.i] = st.value; cur[st.set] = { i: st.i, values: st.values, results: st.results, at: Date.now() }; }
+    store.set("dictCur", cur);
+  }
+  const resumeOf = id => { const c = cur[id]; return c && (c.i > 0 || (c.results || []).some(Boolean) || (c.values || []).some(v => v && v.trim())) ? c : null; };
+  function loadItem(i) {
+    st.i = i; st.value = st.values[i] || ""; st.plays = 0;
+    st.checked = !!(st.results[i] && !st.results[i].skip);
+  }
+  const statusOf = r => !r ? "" : r.skip ? "skip" : r.acc === 100 ? "ok" : r.acc >= 80 ? "half" : "bad";
+  const Steps = () => window.FCESteps;
 
   /* ---------- So sánh từng từ (LCS) ---------- */
   const tokens = s => String(s).replace(/[’‘`]/g, "'").split(/\s+/).filter(Boolean);
@@ -69,7 +87,7 @@
       <div class="page-head"><div><h1>🎧 ${esc(set.title)}</h1><p class="muted">${esc(set.vi || "")}${set.level ? " • Trình độ " + esc(set.level) : ""} • Câu ${st.i + 1}/${total}</p></div></div>
       ${S().available ? "" : `<div class="ed-errors">Trình duyệt này không hỗ trợ giọng đọc. Hãy dùng Chrome, Edge hoặc Safari bản mới.</div>`}
       <div class="panel">
-        <div class="progress"><span data-css="width:${Math.round(st.i / total * 100)}%"></span></div>
+        ${Steps().html(set.sentences.map((_, k) => statusOf(st.results[k])), st.i, "data-d")}
         <div class="player" data-css="margin-top:16px">
           <button class="play-btn" id="playBtn" data-d="play" aria-label="Nghe câu">▶</button>
           <div data-css="flex:1;min-width:160px"><strong>Nghe và chép lại câu</strong><div class="muted" id="playCount"></div></div>
@@ -84,15 +102,16 @@
           <div class="legend"><span class="ok">■ đúng</span><span class="bad">■ sai / thừa</span><span class="miss">■ thiếu</span><span class="fix">■ từ đúng thay cho từ sai</span></div>
           <div class="feedback ${r.acc === 100 ? "ok" : "bad"}"><span class="acc">${r.acc}%</span> chính xác<span class="ex">Câu gốc: <strong>${esc(set.sentences[st.i])}</strong> <button class="link" data-d="play">🔊</button></span></div>` : ""}
         <div class="part-nav">
-          <button class="btn btn-ghost" data-d="skip" ${st.checked ? "hidden" : ""}>Bỏ qua</button>
-          ${st.checked ? `<span></span><button class="btn btn-primary" data-d="next" id="nextBtn">${st.i + 1 < total ? "Câu tiếp theo →" : "Xem kết quả"}</button>`
+          <span class="ed-row"><button class="btn btn-ghost" data-d="prev" ${st.i > 0 ? "" : "disabled"}>← Câu trước</button>${st.checked ? `<button class="btn btn-ghost" data-d="retry">↺ Làm lại câu này</button>` : `<button class="btn btn-ghost" data-d="skip">Bỏ qua</button>`}</span>
+          ${st.checked ? `<button class="btn btn-primary" data-d="next" id="nextBtn">${st.i + 1 < total ? "Câu tiếp theo →" : "Xem kết quả"}</button>`
             : `<button class="btn btn-primary" data-d="check">Kiểm tra</button>`}
         </div>
       </div>
     </div>`;
     updatePlayer();
     const ta = root.querySelector("#dictInput");
-    if (!st.checked && ta) ta.focus(); else { const n = root.querySelector("#nextBtn"); if (n) n.focus(); }
+    if (!st.checked && ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+    else { const p = root.querySelector(".panel"); if (p) { p.setAttribute("tabindex", "-1"); p.focus({ preventScroll: true }); } }
   }
 
   function renderSets() {
@@ -104,7 +123,9 @@
         return `<div class="exam-card"><div class="ed-row"><span class="badge read">${esc(s.level)}</span><span class="t">${esc(s.title)}</span></div>
           <div class="muted">${esc(s.vi)} • ${s.sentences.length} câu</div>
           ${p ? `<div class="progress"><span data-css="width:${p.best}%"></span></div><div class="muted sm">Cao nhất ${p.best}% • lần gần nhất ${p.last}%</div>` : `<div class="muted sm">Chưa luyện</div>`}
-          <div><button class="btn btn-primary" data-d="start" data-id="${s.id}">${p ? "Luyện lại" : "Bắt đầu"}</button></div></div>`;
+          ${resumeOf(s.id) ? `<div class="muted sm resume-note">📌 Đang làm dở: câu ${resumeOf(s.id).i + 1}/${s.sentences.length} • đã làm ${(resumeOf(s.id).results || []).filter(Boolean).length}</div>
+            <div class="ed-row"><button class="btn btn-primary" data-d="start" data-id="${s.id}">Làm tiếp</button><button class="btn btn-ghost" data-d="start" data-id="${s.id}" data-fresh="1">Làm lại từ đầu</button></div>`
+            : `<div><button class="btn btn-primary" data-d="start" data-id="${s.id}" data-fresh="1">${p ? "Luyện lại" : "Bắt đầu"}</button></div>`}</div>`;
       }).join("")}
         <div class="exam-card"><div class="ed-row"><span class="badge uoe">TỰ NHẬP</span><span class="t">Đoạn văn của bạn</span></div>
           <div class="muted">Dán một đoạn tiếng Anh bất kỳ, hệ thống tách câu và đọc cho bạn chép.</div>
@@ -123,19 +144,35 @@
       const p = progress[st.set] || { best: 0 };
       progress[st.set] = { best: Math.max(p.best || 0, avg), last: avg, date: Date.now() };
       store.set("dictation", progress); st.saved = true;
+      delete cur[st.set]; store.set("dictCur", cur);
       XP(5, "DS|" + st.set); if (avg === 100) BADGE("perfect");
     }
     root.innerHTML = `<div class="page">
       <button class="back" data-d="back">← Chọn bài khác</button>
       <div class="panel">
         <div class="result-big"><div class="v">${avg}%</div><p>độ chính xác trung bình • ${esc(set.title)}</p></div>
-        ${set.sentences.map((s, k) => { const r = st.results[k]; return `<div class="h-item compact"><div><div>${esc(s)}</div>${r && r.acc < 100 ? `<div class="meta">Bạn viết: ${esc(r.typed)}</div>` : ""}</div><div class="sc ${r ? "" : "muted"}">${r ? r.acc + "%" : "bỏ qua"}</div></div>`; }).join("")}
+        ${set.sentences.map((s, k) => { const r = st.results[k] && !st.results[k].skip ? st.results[k] : null; return `<div class="h-item compact" role="button" data-d="goto" data-k="${k}" title="Xem lại câu ${k + 1}"><div><div>${esc(s)}</div>${r && r.acc < 100 ? `<div class="meta">Bạn viết: ${esc(r.typed)}</div>` : ""}</div><div class="sc ${r ? "" : "muted"}">${r ? r.acc + "%" : "bỏ qua"}</div></div>`; }).join("")}
         <div class="flash-actions" data-css="margin-top:16px"><button class="btn btn-ghost" data-d="back">Chọn bài khác</button><button class="btn btn-primary" data-d="restart">Luyện lại bài này</button></div>
       </div></div>`;
   }
 
   /* ---------- Thao tác ---------- */
-  function startSet(id) { S().stop(); st.set = id; st.i = 0; st.value = ""; st.checked = false; st.results = []; st.plays = 0; st.saved = false; render(); window.scrollTo(0, 0); setTimeout(() => play(), 400); }
+  function startSet(id, fresh) {
+    S().stop(); st.set = id; st.saved = false;
+    const c = !fresh && id !== "custom" && cur[id];
+    st.results = c ? c.results || [] : []; st.values = c ? c.values || [] : [];
+    if (fresh && cur[id]) { delete cur[id]; store.set("dictCur", cur); }
+    loadItem(c ? Math.min(c.i || 0, curSet().sentences.length - 1) : 0);
+    render(); window.scrollTo(0, 0); if (!st.checked) setTimeout(() => play(), 400);
+  }
+  function go(i) {
+    S().stop(); saveCur();
+    const total = curSet().sentences.length;
+    loadItem(Math.max(0, Math.min(i, total)));
+    if (st.i >= total) st.checked = false;
+    saveCur(); render(); window.scrollTo(0, 0);
+    if (st.i < total && !st.checked) setTimeout(() => play(), 300);
+  }
   function check() {
     const ta = root.querySelector("#dictInput"); if (!ta) return;
     st.value = ta.value;
@@ -143,21 +180,24 @@
     const set = curSet(), r = diff(set.sentences[st.i], st.value);
     r.typed = st.value; st.results[st.i] = r; st.checked = true;
     XP(r.acc === 100 ? 2 : r.acc >= 80 ? 1 : 0, "D|" + st.set + "|" + st.i);
-    render();
+    Steps().lock(); saveCur(); render();
   }
-  function next() { S().stop(); st.i++; st.value = ""; st.checked = false; st.plays = 0; render(); if (st.i < curSet().sentences.length) setTimeout(() => play(), 300); }
+  function next(e) { if (Steps().blocked(e)) return; go(st.i + 1); }
 
   root.addEventListener("click", e => {
     const b = e.target.closest("[data-d]"); if (!b || b.disabled) return;
     switch (b.dataset.d) {
-      case "start": startSet(b.dataset.id); break;
-      case "back": S().stop(); st.set = null; st.composing = false; render(); break;
-      case "restart": startSet(st.set); break;
+      case "start": startSet(b.dataset.id, !!b.dataset.fresh); break;
+      case "back": S().stop(); if (st.set) saveCur(); st.set = null; st.composing = false; render(); break;
+      case "restart": startSet(st.set, true); break;
       case "play": if (st.playing) { S().stop(); st.playing = false; updatePlayer(); } else play(); break;
       case "slow": play(0.6); break;
       case "check": check(); break;
-      case "skip": S().stop(); st.results[st.i] = null; st.i++; st.value = ""; st.plays = 0; render(); if (st.i < curSet().sentences.length) setTimeout(() => play(), 300); break;
-      case "next": next(); break;
+      case "skip": { const ta = root.querySelector("#dictInput"); st.value = ta ? ta.value : st.value; st.results[st.i] = { skip: true, acc: 0 }; go(st.i + 1); break; }
+      case "next": next(e); break;
+      case "prev": go(st.i - 1); break;
+      case "goto": go(Number(b.dataset.k)); break;
+      case "retry": st.results[st.i] = null; st.checked = false; saveCur(); render(); setTimeout(() => play(), 200); break;
       case "compose": st.composing = true; render(); break;
       case "composeCancel": st.composing = false; render(); break;
       case "startCustom": {
@@ -165,7 +205,7 @@
         const sentences = (text.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) || []).map(s => s.trim()).filter(s => s.split(" ").length >= 2).slice(0, 40);
         if (!sentences.length) { window.FCEApp && window.FCEApp.toast("Hãy dán ít nhất một câu tiếng Anh."); break; }
         st.custom = { id: "custom", title: "Đoạn văn của bạn", vi: sentences.length + " câu", sentences };
-        st.composing = false; startSet("custom"); break;
+        st.composing = false; startSet("custom", true); break;
       }
     }
   });
@@ -174,16 +214,21 @@
     if (t.dataset.dChange === "rate") { st.rate = Number(t.value); store.set("dictRate", st.rate); }
     if (t.dataset.dChange === "voice") { S().setVoice(t.value); play(); }
   });
-  root.addEventListener("input", e => { if (e.target.id === "dictInput") st.value = e.target.value; });
+  let draftT = null;
+  root.addEventListener("input", e => { if (e.target.id === "dictInput") { st.value = e.target.value; clearTimeout(draftT); draftT = setTimeout(saveCur, 400); } });
   root.addEventListener("keydown", e => {
     if (!st.set) return;
     if (e.key === " " && e.ctrlKey) { e.preventDefault(); play(); return; }
-    if (e.key === "Enter" && !e.shiftKey && e.target.id === "dictInput") { e.preventDefault(); check(); }
+    if (e.key === "Enter" && !e.shiftKey && e.target.id === "dictInput") {
+      e.preventDefault();
+      if (e.repeat || Steps().composing(e)) return; // giữ phím / bộ gõ tiếng Việt đang ghép chữ
+      check();
+    }
   });
   document.addEventListener("keydown", e => {
     const v = document.getElementById("dictationView");
     if (!v || v.hidden || !st.set || !st.checked) return;
-    if (e.key === "Enter" && !e.target.closest("button, textarea, input")) { e.preventDefault(); next(); }
+    if (e.key === "Enter" && !e.repeat && !e.target.closest("button, textarea, input, select, a")) { e.preventDefault(); next(e); }
   });
 
   window.FCEDictation = {

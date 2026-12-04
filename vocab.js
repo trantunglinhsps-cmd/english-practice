@@ -70,6 +70,49 @@
 
   const topic = () => TOPICS.find(t => t.id === st.topic);
 
+  /* ---------- Lưu lượt đang làm dở (Trắc nghiệm, Nghe & viết, Điền từ, Đoán từ) ----------
+     vocabCur = { "chủ đề|tab": { ... } } – lưu từ dưới dạng chữ, khi mở lại thì tra lại trong chủ đề. */
+  const Steps = () => window.FCESteps;
+  let vcur = store.get("vocabCur", {});
+  const ckey = () => st.topic + "|" + st.tab;
+  function saveRun() {
+    const t = topic(); if (!t) return;
+    const k = ckey(), wq = q => ({ w: q.w.w, dir: q.dir, text: q.text, opts: q.opts.map(o => o.w), picked: q.picked ? q.picked.w : null });
+    let data = null, len = 0, i = 0;
+    if (st.tab === "quiz" && st.quiz) { data = { qs: st.quiz.qs.map(wq), i: st.quiz.i }; len = st.quiz.qs.length; i = st.quiz.i; }
+    if (st.tab === "gap" && st.gap) { data = { qs: st.gap.qs.map(wq), i: st.gap.i }; len = st.gap.qs.length; i = st.gap.i; }
+    if (st.tab === "spell" && st.spell) { data = { order: st.spell.order.map(w => w.w), i: st.spell.i, hist: st.spell.hist }; len = st.spell.order.length; i = st.spell.i; }
+    if (st.tab === "guess" && st.guess) { data = { order: st.guess.order.map(w => w.w), i: st.guess.i, hist: st.guess.hist }; len = st.guess.order.length; i = st.guess.i; }
+    if (!data) return;
+    if (i >= len || !len) delete vcur[k]; else vcur[k] = Object.assign(data, { at: Date.now() });
+    store.set("vocabCur", vcur);
+  }
+  function loadRun(t, tab) {
+    const d = vcur[t.id + "|" + tab]; if (!d) return false;
+    const W = w => t.words.find(x => x.w === w);
+    try {
+      if (tab === "quiz" || tab === "gap") {
+        const qs = d.qs.map(q => ({ w: W(q.w), dir: q.dir, text: q.text, opts: q.opts.map(W), picked: q.picked ? W(q.picked) : null }));
+        if (qs.some(q => !q.w || q.opts.some(o => !o))) return false;
+        st[tab] = { qs, i: Math.min(d.i || 0, qs.length - 1), score: qs.filter(q => q.picked && q.picked === q.w).length };
+      } else {
+        const order = d.order.map(W); if (order.some(w => !w)) return false;
+        const hist = d.hist || [];
+        st[tab] = { order, i: 0, hist, score: hist.filter(h => h && h.ok).length, hint: 0, checked: false, ok: false, value: "" };
+        loadStep(st[tab], Math.min(d.i || 0, order.length - 1));
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  function loadStep(s, i) { // Nghe & viết / Đoán từ: chuyển tới câu i, lấy lại bài đã làm
+    const h = s.hist[i];
+    Object.assign(s, { i, checked: !!h, ok: h ? h.ok : false, value: h ? h.value : "", hint: h ? h.hint || 0 : 0 });
+  }
+  const qStatus = q => q.picked === null ? "" : q.picked === q.w ? "ok" : "bad";
+  const hStatus = h => !h ? "" : h.ok ? "ok" : "bad";
+  const runBar = (statuses, i) => Steps().html(statuses, i, "data-v");
+  const newRunBtn = `<button class="link" data-v="runNew">↺ Lượt mới</button>`;
+
   /* ---------- Render ---------- */
   function render() {
     if (!st.topic) return renderTopics();
@@ -168,21 +211,22 @@
     const q = z.qs[z.i], answered = q.picked !== null;
     const prompt = q.dir === "en" ? `${esc(q.w.w)} <button class="speak" data-v="say" data-text="${esc(q.w.w)}" aria-label="Nghe">🔊</button>` : esc(q.w.vi);
     return `<div class="panel">
-      <div class="quiz-progress"><span>Câu ${z.i + 1}/${z.qs.length} • ${q.dir === "en" ? "Chọn nghĩa tiếng Việt" : "Chọn từ tiếng Anh"}</span><span>Điểm: ${z.score}</span></div>
-      <div class="progress"><span data-css="width:${Math.round(z.i / z.qs.length * 100)}%"></span></div>
+      <div class="quiz-progress"><span>Câu ${z.i + 1}/${z.qs.length} • ${q.dir === "en" ? "Chọn nghĩa tiếng Việt" : "Chọn từ tiếng Anh"}</span><span>Điểm: ${z.score} • ${newRunBtn}</span></div>
+      ${runBar(z.qs.map(qStatus), z.i)}
       <div class="quiz-q">${prompt}</div>
       <div class="opts">${q.opts.map((o, k) => {
         let cls = "opt";
         if (answered) { if (o === q.w) cls += " is-correct"; else if (o === q.picked) cls += " is-wrong"; }
         return `<button class="${cls}" data-v="quizPick" data-k="${k}" ${answered ? "disabled" : ""}><span class="k">${"ABCD"[k]}</span><span>${esc(q.dir === "en" ? o.vi : o.w)}</span></button>`;
       }).join("")}</div>
+      ${!answered && z.i > 0 ? `<div class="part-nav"><button class="btn btn-ghost" data-v="runPrev">← Câu trước</button><span></span></div>` : ""}
       ${answered ? `<div class="feedback ${q.picked === q.w ? "ok" : "bad"}"><strong>${q.picked === q.w ? "✓ Chính xác!" : "✗ Chưa đúng."}</strong> ${esc(q.w.w)} = ${esc(q.w.vi)}<span class="ex">${esc(q.w.ex)}</span></div>
-        <div class="part-nav"><span></span><button class="btn btn-primary" data-v="quizNext" id="quizNext">${z.i + 1 < z.qs.length ? "Câu tiếp theo →" : "Xem kết quả"}</button></div>` : ""}
+        <div class="part-nav"><button class="btn btn-ghost" data-v="runPrev" ${z.i > 0 ? "" : "disabled"}>← Câu trước</button><button class="btn btn-primary" data-v="quizNext" id="quizNext">${z.i + 1 < z.qs.length ? "Câu tiếp theo →" : "Xem kết quả"}</button></div>` : ""}
     </div>`;
   }
 
   /* --- Nghe & viết --- */
-  function newSpell(t) { st.spell = { order: shuffle(t.words), i: 0, score: 0, checked: false, value: "", ok: false }; }
+  function newSpell(t) { st.spell = { order: shuffle(t.words), i: 0, score: 0, checked: false, value: "", ok: false, hist: [] }; }
   const normWord = s => String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z' -]/g, "").replace(/\s+/g, " ").trim();
   function spellHTML() {
     const s = st.spell;
@@ -191,8 +235,8 @@
     }
     const w = s.order[s.i];
     return `<div class="panel">
-      <div class="quiz-progress"><span>Từ ${s.i + 1}/${s.order.length}</span><span>Đúng: ${s.score}</span></div>
-      <div class="progress"><span data-css="width:${Math.round(s.i / s.order.length * 100)}%"></span></div>
+      <div class="quiz-progress"><span>Từ ${s.i + 1}/${s.order.length}</span><span>Đúng: ${s.score} • ${newRunBtn}</span></div>
+      ${runBar(s.order.map((_, k) => hStatus(s.hist[k])), s.i)}
       <div class="player" data-css="margin-top:16px">
         <button class="play-btn" data-v="spellSay" aria-label="Nghe từ">▶</button>
         <div><div><strong>Nghe và viết lại từ</strong></div><div class="muted">Gợi ý: <span class="pos">${esc(w.pos)}</span> ${esc(w.vi)}</div></div>
@@ -202,6 +246,7 @@
         ${s.checked ? `<button class="btn btn-primary" type="button" data-v="spellNext" id="spellNext">Từ tiếp →</button>` : `<button class="btn btn-primary" type="submit">Kiểm tra</button>`}
       </form>
       ${s.checked ? `<div class="feedback ${s.ok ? "ok" : "bad"}"><strong>${s.ok ? "✓ Chính xác!" : "✗ Đáp án:"}</strong> ${esc(w.w)}<span class="ex">${esc(w.ex)}</span></div>` : ""}
+      ${s.i > 0 ? `<div class="part-nav"><button class="btn btn-ghost" data-v="runPrev">← Từ trước</button><span></span></div>` : ""}
     </div>`;
   }
 
@@ -265,8 +310,8 @@
     const q = z.qs[z.i], answered = q.picked !== null;
     const sentence = esc(q.text).replace(/_____/g, `<span class="vgap ${answered ? (q.picked === q.w ? "ok" : "bad") : ""}">${answered ? esc(q.w.w) : "______"}</span>`);
     return `<div class="panel">
-      <div class="quiz-progress"><span>Câu ${z.i + 1}/${z.qs.length} • Chọn từ phù hợp điền vào chỗ trống</span><span>Điểm: ${z.score}</span></div>
-      <div class="progress"><span data-css="width:${Math.round(z.i / z.qs.length * 100)}%"></span></div>
+      <div class="quiz-progress"><span>Câu ${z.i + 1}/${z.qs.length} • Chọn từ phù hợp điền vào chỗ trống</span><span>Điểm: ${z.score} • ${newRunBtn}</span></div>
+      ${runBar(z.qs.map(qStatus), z.i)}
       <p class="muted v-note">Từ trong câu có thể cần chia lại (thì, số nhiều…); đáp án ghi ở dạng gốc.</p>
       <div class="vgap-sentence">${sentence}</div>
       <div class="opts">${q.opts.map((o, k) => {
@@ -274,8 +319,9 @@
         if (answered) { if (o === q.w) cls += " is-correct"; else if (o === q.picked) cls += " is-wrong"; }
         return `<button class="${cls}" data-v="gapPick" data-k="${k}" ${answered ? "disabled" : ""}><span class="k">${"ABCD"[k]}</span><span>${esc(o.w)}</span></button>`;
       }).join("")}</div>
+      ${!answered && z.i > 0 ? `<div class="part-nav"><button class="btn btn-ghost" data-v="runPrev">← Câu trước</button><span></span></div>` : ""}
       ${answered ? `<div class="feedback ${q.picked === q.w ? "ok" : "bad"}"><strong>${q.picked === q.w ? "✓ Chính xác!" : "✗ Chưa đúng."}</strong> ${esc(q.w.w)} (${esc(q.w.pos)}) = ${esc(q.w.vi)}<span class="ex">${esc(q.w.ex)} <button class="link" data-v="say" data-text="${esc(q.w.ex)}">🔊</button></span></div>
-        <div class="part-nav"><span></span><button class="btn btn-primary" data-v="gapNext" id="gapNext">${z.i + 1 < z.qs.length ? "Câu tiếp theo →" : "Xem kết quả"}</button></div>` : ""}
+        <div class="part-nav"><button class="btn btn-ghost" data-v="runPrev" ${z.i > 0 ? "" : "disabled"}>← Câu trước</button><button class="btn btn-primary" data-v="gapNext" id="gapNext">${z.i + 1 < z.qs.length ? "Câu tiếp theo →" : "Xem kết quả"}</button></div>` : ""}
     </div>`;
   }
 
@@ -361,7 +407,7 @@
 
   /* --- Đoán từ qua định nghĩa tiếng Anh --- */
   function newGuess(t) {
-    st.guess = { order: shuffle(t.words.filter(w => DEFS[w.w])).slice(0, 10), i: 0, score: 0, hint: 0, checked: false, ok: false, value: "" };
+    st.guess = { order: shuffle(t.words.filter(w => DEFS[w.w])).slice(0, 10), i: 0, score: 0, hint: 0, checked: false, ok: false, value: "", hist: [] };
   }
   function hintPattern(w, level) {
     // level 1: chữ cái đầu + số chữ; level 2: thêm chữ cái cuối của mỗi từ
@@ -375,8 +421,8 @@
     }
     const w = g.order[g.i];
     return `<div class="panel">
-      <div class="quiz-progress"><span>Câu ${g.i + 1}/${g.order.length} • Đọc định nghĩa, viết từ được miêu tả</span><span>Đúng: ${g.score}</span></div>
-      <div class="progress"><span data-css="width:${Math.round(g.i / g.order.length * 100)}%"></span></div>
+      <div class="quiz-progress"><span>Câu ${g.i + 1}/${g.order.length} • Đọc định nghĩa, viết từ được miêu tả</span><span>Đúng: ${g.score} • ${newRunBtn}</span></div>
+      ${runBar(g.order.map((_, k) => hStatus(g.hist[k])), g.i)}
       <div class="guess-def">“${esc(DEFS[w.w])}” <button class="link" data-v="say" data-text="${esc(DEFS[w.w])}" aria-label="Nghe">🔊</button></div>
       <p class="muted v-note"><span class="pos">${esc(w.pos)}</span> • ${w.w.split(" ").length > 1 ? w.w.split(" ").length + " từ" : "1 từ"}${g.hint ? ` • Gợi ý: <span class="g-pattern">${esc(hintPattern(w.w, g.hint))}</span>` : ""}</p>
       <form data-v="guessForm" class="ed-row">
@@ -385,6 +431,7 @@
           : `<button class="btn btn-primary" type="submit">Kiểm tra</button><button class="btn btn-ghost" type="button" data-v="guessHint" ${g.hint >= 2 ? "disabled" : ""}>💡 Gợi ý</button><button class="btn btn-ghost" type="button" data-v="guessShow">Xem đáp án</button>`}
       </form>
       ${g.checked ? `<div class="feedback ${g.ok ? "ok" : "bad"}"><strong>${g.ok ? "✓ Chính xác!" : "✗ Đáp án:"}</strong> ${esc(w.w)} = ${esc(w.vi)}<span class="ex">${esc(w.ex)}</span></div>` : ""}
+      ${g.i > 0 ? `<div class="part-nav"><button class="btn btn-ghost" data-v="runPrev">← Câu trước</button><span></span></div>` : ""}
     </div>`;
   }
   const normGuess = s => normWord(s).replace(/^(a|an|the|to) /, "");
@@ -399,11 +446,11 @@
       case "tab":
         st.tab = b.dataset.tab;
         if (st.tab === "flash") newFlash(t, false);
-        if (st.tab === "quiz") newQuiz(t);
-        if (st.tab === "gap") newGap(t);
-        if (st.tab === "guess") newGuess(t);
+        if (st.tab === "quiz" && !loadRun(t, "quiz")) newQuiz(t);
+        if (st.tab === "gap" && !loadRun(t, "gap")) newGap(t);
+        if (st.tab === "guess" && !loadRun(t, "guess")) newGuess(t);
         stopGame(); st.game = null;
-        if (st.tab === "spell") { newSpell(t); render(); setTimeout(() => speak(st.spell.order[0].w), 300); return; }
+        if (st.tab === "spell") { if (!loadRun(t, "spell")) newSpell(t); render(); if (!st.spell.checked) setTimeout(() => speak(st.spell.order[st.spell.i].w), 300); return; }
         render(); break;
       case "say": e.stopPropagation(); speak(b.dataset.text); break;
       case "toggle": { const w = t.words[Number(b.dataset.i)]; mark(t, w, !isKnown(t, w)); render(); break; }
@@ -420,27 +467,28 @@
         const q = st.quiz.qs[st.quiz.i];
         q.picked = q.opts[Number(b.dataset.k)];
         const ok = q.picked === q.w; if (ok) { st.quiz.score++; XP(1, "V|" + t.id + "|" + q.w.w + "|quiz"); }
-        mark(t, q.w, ok); render();
-        const n = root.querySelector("#quizNext"); if (n) n.focus();
+        mark(t, q.w, ok); Steps().lock(); saveRun(); render();
+        focusSafe("#quizNext");
         break;
       }
-      case "quizNext": st.quiz.i++; if (st.quiz.i >= st.quiz.qs.length) { XP(5, "VQ|" + t.id); if (st.quiz.score === st.quiz.qs.length && st.quiz.qs.length >= 5) BADGE("perfect"); } render(); break;
+      case "quizNext": if (Steps().blocked(e)) break; st.quiz.i++; saveRun(); if (st.quiz.i >= st.quiz.qs.length) { XP(5, "VQ|" + t.id); if (st.quiz.score === st.quiz.qs.length && st.quiz.qs.length >= 5) BADGE("perfect"); } render(); break;
       case "quizNew": newQuiz(t); render(); break;
       case "spellSay": speak(st.spell.order[st.spell.i].w); break;
       case "spellNext":
-        st.spell.i++; st.spell.checked = false; st.spell.value = ""; render();
-        if (st.spell.i < st.spell.order.length) setTimeout(() => speak(st.spell.order[st.spell.i].w), 200);
+        if (Steps().blocked(e)) break;
+        loadStep(st.spell, st.spell.i + 1); saveRun(); render();
+        if (st.spell.i < st.spell.order.length && !st.spell.checked) setTimeout(() => speak(st.spell.order[st.spell.i].w), 200);
         break;
       case "spellNew": newSpell(t); render(); setTimeout(() => speak(st.spell.order[0].w), 300); break;
       case "gapPick": {
         const q = st.gap.qs[st.gap.i];
         q.picked = q.opts[Number(b.dataset.k)];
         const ok = q.picked === q.w; if (ok) { st.gap.score++; XP(1, "V|" + t.id + "|" + q.w.w + "|gap"); }
-        mark(t, q.w, ok); render();
-        const n = root.querySelector("#gapNext"); if (n) n.focus();
+        mark(t, q.w, ok); Steps().lock(); saveRun(); render();
+        focusSafe("#gapNext");
         break;
       }
-      case "gapNext": st.gap.i++; if (st.gap.i >= st.gap.qs.length) { XP(5, "VG|" + t.id); if (st.gap.score === st.gap.qs.length && st.gap.qs.length >= 5) BADGE("perfect"); } render(); break;
+      case "gapNext": if (Steps().blocked(e)) break; st.gap.i++; saveRun(); if (st.gap.i >= st.gap.qs.length) { XP(5, "VG|" + t.id); if (st.gap.score === st.gap.qs.length && st.gap.qs.length >= 5) BADGE("perfect"); } render(); break;
       case "gapNew": newGap(t); render(); break;
       case "gameMenu": stopGame(); st.game = null; render(); break;
       case "gameStart": newGame(t, b.dataset.game); render(); break;
@@ -477,8 +525,23 @@
         g.q = speedQ(t); render(); break;
       }
       case "guessHint": st.guess.hint = Math.min(2, st.guess.hint + 1); st.guess.value = (root.querySelector("#guessInput") || {}).value || ""; render(); break;
-      case "guessShow": { const g = st.guess; g.value = (root.querySelector("#guessInput") || {}).value || ""; g.checked = true; g.ok = false; mark(t, g.order[g.i], false); render(); const n = root.querySelector("#guessNext"); if (n) n.focus(); break; }
-      case "guessNext": { const g = st.guess; g.i++; g.checked = false; g.ok = false; g.hint = 0; g.value = ""; render(); break; }
+      case "guessShow": { const g = st.guess; g.value = (root.querySelector("#guessInput") || {}).value || ""; g.checked = true; g.ok = false; g.hist[g.i] = { value: g.value, ok: false, hint: g.hint }; mark(t, g.order[g.i], false); Steps().lock(); saveRun(); render(); focusSafe("#guessNext"); break; }
+      case "guessNext": { if (Steps().blocked(e)) break; loadStep(st.guess, st.guess.i + 1); saveRun(); render(); break; }
+      case "runPrev": case "goto": {
+        const k = v === "goto" ? Number(b.dataset.k) : null;
+        if (st.tab === "quiz" || st.tab === "gap") { const z = st[st.tab]; z.i = k === null ? Math.max(0, z.i - 1) : k; }
+        if (st.tab === "spell" || st.tab === "guess") { const z = st[st.tab]; loadStep(z, k === null ? Math.max(0, z.i - 1) : k); }
+        saveRun(); render();
+        if (st.tab === "spell" && !st.spell.checked) setTimeout(() => speak(st.spell.order[st.spell.i].w), 200);
+        break;
+      }
+      case "runNew":
+        delete vcur[ckey()]; store.set("vocabCur", vcur);
+        if (st.tab === "quiz") newQuiz(t);
+        if (st.tab === "gap") newGap(t);
+        if (st.tab === "guess") newGuess(t);
+        if (st.tab === "spell") { newSpell(t); render(); setTimeout(() => speak(st.spell.order[0].w), 300); break; }
+        render(); break;
       case "guessNew": newGuess(t); render(); break;
     }
   });
@@ -501,7 +564,8 @@
       if (!inp.value.trim()) return;
       g.value = inp.value; g.checked = true; g.ok = normGuess(inp.value) === normGuess(w.w);
       if (g.ok) { g.score++; XP(1, "V|" + st.topic + "|" + w.w + "|guess"); }
-      mark(topic(), w, g.ok); render();
+      g.hist[g.i] = { value: g.value, ok: g.ok, hint: g.hint };
+      mark(topic(), w, g.ok); Steps().lock(); saveRun(); render();
       focusSafe("#guessNext");
       return;
     }
@@ -511,7 +575,8 @@
     if (!inp.value.trim()) return;
     s.value = inp.value; s.checked = true; s.ok = normWord(inp.value) === normWord(w.w);
     if (s.ok) { s.score++; XP(1, "V|" + st.topic + "|" + w.w + "|spell"); }
-    mark(topic(), w, s.ok); render();
+    s.hist[s.i] = { value: s.value, ok: s.ok };
+    mark(topic(), w, s.ok); Steps().lock(); saveRun(); render();
     focusSafe("#spellNext");
   });
   document.addEventListener("keydown", e => {

@@ -146,7 +146,7 @@
       <button class="back" data-w="home">← Chọn bài khác</button>
       <div class="page-head"><div><h1>${it.q ? "✏️" : "🇻🇳 → 🇬🇧"} ${esc(set.title)}</h1><p class="muted">Trình độ ${esc(set.level)} • Câu ${st.i + 1}/${total}</p></div></div>
       <div class="panel">
-        <div class="progress"><span data-css="width:${Math.round(st.i / total * 100)}%"></span></div>
+        ${window.FCESteps.html(set.items.map((_, k) => { const a = st.answers[k]; return a && a.res ? (a.res.verdict === "close" ? "half" : a.res.verdict) : ""; }), st.i, "data-w")}
         ${it.q ? `<div class="w-orig"><span class="muted sm">Câu gốc</span><div class="w-vi">${esc(it.q)}</div></div>
           <div class="w-task">${it.key ? `Viết lại câu, dùng từ <span class="w-key">${esc(it.key)}</span> (không đổi dạng từ khoá).` : `Viết lại câu, bắt đầu bằng: <strong>${esc(it.start)} …</strong>`}</div>`
           : `<div class="w-vi">${esc(it.vi)}</div>`}
@@ -175,7 +175,7 @@
     if (!blank && it.key && !hasSeq(normT(it.key), normT(st.value))) { st.res.verdict = "bad"; st.res.note = `Câu phải dùng từ khoá "${it.key}".`; }
     st.results[st.i] = st.res.verdict === "ok" ? 1 : st.res.verdict === "close" ? 0.5 : 0;
     if (st.res.verdict === "ok") XP(1, "T|" + st.set + "|" + st.i);
-    saveCur();
+    saveCur(); if (window.FCESteps) window.FCESteps.lock();
     renderTranslate();
   }
   function renderTrSummary(set) {
@@ -243,6 +243,7 @@
     root.innerHTML = `<div class="page">
       <button class="back" data-w="home">← Luyện viết câu</button>
       <div class="page-head"><div><h1>🖼️ Tả tranh bằng từ cho sẵn</h1><p class="muted">Tranh ${z.i + 1}/${z.order.length}${picProg[p.img] >= 4 ? " • ✓ đã đạt trước đây" : ""}</p></div></div>
+      ${window.FCESteps.html(z.order.map((_, k) => { const a = (z.answers || [])[k]; return a && a.res ? (a.res.pass ? "ok" : "bad") : ""; }), z.i, "data-w", "Tranh")}
       <div class="panel w-pic">
         <figure class="w-photo"><img src="${imgURL(p.img)}" alt="Ảnh để tả" referrerpolicy="no-referrer" loading="lazy"><figcaption class="muted sm">Không tải được ảnh – kiểm tra kết nối mạng.</figcaption></figure>
         <div class="w-side">
@@ -287,7 +288,11 @@
       case "trRetry": st.res = null; st.results[st.i] = undefined; saveCur(); render(); break;
       case "trCheck": trCheck(false); break;
       case "trShow": trCheck(true); break;
-      case "trNext": saveCur(); loadItem(st.i + 1); if (st.i < curSet().items.length) saveCur(); render(); goTop(); break;
+      case "goto":
+        saveCur();
+        if (st.mode === "translate") loadItem(Number(b.dataset.k)); else loadPic(Number(b.dataset.k));
+        saveCur(); render(); goTop(); break;
+      case "trNext": if (window.FCESteps.blocked(e)) break; saveCur(); loadItem(st.i + 1); if (st.i < curSet().items.length) saveCur(); render(); goTop(); break;
       case "picStart": {
         st.mode = "picture";
         const pc = !b.dataset.fresh && picResume();
@@ -303,10 +308,11 @@
         z.res = picCheck(z.value, p);
         if (z.res.pass) XP(2, "WP|" + p.img);
         picProg[p.img] = Math.max(picProg[p.img] || 0, z.res.bad.length ? Math.min(3, z.res.used.length) : z.res.used.length); store.set("writePic", picProg);
-        saveCur(); render(); break;
+        saveCur(); window.FCESteps.lock(); render(); break;
       }
       case "picRetry": st.pic.res = null; saveCur(); render(); break;
       case "picSkip": case "picNext": {
+        if (b.dataset.w === "picNext" && window.FCESteps.blocked(e)) break;
         const z = st.pic; saveCur(); loadPic(z.i + 1);
         if (z.i < z.order.length) saveCur(); else store.set("writePicCur", null);
         render(); goTop(); break;

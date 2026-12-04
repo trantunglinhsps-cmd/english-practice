@@ -4,7 +4,7 @@ Web luyện thi Cambridge B2 First đủ 5 kỹ năng (Reading, Use of English, 
 
 Thanh menu bên trái:
 - **Cấp độ & danh hiệu** – luyện tập được cộng XP (điểm chăm chỉ), lên 10 cấp từ 🐣 Tân binh mới nở đến 👑 Huyền thoại FCE, kèm 4 huy hiệu (học 7 ngày liền, học trước 7 giờ sáng, ôn hết câu sai, đúng 100% một bài). XP chỉ tăng; mỗi câu chỉ tính một lần mỗi ngày. Sửa danh hiệu/mốc XP trong `levels.js` (mảng `LEVELS`).
-- **Học** – *Từ vựng theo chủ đề* (Danh sách từ, Thẻ ghi nhớ, Trắc nghiệm, Nghe & viết, Điền từ vào câu, Trò chơi: Nối từ / Xếp chữ / Thử thách 60 giây, Đoán từ qua định nghĩa tiếng Anh), *Luyện Dictation*, *Luyện viết câu* (dịch câu Việt → Anh; viết lại câu giữ nguyên nghĩa theo phần mở đầu hoặc từ khoá kiểu FCE Part 4; tả tranh bằng từ cho sẵn, có từ gây nhiễu; tự lưu bài đang làm dở kể cả câu đang viết, có nút quay lại câu trước và làm lại câu).
+- **Học** – *Từ vựng theo chủ đề* (Danh sách từ, Thẻ ghi nhớ, Trắc nghiệm, Nghe & viết, Điền từ vào câu, Trò chơi: Nối từ / Xếp chữ / Thử thách 60 giây, Đoán từ qua định nghĩa tiếng Anh), *Luyện Dictation*, *Luyện viết câu* (dịch câu Việt → Anh; viết lại câu giữ nguyên nghĩa theo phần mở đầu hoặc từ khoá kiểu FCE Part 4; tả tranh bằng từ cho sẵn, có từ gây nhiễu; tự lưu bài đang làm dở kể cả câu đang viết, có nút quay lại câu trước và làm lại câu). Dictation và các tab Trắc nghiệm / Nghe & viết / Điền từ / Đoán từ cũng có thanh tiến độ từng câu, nút câu trước và tự lưu lượt đang làm dở.
 - **Luyện tập** – 5 mục Reading, Use of English, Listening, Writing, Speaking. Chọn Part rồi chọn bài (lấy từ các đề), làm xong bấm Kiểm tra để xem đáp án và giải thích. **Ôn câu sai** gom mọi câu sai/đúng một phần (Reading, UoE, Listening) để làm lại; làm đúng thì câu đó được gỡ khỏi danh sách.
 - **Luyện đề** – mỗi đề một mục; mở đề sẽ thấy trang chọn kỹ năng.
 - **Thi thử** – làm như thi thật: tính giờ, chỉ xem đáp án sau khi nộp, không chuyển kỹ năng giữa chừng.
@@ -35,6 +35,7 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 |---|---|
 | `index.html`, `styles.css` | Giao diện |
 | `auth.js` | Đăng nhập, menu tài khoản, xuất/nhập tiến độ |
+| `steps.js` | Thanh tiến độ dạng ô số (bấm để xem lại câu đã làm) và khoá phím Enter sau khi chấm, dùng chung cho Dictation, Luyện viết câu, Từ vựng |
 | `levels.js` | Cấp độ, danh hiệu, huy hiệu, cộng XP, màn chúc mừng lên cấp |
 | `sounds/applause.mp3` | Tiếng vỗ tay khi lên cấp |
 | `app.js` | Thanh menu, Luyện tập theo Part, Ôn câu sai, Luyện đề, Thi thử, Cài đặt, chấm điểm, lịch sử |
