@@ -210,7 +210,7 @@
   const IRREG = { fall: ["fell", "fallen"], bring: ["brought"], make: ["made"], take: ["took", "taken"], get: ["got", "gotten"], go: ["went", "gone"],
     break: ["broke", "broken"], run: ["ran"], come: ["came"], give: ["gave", "given"], sell: ["sold"], find: ["found"], deal: ["dealt"], pay: ["paid"],
     do: ["did", "done", "does"], have: ["had", "has"], buy: ["bought"], beat: ["beaten"], keep: ["kept"], draw: ["drew", "drawn"], be: ["is", "was", "were"],
-    rely: ["relied"], apply: ["applied"], carry: ["carried"], fly: ["flew"], grow: ["grew", "grown"], think: ["thought"], leave: ["left"], hold: ["held"], spend: ["spent"] };
+    rely: ["relied"], apply: ["applied"], carry: ["carried"], fly: ["flew"], grow: ["grew", "grown"], think: ["thought"], catch: ["caught"], leave: ["left"], hold: ["held"], spend: ["spent"] };
   const WILD = { someone: 1, something: 1 };
   const POSSESSIVE = ["my", "your", "his", "her", "our", "their", "its"];
   function formsOf(tok) {

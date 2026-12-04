@@ -43,10 +43,10 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `de/skills-t1.js` … `de/skills-t8.js` | Nội dung Listening/Writing/Speaking của Đề 1–8 |
 | `data.js` | Đề 1–3 |
 | `de/de4.js` … `de/de8.js` | Đề 4–8 (mỗi đề một file) |
-| `vocab-data.js`, `vocab-data-2.js`, `vocab.js` | Từ vựng theo chủ đề (20 chủ đề) |
-| `vocab-defs.js` | Định nghĩa tiếng Anh của 240 từ (dùng cho tab Đoán từ) |
-| `dictation-data.js`, `dictation-data-2.js`, `dictation.js` | Luyện dictation (15 bài) |
-| `write-data.js`, `write.js` | Luyện viết câu: 40 câu dịch (5 bài), 60 câu viết lại (6 bài) và 21 tranh tả bằng từ cho sẵn |
+| `vocab-data.js`, `vocab-data-2.js`, `vocab-data-3.js`, `vocab.js` | Từ vựng theo chủ đề (20 chủ đề × 30 từ = 600 từ; `vocab-data-3.js` chứa 360 từ bổ sung kèm định nghĩa tiếng Anh) |
+| `vocab-defs.js` | Định nghĩa tiếng Anh của 240 từ đầu (dùng cho tab Đoán từ) |
+| `dictation-data.js`, `dictation-data-2.js`, `dictation-data-3.js`, `dictation.js` | Luyện dictation (15 bài × 20 câu) |
+| `write-data.js`, `write-data-2.js`, `write.js` | Luyện viết câu: 100 câu dịch (5 bài × 20), 120 câu viết lại (6 bài × 20) và 21 tranh tả bằng từ cho sẵn |
 | `editor.js` | Công cụ nhập đề |
 | `sync.js` | Đồng bộ tiến độ lên server PHP (không dùng trên GitHub Pages) |
 

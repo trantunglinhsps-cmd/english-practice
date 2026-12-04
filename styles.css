@@ -866,3 +866,18 @@ body.booting > * { visibility: hidden; }
 @keyframes celBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.06); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .lv-cel-ic, .lv-cel-rays, .lv-cel-card { animation: none; } }
+
+/* Màu pastel cho các khung Part ở trang Luyện tập & Ôn câu sai */
+.dr-part:nth-of-type(8n+1) { --c-bg: var(--p1-bg); --c-bd: var(--p1-bd); --c-ac: var(--p1-ac); }
+.dr-part:nth-of-type(8n+2) { --c-bg: var(--p2-bg); --c-bd: var(--p2-bd); --c-ac: var(--p2-ac); }
+.dr-part:nth-of-type(8n+3) { --c-bg: var(--p3-bg); --c-bd: var(--p3-bd); --c-ac: var(--p3-ac); }
+.dr-part:nth-of-type(8n+4) { --c-bg: var(--p4-bg); --c-bd: var(--p4-bd); --c-ac: var(--p4-ac); }
+.dr-part:nth-of-type(8n+5) { --c-bg: var(--p5-bg); --c-bd: var(--p5-bd); --c-ac: var(--p5-ac); }
+.dr-part:nth-of-type(8n+6) { --c-bg: var(--p6-bg); --c-bd: var(--p6-bd); --c-ac: var(--p6-ac); }
+.dr-part:nth-of-type(8n+7) { --c-bg: var(--p7-bg); --c-bd: var(--p7-bd); --c-ac: var(--p7-ac); }
+.dr-part:nth-of-type(8n+8) { --c-bg: var(--p8-bg); --c-bd: var(--p8-bd); --c-ac: var(--p8-ac); }
+.dr-part { background: var(--c-bg, var(--surface)); border-color: var(--c-bd, var(--border)); }
+.dr-part .dr-head strong { color: var(--c-ac, var(--text)); }
+.dr-set { background: var(--c-icon, var(--bg-soft)); border-top-color: var(--c-bd, var(--border)); border-right-color: var(--c-bd, var(--border)); border-bottom-color: var(--c-bd, var(--border)); }
+.dr-set:not(.ok):not(.mid):not(.bad):not(.doing):not(.done) { border-left-color: var(--c-bd, var(--border)); }
+.dr-set:hover { border-color: var(--c-ac, var(--primary)); box-shadow: 0 4px 12px -6px var(--c-ac, var(--primary)); }
