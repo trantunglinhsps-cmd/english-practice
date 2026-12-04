@@ -482,6 +482,17 @@
       case "guessNew": newGuess(t); render(); break;
     }
   });
+  /* Đặt con trỏ vào nút "tiếp" chỉ sau khi đã nhả phím Enter, để cùng một lần bấm Enter
+     không bị tính luôn là bấm nút đó (lỗi trên Safari / khi giữ phím lâu). */
+  let enterDown = false;
+  document.addEventListener("keydown", e => { if (e.key === "Enter") enterDown = true; });
+  document.addEventListener("keyup", e => { if (e.key === "Enter") enterDown = false; });
+  function focusSafe(sel) {
+    const go = () => { const n = root.querySelector(sel); if (n) n.focus(); };
+    if (!enterDown) return go();
+    const up = ev => { if (ev.key === "Enter") { document.removeEventListener("keyup", up); setTimeout(go, 0); } };
+    document.addEventListener("keyup", up);
+  }
   root.addEventListener("submit", e => {
     const gf = e.target.closest('[data-v="guessForm"]');
     if (gf) {
@@ -491,7 +502,7 @@
       g.value = inp.value; g.checked = true; g.ok = normGuess(inp.value) === normGuess(w.w);
       if (g.ok) { g.score++; XP(1, "V|" + st.topic + "|" + w.w + "|guess"); }
       mark(topic(), w, g.ok); render();
-      const n = root.querySelector("#guessNext"); if (n) n.focus();
+      focusSafe("#guessNext");
       return;
     }
     const f = e.target.closest('[data-v="spellForm"]'); if (!f) return;
@@ -501,7 +512,7 @@
     s.value = inp.value; s.checked = true; s.ok = normWord(inp.value) === normWord(w.w);
     if (s.ok) { s.score++; XP(1, "V|" + st.topic + "|" + w.w + "|spell"); }
     mark(topic(), w, s.ok); render();
-    const n = root.querySelector("#spellNext"); if (n) n.focus();
+    focusSafe("#spellNext");
   });
   document.addEventListener("keydown", e => {
     if (view() !== "vocab" || !st.topic || st.tab !== "flash" || !st.flash) return;

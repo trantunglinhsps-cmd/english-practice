@@ -822,3 +822,6 @@ body.booting > * { visibility: hidden; }
   .lv-chip .lv-txt { display: none; }
   .lv-card .lv-big { font-size: 36px; }
 }
+.w-resume { color: var(--primary); font-weight: 600; }
+.w-resume-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; border-color: var(--primary); background: var(--primary-soft); }
+.part-nav .ed-row { gap: 8px; flex-wrap: wrap; }

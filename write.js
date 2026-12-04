@@ -21,7 +21,34 @@
 
 
   const root = document.getElementById("sentenceView");
-  const st = { mode: null, set: null, i: 0, value: "", checked: false, res: null, hint: false, results: [], pic: null };
+  const st = { mode: null, set: null, i: 0, value: "", checked: false, res: null, hint: false, results: [], answers: [], pic: null };
+
+  /* ---------- Lưu bài đang làm dở ----------
+     writeCur = { [mã bài]: { i, answers: [{ value, res, hint }] } } – mỗi bài dịch/viết lại câu nhớ riêng.
+     writePicCur = { order, i, answers: [{ value, res, bank }] } – phần tả tranh. */
+  let curProg = store.get("writeCur", {});
+  const saveCur = () => {
+    if (st.mode === "translate" && st.set) {
+      st.answers[st.i] = Object.assign({}, st.answers[st.i], { value: st.value, res: st.res, hint: st.hint });
+      curProg[st.set] = { i: st.i, answers: st.answers, at: Date.now() };
+      store.set("writeCur", curProg);
+    } else if (st.mode === "picture" && st.pic) {
+      const z = st.pic;
+      z.answers[z.i] = { value: z.value, res: z.res, bank: z.bank };
+      store.set("writePicCur", { order: z.order, i: z.i, answers: z.answers, at: Date.now() });
+    }
+  };
+  function loadItem(i) { // chuyển tới câu i của bài dịch/viết lại, lấy lại bài đã viết (nếu có)
+    const a = st.answers[i] || {};
+    Object.assign(st, { i, value: a.value || "", res: a.res || null, hint: !!a.hint });
+  }
+  function openSet(id, fresh) {
+    const saved = !fresh && curProg[id];
+    Object.assign(st, { mode: "translate", set: id, answers: saved ? saved.answers || [] : [], saved: false });
+    st.results = st.answers.map(a => a && a.res ? (a.res.verdict === "ok" ? 1 : a.res.verdict === "close" ? 0.5 : 0) : undefined);
+    loadItem(saved ? Math.min(saved.i || 0, curSet().items.length - 1) : 0);
+    if (fresh) { delete curProg[id]; store.set("writeCur", curProg); }
+  }
   let trProg = store.get("writeTr", {}), picProg = store.get("writePic", {});
 
   /* ---------- Chuẩn hoá & so sánh câu ---------- */
@@ -67,12 +94,29 @@
     return `<div class="exam-card"><div class="ed-row"><span class="badge ${s.id.startsWith("rw-") ? "uoe" : "read"}">${esc(s.level)}</span><span class="t">${esc(s.title)}</span></div>
       <div class="muted">${esc(s.vi)} • ${s.items.length} câu</div>
       ${p ? `<div class="progress"><span data-css="width:${p.best}%"></span></div><div class="muted sm">Cao nhất ${p.best}% • lần gần nhất ${p.last}%</div>` : `<div class="muted sm">Chưa luyện</div>`}
-      <div><button class="btn btn-primary" data-w="trStart" data-id="${s.id}">${p ? "Luyện lại" : "Bắt đầu"}</button></div></div>`;
+      ${resumeInfo(s) ? `<div class="muted sm w-resume">📌 Đang làm dở: câu ${resumeInfo(s).i + 1}/${s.items.length}</div>
+        <div class="ed-row"><button class="btn btn-primary" data-w="trStart" data-id="${s.id}">Làm tiếp</button><button class="btn btn-ghost" data-w="trStart" data-id="${s.id}" data-fresh="1">Làm lại từ đầu</button></div>`
+        : `<div><button class="btn btn-primary" data-w="trStart" data-id="${s.id}" data-fresh="1">${p ? "Luyện lại" : "Bắt đầu"}</button></div>`}</div>`;
+  }
+  const resumeInfo = s => { const c = curProg[s.id]; return c && ((c.answers || []).some(a => a && (a.res || (a.value || "").trim())) || c.i > 0) ? c : null; };
+  function resumeBanner() {
+    const all = TR.concat(RW).map(s => ({ s, c: resumeInfo(s) })).filter(x => x.c).sort((a, b) => (b.c.at || 0) - (a.c.at || 0));
+    const pc = store.get("writePicCur", null), picOn = pc && pc.order && pc.i < pc.order.length && (pc.i > 0 || (pc.answers || []).some(a => a && a.res));
+    if (!all.length && !picOn) return "";
+    const last = all[0];
+    const usePic = picOn && (!last || (pc.at || 0) > (last.c.at || 0));
+    return `<div class="panel w-resume-banner"><span>📌 Bạn đang làm dở <strong>${usePic ? "Tả tranh" : esc(last.s.title)}</strong> – ${usePic ? `tranh ${pc.i + 1}/${pc.order.length}` : `câu ${last.c.i + 1}/${last.s.items.length}`}.</span>
+      ${usePic ? `<button class="btn btn-primary sm" data-w="picStart">Làm tiếp</button>` : `<button class="btn btn-primary sm" data-w="trStart" data-id="${last.s.id}">Làm tiếp</button>`}</div>`;
+  }
+  function picResume() {
+    const pc = store.get("writePicCur", null);
+    return pc && pc.order && pc.order.length === PIC.length && pc.i < pc.order.length && (pc.i > 0 || (pc.answers || []).some(a => a && (a.res || (a.value || "").trim()))) ? pc : null;
   }
   function renderHome() {
     const picDone = PIC.filter(p => picProg[p.img] >= 4).length;
     root.innerHTML = `<div class="page">
       <div class="page-head"><div><h1>📝 Luyện viết câu</h1><p class="muted">Luyện viết câu tiếng Anh đúng ngữ pháp: dịch câu tiếng Việt, viết lại câu và tả tranh bằng từ cho sẵn.</p></div></div>
+      ${resumeBanner()}
       <h2 class="w-h2">🇻🇳 → 🇬🇧 Dịch câu</h2>
       <p class="muted">Đọc câu tiếng Việt và viết câu tiếng Anh tương ứng. Có nhiều cách viết đúng; hệ thống không tính viết tắt, dấu câu và chữ hoa.</p>
       <div class="set-grid">${TR.map(setCard).join("")}</div>
@@ -83,7 +127,9 @@
       <div class="exam-card w-pic-card"><div class="ed-row"><span class="badge wri">B1–B2</span><span class="t">Nhìn tranh, viết 1–2 câu</span></div>
         <div class="muted">Mỗi tranh có 8 từ gợi ý: 5 từ hợp với tranh và 3 từ gây nhiễu. Dùng ít nhất 4 từ phù hợp (được chia lại: số nhiều, V-ing…) và tránh từ không hợp với tranh. ${PIC.length} tranh.</div>
         <div class="progress"><span data-css="width:${Math.round(picDone / Math.max(1, PIC.length) * 100)}%"></span></div><div class="muted sm">Đã đạt ${picDone}/${PIC.length} tranh</div>
-        <div><button class="btn btn-primary" data-w="picStart">${picDone ? "Luyện tiếp" : "Bắt đầu"}</button></div></div>
+        ${picResume() ? `<div class="muted sm w-resume">📌 Đang làm dở: tranh ${picResume().i + 1}/${picResume().order.length}</div>
+          <div class="ed-row"><button class="btn btn-primary" data-w="picStart">Làm tiếp</button><button class="btn btn-ghost" data-w="picStart" data-fresh="1">Bắt đầu lại</button></div>`
+          : `<div><button class="btn btn-primary" data-w="picStart" data-fresh="1">${picDone ? "Luyện tiếp" : "Bắt đầu"}</button></div>`}</div>
     </div>`;
   }
 
@@ -109,13 +155,13 @@
         ${r ? `<div class="feedback ${r.verdict === "bad" ? "bad" : r.verdict === "close" ? "half" : "ok"}"><strong>${vmsg}</strong> ${r.note ? esc(r.note) + " " : ""}${r.verdict !== "ok" ? `Giống đáp án gần nhất ${Math.round(r.sim * 100)}%.` : ""}
             ${r.verdict !== "ok" && st.value.trim() ? `<div class="diff w-diff">${diffHTML(r.parts)}</div><div class="muted sm">Xanh: đúng • Đỏ gạch: thừa/sai • Vàng: thiếu • Xanh đậm: từ đúng thay cho từ sai</div>` : ""}</div>
           <div class="w-answers"><strong>Đáp án tham khảo</strong>${[r.ans].concat(it.en.filter(a => a !== r.ans)).slice(0, 4).map(a => `<div>• ${esc(a)} <button class="link" data-w="say" data-text="${esc(a)}" aria-label="Nghe">🔊</button></div>`).join("")}</div>
-          <div class="part-nav"><span></span><button class="btn btn-primary" data-w="trNext" id="wNext">${st.i + 1 < total ? "Câu tiếp theo →" : "Xem kết quả"}</button></div>`
-        : `<div class="ed-row w-actions"><button class="btn btn-primary" data-w="trCheck">Kiểm tra</button>
+          <div class="part-nav"><span class="ed-row">${st.i > 0 ? `<button class="btn btn-ghost" data-w="trPrev">← Câu trước</button>` : ""}<button class="btn btn-ghost" data-w="trRetry">↺ Làm lại câu này</button></span><button class="btn btn-primary" data-w="trNext" id="wNext">${st.i + 1 < total ? "Câu tiếp theo →" : "Xem kết quả"}</button></div>`
+        : `<div class="ed-row w-actions">${st.i > 0 ? `<button class="btn btn-ghost" data-w="trPrev">← Câu trước</button>` : ""}<button class="btn btn-primary" data-w="trCheck">Kiểm tra</button>
             <button class="btn btn-ghost" data-w="trHint" ${st.hint ? "disabled" : ""}>💡 Gợi ý ngữ pháp</button>
-            <button class="btn btn-ghost" data-w="trShow">Xem đáp án</button><span class="muted sm">Enter để kiểm tra</span></div>`}
+            <button class="btn btn-ghost" data-w="trShow">Xem đáp án</button><span class="muted sm">Enter để kiểm tra, Enter lần nữa để sang câu sau</span></div>`}
       </div></div>`;
     const inp = root.querySelector("#wInput"); if (inp && !r) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
-    const n = root.querySelector("#wNext"); if (n) n.focus();
+    if (r && document.activeElement && root.contains(document.activeElement)) document.activeElement.blur();
   }
   function trCheck(show) {
     const inp = root.querySelector("#wInput"), it = curSet().items[st.i];
@@ -129,6 +175,7 @@
     if (!blank && it.key && !hasSeq(normT(it.key), normT(st.value))) { st.res.verdict = "bad"; st.res.note = `Câu phải dùng từ khoá "${it.key}".`; }
     st.results[st.i] = st.res.verdict === "ok" ? 1 : st.res.verdict === "close" ? 0.5 : 0;
     if (st.res.verdict === "ok") XP(1, "T|" + st.set + "|" + st.i);
+    saveCur();
     renderTranslate();
   }
   function renderTrSummary(set) {
@@ -136,6 +183,7 @@
     if (!st.saved) {
       const p = trProg[set.id] || { best: 0 };
       trProg[set.id] = { best: Math.max(p.best, pct), last: pct }; store.set("writeTr", trProg); st.saved = true;
+      delete curProg[set.id]; store.set("writeCur", curProg);
       XP(5, "TS|" + set.id); if (pct === 100) BADGE("perfect");
     }
     root.innerHTML = `<div class="page"><button class="back" data-w="home">← Chọn bài khác</button>
@@ -151,9 +199,14 @@
     const stem = w.length > 3 ? w.replace(/e$/, "") : w;
     return toks.some(t => t === w || (IRREG[w] || []).includes(t) || (t.startsWith(stem) && t.length - w.length <= 5 && t.length >= w.length - 1));
   }
+  function loadPic(i) { // chuyển tới tranh i, lấy lại bài đã viết và bộ từ của tranh đó
+    const z = st.pic, a = (z.answers || [])[i] || {};
+    z.i = i; z.value = a.value || ""; z.res = a.res || null;
+    if (i < z.order.length) { const p = PIC[z.order[i]]; z.bank = a.bank && a.bank.length ? a.bank : shuffle(p.need.concat(p.extra)); }
+  }
   function newPic() {
     const order = shuffle(PIC.map((_, k) => k)).sort((a, b) => (picProg[PIC[a].img] >= 4) - (picProg[PIC[b].img] >= 4));
-    st.pic = { order, i: 0, value: "", res: null, bank: null, showModel: false };
+    st.pic = { order, i: 0, value: "", res: null, bank: null, showModel: false, answers: [] };
     st.pic.bank = shuffle(PIC[order[0]].need.concat(PIC[order[0]].extra));
   }
   function picCheck(text, p) {
@@ -178,7 +231,7 @@
       const done = PIC.filter(p => picProg[p.img] >= 4).length;
       root.innerHTML = `<div class="page"><button class="back" data-w="home">← Luyện viết câu</button>
         <div class="panel result-big"><div class="v">${done}/${PIC.length}</div><p>tranh đã đạt (dùng ≥ 4 từ phù hợp, không dùng từ nhiễu).</p>
-        <div class="flash-actions"><button class="btn btn-ghost" data-w="home">Quay lại</button><button class="btn btn-primary" data-w="picStart">Luyện lại</button></div></div></div>`;
+        <div class="flash-actions"><button class="btn btn-ghost" data-w="home">Quay lại</button><button class="btn btn-primary" data-w="picStart" data-fresh="1">Luyện lại</button></div></div></div>`;
       return;
     }
     const p = PIC[z.order[z.i]], r = z.res;
@@ -201,8 +254,8 @@
               <ul class="w-notes">${r.notes.map(n => `<li class="${n.ok ? "ok" : "bad"}">${n.ok ? "✓" : "•"} ${esc(n.t)}</li>`).join("")}</ul></div>
             <div class="w-answers"><strong>Câu mẫu</strong>${p.model.map(m => `<div>• ${esc(m)} <button class="link" data-w="say" data-text="${esc(m)}" aria-label="Nghe">🔊</button></div>`).join("")}
               <div class="muted sm">Từ không hợp với tranh: ${p.extra.map(esc).join(", ")}</div></div>
-            <div class="part-nav"><button class="btn btn-ghost" data-w="picRetry">Viết lại</button><button class="btn btn-primary" data-w="picNext" id="wNext">${z.i + 1 < z.order.length ? "Tranh tiếp →" : "Xem kết quả"}</button></div>`
-          : `<div class="ed-row w-actions"><button class="btn btn-primary" data-w="picCheck">Kiểm tra</button><button class="btn btn-ghost" data-w="picSkip">Bỏ qua</button><span class="muted sm">Ctrl/⌘ + Enter để kiểm tra</span></div>`}
+            <div class="part-nav"><span class="ed-row">${z.i > 0 ? `<button class="btn btn-ghost" data-w="picPrev">← Tranh trước</button>` : ""}<button class="btn btn-ghost" data-w="picRetry">↺ Viết lại</button></span><button class="btn btn-primary" data-w="picNext" id="wNext">${z.i + 1 < z.order.length ? "Tranh tiếp →" : "Xem kết quả"}</button></div>`
+          : `<div class="ed-row w-actions">${z.i > 0 ? `<button class="btn btn-ghost" data-w="picPrev">← Tranh trước</button>` : ""}<button class="btn btn-primary" data-w="picCheck">Kiểm tra</button><button class="btn btn-ghost" data-w="picSkip">Bỏ qua</button><span class="muted sm">Ctrl/⌘ + Enter để kiểm tra</span></div>`}
         </div>
       </div></div>`;
     const inp = root.querySelector("#wInput"); if (inp && !r) inp.focus();
@@ -228,12 +281,21 @@
     switch (b.dataset.w) {
       case "home": st.mode = null; render(); goTop(); break;
       case "say": speak(b.dataset.text); break;
-      case "trStart": Object.assign(st, { mode: "translate", set: b.dataset.id, i: 0, value: "", res: null, hint: false, results: [], saved: false }); render(); goTop(); break;
-      case "trHint": st.value = (root.querySelector("#wInput") || {}).value || ""; st.hint = true; render(); break;
+      case "trStart": openSet(b.dataset.id, !!b.dataset.fresh); render(); goTop(); break;
+      case "trHint": st.value = (root.querySelector("#wInput") || {}).value || ""; st.hint = true; saveCur(); render(); break;
+      case "trPrev": saveCur(); loadItem(Math.max(0, st.i - 1)); saveCur(); render(); goTop(); break;
+      case "trRetry": st.res = null; st.results[st.i] = undefined; saveCur(); render(); break;
       case "trCheck": trCheck(false); break;
       case "trShow": trCheck(true); break;
-      case "trNext": Object.assign(st, { i: st.i + 1, value: "", res: null, hint: false }); render(); break;
-      case "picStart": st.mode = "picture"; newPic(); render(); goTop(); break;
+      case "trNext": saveCur(); loadItem(st.i + 1); if (st.i < curSet().items.length) saveCur(); render(); goTop(); break;
+      case "picStart": {
+        st.mode = "picture";
+        const pc = !b.dataset.fresh && picResume();
+        if (pc) { st.pic = { order: pc.order, i: pc.i, answers: pc.answers || [], value: "", res: null, bank: null }; loadPic(pc.i); }
+        else { newPic(); store.set("writePicCur", null); }
+        render(); goTop(); break;
+      }
+      case "picPrev": saveCur(); loadPic(Math.max(0, st.pic.i - 1)); saveCur(); render(); goTop(); break;
       case "chip": insertWord(b.dataset.word); break;
       case "picCheck": {
         const z = st.pic, inp = root.querySelector("#wInput"), p = PIC[z.order[z.i]];
@@ -241,21 +303,39 @@
         z.res = picCheck(z.value, p);
         if (z.res.pass) XP(2, "WP|" + p.img);
         picProg[p.img] = Math.max(picProg[p.img] || 0, z.res.bad.length ? Math.min(3, z.res.used.length) : z.res.used.length); store.set("writePic", picProg);
-        render(); break;
+        saveCur(); render(); break;
       }
-      case "picRetry": st.pic.res = null; render(); break;
+      case "picRetry": st.pic.res = null; saveCur(); render(); break;
       case "picSkip": case "picNext": {
-        const z = st.pic; z.i++; z.value = ""; z.res = null;
-        if (z.i < z.order.length) { const p = PIC[z.order[z.i]]; z.bank = shuffle(p.need.concat(p.extra)); }
+        const z = st.pic; saveCur(); loadPic(z.i + 1);
+        if (z.i < z.order.length) saveCur(); else store.set("writePicCur", null);
         render(); goTop(); break;
       }
     }
   });
-  root.addEventListener("input", e => { if (e.target.id === "wInput") { if (st.mode === "picture" && st.pic) st.pic.value = e.target.value; else st.value = e.target.value; } });
+  // Lưu nháp ngay khi gõ, để tải lại trang vẫn còn câu đang viết
+  let draftT = null;
+  root.addEventListener("input", e => {
+    if (e.target.id !== "wInput") return;
+    if (st.mode === "picture" && st.pic) st.pic.value = e.target.value; else st.value = e.target.value;
+    clearTimeout(draftT); draftT = setTimeout(saveCur, 400);
+  });
+  /* Phím Enter: lần bấm thứ nhất để chấm, phải nhả phím rồi bấm lần nữa mới sang câu sau.
+     (Trước đây con trỏ nhảy sang nút "Câu tiếp theo" ngay khi chấm, nên cùng một lần bấm Enter
+     – nhất là trên Safari hoặc khi giữ phím lâu – bị tính luôn là bấm nút đó → nhận xét biến mất.) */
+  let enterArmed = true;
   root.addEventListener("keydown", e => {
     if (e.target.id !== "wInput" || e.key !== "Enter") return;
-    if (st.mode === "translate" && !e.shiftKey) { e.preventDefault(); trCheck(false); }
-    else if (st.mode === "picture" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); root.querySelector('[data-w="picCheck"]').click(); }
+    if (e.isComposing || e.keyCode === 229) return; // đang gõ dấu tiếng Việt (bộ gõ đang ghép chữ)
+    if (st.mode === "translate" && !e.shiftKey) { e.preventDefault(); if (e.repeat) return; enterArmed = false; trCheck(false); }
+    else if (st.mode === "picture" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (e.repeat) return; enterArmed = false; root.querySelector('[data-w="picCheck"]').click(); }
+  });
+  document.addEventListener("keyup", e => { if (e.key === "Enter") enterArmed = true; });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter" || e.repeat || root.hidden || e.target.closest("input, textarea, select, button, a")) return;
+    if (!enterArmed) { e.preventDefault(); return; }
+    const next = st.mode === "translate" && st.res ? root.querySelector('[data-w="trNext"]') : st.mode === "picture" && st.pic && st.pic.res ? root.querySelector('[data-w="picNext"]') : null;
+    if (next) { e.preventDefault(); next.click(); }
   });
   // Ảnh lỗi → ẩn ảnh, hiện dòng thông báo
   root.addEventListener("error", e => { if (e.target.tagName === "IMG") { const f = e.target.closest(".w-photo"); if (f) f.classList.add("failed"); e.target.remove(); } }, true);
