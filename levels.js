@@ -67,6 +67,7 @@
   /* Cộng XP. key (tuỳ chọn): mỗi key chỉ được tính một lần mỗi ngày. Trả về số XP thực cộng. */
   function add(n, key) {
     if (!n || n < 0) return 0;
+    preloadClap();
     const t = today();
     if (S.seen.day !== t) S.seen = { day: t, keys: {} };
     if (key) { if (S.seen.keys[key]) return 0; S.seen.keys[key] = 1; }
@@ -119,23 +120,102 @@
       o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + (long ? 1 : 0.3));
     });
   }
-  function applause(ctx, t0, dur) { // nhiều tiếng vỗ tay ngắn (tiếng ồn lọc dải) chồng lên nhau, to dần rồi nhỏ dần
-    const len = Math.floor(ctx.sampleRate * 0.06), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
-    for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 4);
-    const out = ctx.createGain(); out.gain.value = 0.5; out.connect(ctx.destination);
-    const claps = Math.round(dur * 38);
-    for (let c = 0; c < claps; c++) {
-      const t = t0 + Math.random() * dur, x = (t - t0) / dur, env = Math.sin(Math.PI * Math.min(1, x * 1.25)) ** 0.7;
-      const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      s.buffer = buf; s.playbackRate.value = 0.8 + Math.random() * 0.5;
-      f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 1600; f.Q.value = 0.9;
-      g.gain.value = (0.25 + Math.random() * 0.45) * env;
-      s.connect(f).connect(g).connect(out); s.start(t);
+  /* Tiếng vỗ tay của một nhóm ~22 người:
+     - Mỗi người vỗ đều đặn theo nhịp riêng (3,5–6 lần/giây, hơi lệch), âm sắc riêng (to/nhỏ, trầm/thanh), vị trí trái/phải riêng.
+     - Mỗi tiếng vỗ là một xung ngắn, bật rất nhanh rồi tắt trong ~10 ms (giống hai lòng bàn tay chạm nhau), có lẫn chút "thịt" ở dải trầm.
+     - Thêm tiếng ồn nền của đám đông và tiếng vang của căn phòng; mọi người bắt đầu và dừng ở thời điểm hơi khác nhau. */
+  let clapBufs = null;
+  function makeClaps(ctx) {
+    const sr = ctx.sampleRate, out = [];
+    for (let v = 0; v < 8; v++) {
+      const len = Math.floor(sr * 0.05), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+      const tau = sr * (0.006 + Math.random() * 0.008), body = sr * 0.018, f0 = 180 + Math.random() * 160;
+      let lp = 0;
+      for (let k = 0; k < len; k++) {
+        const atk = Math.min(1, k / (sr * 0.0007));
+        const n = Math.random() * 2 - 1; lp += (n - lp) * 0.55; // hơi lọc bớt tiếng xì
+        d[k] = atk * (0.8 * lp * Math.exp(-k / tau) + 0.25 * Math.sin(2 * Math.PI * f0 * k / sr) * Math.exp(-k / body));
+      }
+      out.push(buf);
     }
+    return out;
+  }
+  function roomIR(ctx, sec) { // tiếng vang phòng: tiếng ồn tắt dần, hai kênh khác nhau
+    const sr = ctx.sampleRate, len = Math.floor(sr * sec), ir = ctx.createBuffer(2, len, sr);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 3.5); }
+    return ir;
+  }
+  function applause(ctx, t0, dur) {
+    if (!clapBufs) clapBufs = makeClaps(ctx);
+    const master = ctx.createGain(); master.gain.value = 0.9;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
+    master.connect(comp).connect(ctx.destination);
+    const dry = ctx.createGain(); dry.gain.value = 0.8; dry.connect(master);
+    let wet = null;
+    if (ctx.createConvolver) { const cv = ctx.createConvolver(); cv.buffer = roomIR(ctx, 1.3); wet = ctx.createGain(); wet.gain.value = 0.35; cv.connect(wet).connect(master); wet = cv; }
+    const pan = p => { if (!ctx.createStereoPanner) return null; const n = ctx.createStereoPanner(); n.pan.value = p; return n; };
+
+    // Đám đông: mỗi người một nhịp, bắt đầu/dừng lệch nhau
+    const people = 22;
+    for (let p = 0; p < people; p++) {
+      const rate = 3.5 + Math.random() * 2.5, start = t0 + Math.random() * 0.45, stop = t0 + dur - Math.random() * 1.1;
+      const buf = clapBufs[p % clapBufs.length];
+      const f = ctx.createBiquadFilter(); f.type = "peaking"; f.frequency.value = 900 + Math.random() * 1800; f.Q.value = 1.2; f.gain.value = 6 + Math.random() * 6;
+      const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 120;
+      const g = ctx.createGain(); g.gain.value = 0.12 + Math.random() * 0.16;
+      const pn = pan(Math.random() * 1.6 - 0.8);
+      let node = hp; hp.connect(f).connect(g);
+      if (pn) { g.connect(pn); node = pn; } else node = g;
+      node.connect(dry); if (wet) node.connect(wet);
+      for (let t = start; t < stop; t += (1 / rate) * (0.88 + Math.random() * 0.24)) {
+        const x = (t - t0) / dur, env = Math.min(1, x / 0.15) * Math.min(1, (1 - x) / 0.3 + 0.15); // to dần rồi nhỏ dần
+        const s = ctx.createBufferSource(), sg = ctx.createGain();
+        s.buffer = buf; s.playbackRate.value = 0.85 + Math.random() * 0.35;
+        sg.gain.value = env * (0.7 + Math.random() * 0.3);
+        s.connect(sg).connect(hp); s.start(t);
+      }
+    }
+    // Tiếng ồn nền rất nhỏ (lấp chỗ trống giữa các tiếng vỗ)
+    const nlen = Math.floor(ctx.sampleRate * dur), nb = ctx.createBuffer(1, nlen, ctx.sampleRate), nd = nb.getChannelData(0);
+    for (let k = 0; k < nlen; k++) nd[k] = Math.random() * 2 - 1;
+    const ns = ctx.createBufferSource(), nf = ctx.createBiquadFilter(), ng = ctx.createGain();
+    ns.buffer = nb; nf.type = "bandpass"; nf.frequency.value = 1500; nf.Q.value = 0.6;
+    ng.gain.setValueAtTime(0.0001, t0); ng.gain.linearRampToValueAtTime(0.035, t0 + 0.5); ng.gain.setValueAtTime(0.035, t0 + dur - 1.2); ng.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+    ns.connect(nf).connect(ng).connect(dry); if (wet) ng.connect(wet); ns.start(t0); ns.stop(t0 + dur);
+  }
+  /* Bản ghi vỗ tay thật: sounds/applause.mp3 – "Applause from 40 People #6", Joseph Sardin, BigSoundBank (CC0).
+     Chỉ tải khi người dùng bắt đầu luyện tập (lần cộng XP đầu tiên), không tải lúc mở web.
+     Dùng đoạn 1,5 s → 9 s của bản ghi (tiếng vỗ to dần rồi thưa dần). Không tải được thì dùng tiếng vỗ tay tổng hợp ở trên. */
+  const CLAP = { url: "sounds/applause.mp3", from: 1.5, len: 7.5, gain: 1.6 };
+  let clapRaw = null, clapBuf = null;
+  function preloadClap() {
+    if (clapRaw || !window.fetch) return;
+    clapRaw = fetch(CLAP.url).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(() => null);
+  }
+  function decodeClap(ctx) {
+    if (clapBuf || !clapRaw) return Promise.resolve(clapBuf);
+    return clapRaw.then(ab => ab && new Promise(res => {
+      const p = ctx.decodeAudioData(ab.slice(0), b => res(b), () => res(null)); // Safari cũ chỉ hỗ trợ kiểu callback
+      if (p && p.then) p.then(res, () => res(null));
+    })).then(b => (clapBuf = b || null));
+  }
+  function playClap(ctx, t) {
+    const src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = clapBuf;
+    g.gain.setValueAtTime(CLAP.gain, t); g.gain.setValueAtTime(CLAP.gain, t + CLAP.len - 1.4); g.gain.linearRampToValueAtTime(0.0001, t + CLAP.len);
+    src.connect(g).connect(ctx.destination); src.start(t, CLAP.from, CLAP.len);
   }
   function cheer() {
     if (!soundOn()) return;
-    try { const ctx = audio(); if (!ctx) return; const t = ctx.currentTime + 0.05; fanfare(ctx, t); applause(ctx, t + 0.35, 3.2); } catch (e) { /* bỏ qua */ }
+    try {
+      const ctx = audio(); if (!ctx) return;
+      const t = ctx.currentTime + 0.05; fanfare(ctx, t);
+      if (clapBuf) return playClap(ctx, t + 0.35);
+      preloadClap();
+      let done = false;
+      const fallback = setTimeout(() => { if (!done) { done = true; applause(ctx, Math.max(ctx.currentTime, t + 0.35), 4); } }, 1200);
+      decodeClap(ctx).then(b => { if (done) return; done = true; clearTimeout(fallback); if (b) playClap(ctx, Math.max(ctx.currentTime + 0.02, t + 0.35)); else applause(ctx, Math.max(ctx.currentTime, t + 0.35), 4); });
+    } catch (e) { /* bỏ qua */ }
   }
   function confetti(canvas) {
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
@@ -162,6 +242,7 @@
     return () => { cancelAnimationFrame(raf); clearTimeout(later); removeEventListener("resize", size); };
   }
   function celebrate(i) {
+    const who = (window.FCE_USER && window.FCE_USER.name) || "Thầy Cô";
     const L = LEVELS[i], N = LEVELS[i + 1];
     document.querySelectorAll(".lv-celebrate").forEach(x => x.remove());
     if (popEl) popEl.hidden = true;
@@ -170,11 +251,11 @@
     ov.innerHTML = `<canvas class="lv-confetti" aria-hidden="true"></canvas>
       <div class="lv-cel-card">
         <div class="lv-cel-rays" aria-hidden="true"></div>
-        <div class="lv-cel-k">🎉 Chúc mừng Thầy Cô đã lên cấp ${i + 1}! 🎉</div>
+        <div class="lv-cel-k">🎉 Chúc mừng ${esc(who)} đã lên cấp ${i + 1}! 🎉</div>
         <div class="lv-cel-ic">${L[1]}</div>
         <div class="lv-cel-t">${esc(L[2])}</div>
         <p class="lv-cel-m">${esc(L[3])}</p>
-        <p class="lv-cel-n">${N ? `Cấp tiếp theo: ${N[1]} <strong>${esc(N[2])}</strong> (${N[0].toLocaleString("vi-VN")} XP)` : "Thầy Cô đã đạt danh hiệu cao nhất – thật đáng nể!"}</p>
+        <p class="lv-cel-n">${N ? `Cấp tiếp theo: ${N[1]} <strong>${esc(N[2])}</strong> (${N[0].toLocaleString("vi-VN")} XP)` : `${esc(who)} đã đạt danh hiệu cao nhất – thật đáng nể!`}</p>
         <div class="lv-cel-actions"><button class="btn btn-primary" data-lv="close">Tuyệt vời! 💪</button>
           <button class="btn btn-ghost lv-cel-sound" data-lv="sound">${soundOn() ? "🔊 Âm thanh: bật" : "🔇 Âm thanh: tắt"}</button></div>
       </div>`;
@@ -209,6 +290,7 @@
     chip();
     const v = document.getElementById("levelView");
     if (v && !v.hidden) render(v);
+    const hc = document.querySelector("#homeView:not([hidden]) .lv-card"); if (hc) hc.outerHTML = homeCard();
   }
 
   // Thẻ cấp độ ở trang Tổng quan

@@ -35,7 +35,8 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 |---|---|
 | `index.html`, `styles.css` | Giao diện |
 | `auth.js` | Đăng nhập, menu tài khoản, xuất/nhập tiến độ |
-| `levels.js` | Cấp độ, danh hiệu, huy hiệu, cộng XP |
+| `levels.js` | Cấp độ, danh hiệu, huy hiệu, cộng XP, màn chúc mừng lên cấp |
+| `sounds/applause.mp3` | Tiếng vỗ tay khi lên cấp |
 | `app.js` | Thanh menu, Luyện tập theo Part, Ôn câu sai, Luyện đề, Thi thử, Cài đặt, chấm điểm, lịch sử |
 | `grader.js` | Chấm sơ bộ Writing/Speaking ngay trên trình duyệt (không dùng AI) |
 | `skills.js` | Bài Listening, Writing, Speaking (giọng đọc của trình duyệt, ghi âm, tự chấm) |
@@ -70,3 +71,5 @@ Thêm Listening/Writing/Speaking cho đề khác: tạo `de/skills-t9.js` (chép
 Mở Terminal trong thư mục này và chạy `ruby -run -e httpd . -p 8000`, rồi vào http://localhost:8000/.
 
 Lưu ý: repo công khai nên ai cũng xem được mã nguồn, kể cả đáp án các đề.
+
+Tiếng vỗ tay khi lên cấp (`sounds/applause.mp3`): "Applause from 40 People #6" của Joseph Sardin trên [BigSoundBank](https://bigsoundbank.com/applause-from-40-people-6-s3522.html), giấy phép CC0 (dùng tự do). Nếu không tải được file, web tự tạo tiếng vỗ tay trên trình duyệt.
