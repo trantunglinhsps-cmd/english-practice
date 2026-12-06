@@ -241,17 +241,17 @@
     raf = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(raf); clearTimeout(later); removeEventListener("resize", size); };
   }
-  function celebrate(i) {
+  function celebrate(i, welcome) {
     const who = (window.FCE_USER && window.FCE_USER.name) || "Thầy Cô";
     const L = LEVELS[i], N = LEVELS[i + 1];
     document.querySelectorAll(".lv-celebrate").forEach(x => x.remove());
     if (popEl) popEl.hidden = true;
     const ov = document.createElement("div");
-    ov.className = "lv-celebrate"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Lên cấp " + (i + 1));
+    ov.className = "lv-celebrate"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", welcome ? "Cấp độ đầu tiên" : "Lên cấp " + (i + 1));
     ov.innerHTML = `<canvas class="lv-confetti" aria-hidden="true"></canvas>
       <div class="lv-cel-card">
         <div class="lv-cel-rays" aria-hidden="true"></div>
-        <div class="lv-cel-k">🎉 Chúc mừng ${esc(who)} đã lên cấp ${i + 1}! 🎉</div>
+        <div class="lv-cel-k">${welcome ? `🎉 Chào mừng ${esc(who)}! Cấp độ đầu tiên của bạn 🎉` : `🎉 Chúc mừng ${esc(who)} đã lên cấp ${i + 1}! 🎉`}</div>
         <div class="lv-cel-ic">${L[1]}</div>
         <div class="lv-cel-t">${esc(L[2])}</div>
         <p class="lv-cel-m">${esc(L[3])}</p>
@@ -332,6 +332,14 @@
     </div>`;
   }
 
+  // Lần đầu vào ứng dụng: chào mừng bằng màn hình cấp độ "Tân binh mới nở"
+  function welcomeOnce() {
+    if (S.welcomed) return;
+    S.welcomed = 1; save();
+    if (S.xp > 0) return; // tài khoản cũ đã có XP thì không hiện
+    preloadClap();
+    setTimeout(() => celebrate(0, true), 700);
+  }
   window.FCELevel = { add, badge, info, render, homeCard, refresh, celebrate, LEVELS, BADGES };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chip); else chip();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { chip(); welcomeOnce(); }); else { chip(); welcomeOnce(); }
 })();
