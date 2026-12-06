@@ -205,11 +205,12 @@
     g.gain.setValueAtTime(CLAP.gain, t); g.gain.setValueAtTime(CLAP.gain, t + CLAP.len - 1.4); g.gain.linearRampToValueAtTime(0.0001, t + CLAP.len);
     src.connect(g).connect(ctx.destination); src.start(t, CLAP.from, CLAP.len);
   }
-  function cheer() {
+  function cheer(noClap) { // noClap: chỉ có kèn chúc mừng, không vỗ tay
     if (!soundOn()) return;
     try {
       const ctx = audio(); if (!ctx) return;
       const t = ctx.currentTime + 0.05; fanfare(ctx, t);
+      if (noClap) return;
       if (clapBuf) return playClap(ctx, t + 0.35);
       preloadClap();
       let done = false;
@@ -268,10 +269,10 @@
       const b = e.target.closest("[data-lv]");
       if (!b) { if (e.target === ov) close(); return; }
       if (b.dataset.lv === "close") close();
-      else { store.set("lvSound", !soundOn()); b.textContent = soundOn() ? "🔊 Âm thanh: bật" : "🔇 Âm thanh: tắt"; if (soundOn()) cheer(); else if (actx) actx.suspend(); }
+      else { store.set("lvSound", !soundOn()); b.textContent = soundOn() ? "🔊 Âm thanh: bật" : "🔇 Âm thanh: tắt"; if (soundOn()) cheer(welcome); else if (actx) actx.suspend(); }
     });
     ov.querySelector('[data-lv="close"]').focus({ preventScroll: true });
-    cheer();
+    cheer(welcome); // màn hình chào lần đầu: không có tiếng vỗ tay
   }
 
   // Huy hiệu cấp độ trên thanh trên cùng (cạnh tên tài khoản)
@@ -337,7 +338,6 @@
     if (S.welcomed) return;
     S.welcomed = 1; save();
     if (S.xp > 0) return; // tài khoản cũ đã có XP thì không hiện
-    preloadClap();
     setTimeout(() => celebrate(0, true), 700);
   }
   window.FCELevel = { add, badge, info, render, homeCard, refresh, celebrate, LEVELS, BADGES };
