@@ -6,8 +6,11 @@ Thanh menu bên trái:
 - **Cấp độ & danh hiệu** – luyện tập được cộng XP (điểm chăm chỉ), lên 10 cấp từ 🐣 Tân binh mới nở đến 👑 Huyền thoại FCE, kèm 4 huy hiệu (học 7 ngày liền, học trước 7 giờ sáng, ôn hết câu sai, đúng 100% một bài). XP chỉ tăng; mỗi câu chỉ tính một lần mỗi ngày. Sửa danh hiệu/mốc XP trong `levels.js` (mảng `LEVELS`).
 - **Học** – *Từ vựng theo chủ đề* (Danh sách từ, Thẻ ghi nhớ, Trắc nghiệm, Nghe & viết, Điền từ vào câu, Trò chơi: Nối từ / Xếp chữ / Thử thách 60 giây, Đoán từ qua định nghĩa tiếng Anh), *Luyện Dictation*, *Luyện viết câu* (dịch câu Việt → Anh; viết lại câu giữ nguyên nghĩa theo phần mở đầu hoặc từ khoá kiểu FCE Part 4; tả tranh bằng từ cho sẵn, có từ gây nhiễu; tự lưu bài đang làm dở kể cả câu đang viết, có nút quay lại câu trước và làm lại câu). Dictation và các tab Trắc nghiệm / Nghe & viết / Điền từ / Đoán từ cũng có thanh tiến độ từng câu, nút câu trước và tự lưu lượt đang làm dở.
 - **Luyện tập** – 5 mục Reading, Use of English, Listening, Writing, Speaking. Chọn Part rồi chọn bài (lấy từ các đề), làm xong bấm Kiểm tra để xem đáp án và giải thích. **Ôn câu sai** gom mọi câu sai/đúng một phần (Reading, UoE, Listening) để làm lại; làm đúng thì câu đó được gỡ khỏi danh sách.
-- **Luyện đề** – mỗi đề một mục; mở đề sẽ thấy trang chọn kỹ năng.
-- **Thi thử** – làm như thi thật: tính giờ, chỉ xem đáp án sau khi nộp, không chuyển kỹ năng giữa chừng.
+- **Luyện tập theo Part** – bài lấy từ Đề 1–8.
+- **Luyện đề** – Đề 9–15 (và đề tự soạn); mỗi đề một mục, mở đề sẽ thấy trang chọn kỹ năng.
+- **Thi thử** – Đề thi 1–5, soạn riêng nên không trùng câu hỏi với hai mục trên (dùng kiến thức đã học nhưng tình huống mới). Làm như thi thật: tính giờ, chỉ xem đáp án sau khi nộp, không chuyển kỹ năng giữa chừng.
+
+Mỗi đề chỉ thuộc một mục. Đề có thể ghi `use: "drill"`, `"test"` hoặc `"exam"`; nếu không ghi thì Đề 1–8 vào Luyện tập, còn lại vào Luyện đề (xem `DRILL_IDS` trong `app.js`).
 - **Cài đặt** – Giọng đọc (dùng cho cả web) và Giao diện sáng/tối/theo hệ thống.
 
 Web là các file HTML/CSS/JS tĩnh, chạy miễn phí trên **GitHub Pages**. Mặc định tài khoản và tiến độ học lưu trên trình duyệt của từng học viên (đổi máy: menu tài khoản → *Xuất / Nhập tiến độ*).
@@ -51,6 +54,8 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `de/skills-t1.js` … `de/skills-t15.js` | Nội dung Listening/Writing/Speaking của Đề 1–15 |
 | `data.js` | Đề 1–3 |
 | `de/de4.js` … `de/de15.js` | Đề 4–15 (mỗi đề một file) |
+| `de/thi1.js` … `de/thi5.js` | Đề thi 1–5 cho mục Thi thử (`use: "exam"`) |
+| `de/skills-x1.js` … `de/skills-x5.js` | Listening/Writing/Speaking của Đề thi 1–5 |
 | `vocab-data.js`, `vocab-data-2.js`, `vocab-data-3.js`, `vocab.js` | Từ vựng theo chủ đề (20 chủ đề × 30 từ = 600 từ; `vocab-data-3.js` chứa 360 từ bổ sung kèm định nghĩa tiếng Anh) |
 | `vocab-defs.js` | Định nghĩa tiếng Anh của 240 từ đầu (dùng cho tab Đoán từ) |
 | `dictation-data.js`, `dictation-data-2.js`, `dictation-data-3.js`, `dictation.js` | Luyện dictation (15 bài × 20 câu) |

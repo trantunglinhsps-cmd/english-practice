@@ -10,6 +10,14 @@
     TESTS = BUILTIN.concat(Array.isArray(custom) ? custom.map(t => Object.assign({}, t, { custom: true })) : []);
   }
   loadTests();
+  /* Mỗi đề chỉ dùng cho MỘT mục để câu hỏi không trùng nhau:
+     "drill" = Luyện tập theo Part (Đề 1–8), "test" = Luyện đề (Đề 9–15 và đề tự soạn), "exam" = Thi thử (Đề thi 1–5, file de/thi*.js).
+     Đề có thể tự khai báo use: "drill" | "test" | "exam"; nếu không thì theo danh sách dưới. */
+  const DRILL_IDS = ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"];
+  const useOf = t => t.use || (DRILL_IDS.includes(t.id) ? "drill" : "test");
+  const DRILL_TESTS = () => TESTS.filter(t => useOf(t) === "drill");
+  const PICK_TESTS = () => TESTS.filter(t => useOf(t) === "test");
+  const EXAM_TESTS = () => TESTS.filter(t => useOf(t) === "exam");
   const LETTERS = ["A", "B", "C", "D", "E", "F", "G"];
 
   /* ---------- Storage (an toàn khi trình duyệt chặn localStorage) ---------- */
@@ -506,7 +514,7 @@
       Object.entries(SKILLS).map(([k, S]) => item("drill:" + k, S.ic, S.name)).join("") +
       item("review", "🔁", "Ôn câu sai", nm ? `<span class="nav-count">${nm}</span>` : "") +
       `<div class="nav-label">Luyện đề</div>` +
-      `<div class="nav-tests">${TESTS.map(t => `<button class="nav-test${"test:" + t.id === active ? " active" : ""}" data-go="test:${t.id}" title="${esc(t.label)}">📝 ${esc(shortLabel(t))}</button>`).join("")}</div>` +
+      `<div class="nav-tests">${PICK_TESTS().map(t => `<button class="nav-test${"test:" + t.id === active ? " active" : ""}" data-go="test:${t.id}" title="${esc(t.label)}">📝 ${esc(shortLabel(t))}</button>`).join("")}</div>` +
       `<div class="nav-label">Thi thử</div>` + item("exam", "⏱️", "Thi thử như thi thật") + item("history", "📊", "Lịch sử làm bài") +
       `<div class="nav-label">Cài đặt</div>` + item("settings:voice", "🔊", "Giọng đọc") + item("settings:theme", "🌓", "Giao diện sáng / tối") +
       `<div class="nav-label">Giáo viên</div>` + item("editor", "✏️", "Soạn đề");
@@ -593,13 +601,13 @@
     const S = SKILLS[skill];
     if (S.paper !== "ruoe") return Object.keys(SKILL_PARTS[skill]).map(Number);
     const ns = new Set();
-    TESTS.forEach(t => t.parts.forEach(p => { if (p.section === S.section) ns.add(p.n); }));
+    DRILL_TESTS().forEach(t => t.parts.forEach(p => { if (p.section === S.section) ns.add(p.n); }));
     return [...ns].sort((a, b) => a - b);
   }
   function setsFor(skill, n) {
     const S = SKILLS[skill];
-    if (S.paper === "ruoe") return TESTS.filter(t => t.parts.some(p => p.n === n && p.section === S.section));
-    return TESTS.filter(t => SK() && SK().has(t.id, S.paper));
+    if (S.paper === "ruoe") return DRILL_TESTS().filter(t => t.parts.some(p => p.n === n && p.section === S.section));
+    return DRILL_TESTS().filter(t => SK() && SK().has(t.id, S.paper));
   }
   function partInfo(skill, n) {
     const S = SKILLS[skill];
@@ -630,7 +638,7 @@
       : skill === "writing" ? "Viết xong bấm <strong>🔍 Chấm sơ bộ</strong> để web nhận xét; có bài mẫu và gợi ý dàn ý."
       : "Giám khảo (giọng máy) hỏi, bạn nói to. Bật ghi âm để nghe lại và để web chấm sơ bộ.";
     document.getElementById("drillView").innerHTML = `<div class="page">
-      <div class="page-head"><div><h1>${S.ic} Luyện tập ${esc(S.name)}</h1><p class="muted">Chọn một Part rồi chọn bài (lấy từ các đề đã soạn). ${how}</p></div></div>
+      <div class="page-head"><div><h1>${S.ic} Luyện tập ${esc(S.name)}</h1><p class="muted">Chọn một Part rồi chọn bài (lấy từ Đề 1–8; Luyện đề và Thi thử dùng đề khác nên không trùng câu hỏi). ${how}</p></div></div>
       ${objective ? `<div class="review-banner ${nm ? "" : "none"}">${nm ? `<span>🔁 Bạn có <strong>${nm}</strong> câu sai hoặc đúng một phần trong ${esc(S.name)}.</span><button class="btn btn-primary btn-sm" data-review="${skill}">Ôn lại tất cả</button>` : `<span>✅ Chưa có câu sai nào cần ôn trong ${esc(S.name)}.</span>`}</div>` : ""}
       ${skillParts(skill).map(n => {
         const info = partInfo(skill, n), sets = setsFor(skill, n);
@@ -784,7 +792,7 @@
       ["dictation", "🎧", "Luyện Dictation", `${ds.done}/${ds.total} bài đã luyện`],
       ["sentence", "✍️", "Luyện viết câu", "Dịch câu • tả tranh bằng từ cho sẵn"],
       ["drill:reading", "🎯", "Luyện tập theo Part", "5 kỹ năng • có giải thích đáp án"],
-      ["test:" + TESTS[0].id, "📝", "Luyện đề", `${TESTS.length} đề • chọn kỹ năng để luyện`],
+      ["test:" + PICK_TESTS()[0].id, "📝", "Luyện đề", `${PICK_TESTS().length} đề • chọn kỹ năng để luyện`],
       ["exam", "⏱️", "Thi thử", "Tính giờ như thi thật"]
     ];
     document.getElementById("homeView").innerHTML = `<div class="page">
@@ -799,7 +807,7 @@
       <div class="feature-grid">${cards.map(([v, ic, t, d]) => `<button class="feature" data-go="${v}"><span class="f-ic">${ic}</span><span class="f-t">${t}</span><span class="f-d muted">${d}</span></button>`).join("")}</div>
       <h2 class="sec-title">Bài làm gần đây</h2>
       ${h.length ? h.slice(0, 4).map(r => `<div class="h-item compact"><div><div class="t">${esc(r.testLabel)}<span class="mode-tag ${r.mode}">${r.mode === "exam" ? "THI THỬ" : "LUYỆN TẬP"}</span></div><div class="meta">${new Date(r.date).toLocaleString("vi-VN")}</div></div><div class="sc">${r.pts}/${r.max}</div></div>`).join("")
-        : `<div class="empty">Chưa có bài làm nào. Bắt đầu với <button class="link" data-go="drill:reading">Luyện tập</button> hoặc <button class="link" data-go="test:${TESTS[0].id}">Luyện đề</button>.</div>`}
+        : `<div class="empty">Chưa có bài làm nào. Bắt đầu với <button class="link" data-go="drill:reading">Luyện tập</button> hoặc <button class="link" data-go="test:${PICK_TESTS()[0].id}">Luyện đề</button>.</div>`}
     </div>`;
   }
 
@@ -821,8 +829,8 @@
     const sk = SK();
     const cell = (label, v) => `<span class="sc-cell ${v == null ? "none" : ""}"><span>${label}</span><strong>${v == null ? "–" : fmtScale(v)}</strong></span>`;
     document.getElementById("examView").innerHTML = `<div class="page">
-      <div class="page-head"><div><h1>Thi thử</h1><p class="muted">Bài thi B2 First gồm 4 bài thi, 5 kỹ năng: Reading &amp; Use of English (75 phút), Writing (80 phút), Listening (~40 phút), Speaking (~14 phút). Làm từng bài trong thời gian giới hạn; đáp án chỉ hiện sau khi nộp. Khi đủ điểm cả 5 kỹ năng, web tính điểm tổng theo thang Cambridge.</p></div></div>
-      <div class="exam-grid">${TESTS.map(t => {
+      <div class="page-head"><div><h1>Thi thử</h1><p class="muted">Bài thi B2 First gồm 4 bài thi, 5 kỹ năng: Reading &amp; Use of English (75 phút), Writing (80 phút), Listening (~40 phút), Speaking (~14 phút). Làm từng bài trong thời gian giới hạn; đáp án chỉ hiện sau khi nộp. Khi đủ điểm cả 5 kỹ năng, web tính điểm tổng theo thang Cambridge. Đề thi thử được soạn riêng, không trùng với Luyện tập và Luyện đề: kiến thức đã học nhưng tình huống mới.</p></div></div>
+      <div class="exam-grid">${EXAM_TESTS().map(t => {
         const s = state.sessions[t.id];
         const running = s && s.mode === "exam" && !s.submitted && s.endsAt > Date.now();
         const nq = t.parts.reduce((a, p) => a + p.questions.length, 0);
