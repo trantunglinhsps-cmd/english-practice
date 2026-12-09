@@ -48,9 +48,9 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `app.js` | Thanh menu, Luyện tập theo Part, Ôn câu sai, Luyện đề, Thi thử, Cài đặt, chấm điểm, lịch sử |
 | `grader.js` | Chấm sơ bộ Writing/Speaking ngay trên trình duyệt (không dùng AI) |
 | `skills.js` | Bài Listening, Writing, Speaking (giọng đọc của trình duyệt, ghi âm, tự chấm) |
-| `de/skills-t1.js` … `de/skills-t8.js` | Nội dung Listening/Writing/Speaking của Đề 1–8 |
+| `de/skills-t1.js` … `de/skills-t15.js` | Nội dung Listening/Writing/Speaking của Đề 1–15 |
 | `data.js` | Đề 1–3 |
-| `de/de4.js` … `de/de8.js` | Đề 4–8 (mỗi đề một file) |
+| `de/de4.js` … `de/de15.js` | Đề 4–15 (mỗi đề một file) |
 | `vocab-data.js`, `vocab-data-2.js`, `vocab-data-3.js`, `vocab.js` | Từ vựng theo chủ đề (20 chủ đề × 30 từ = 600 từ; `vocab-data-3.js` chứa 360 từ bổ sung kèm định nghĩa tiếng Anh) |
 | `vocab-defs.js` | Định nghĩa tiếng Anh của 240 từ đầu (dùng cho tab Đoán từ) |
 | `dictation-data.js`, `dictation-data-2.js`, `dictation-data-3.js`, `dictation.js` | Luyện dictation (15 bài × 20 câu) |
@@ -58,7 +58,7 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `editor.js` | Công cụ nhập đề |
 | `sync.js` | Đồng bộ tiến độ lên Firebase (hoặc server PHP nếu có) |
 
-Thêm một đề mới thành file riêng: tạo `de/de9.js` (chép cấu trúc từ `de/de8.js`), rồi thêm `"de/de9.js"` vào danh sách `MODULES` trong `auth.js`.
+Thêm một đề mới thành file riêng: tạo `de/de16.js` (chép cấu trúc từ `de/de15.js`), rồi thêm `"de/de16.js"` vào danh sách `MODULES` trong `auth.js`.
 
 ## Chấm điểm
 
@@ -70,7 +70,7 @@ Thêm một đề mới thành file riêng: tạo `de/de9.js` (chép cấu trúc
 - Speaking: 5 tiêu chí (Global Achievement tính ×4, các tiêu chí khác ×2), tối đa 60. Khi bật ghi âm, trình duyệt chuyển lời nói thành chữ (Chrome/Edge/Safari) để web chấm sơ bộ; học viên tự chỉnh điểm cuối.
 - Điểm tổng = trung bình điểm Cambridge của 5 kỹ năng; Grade A ≥ 180, B 173–179, C 160–172.
 
-Thêm Listening/Writing/Speaking cho đề khác: tạo `de/skills-t9.js` (chép cấu trúc từ `de/skills-t8.js`, đổi `.t8` thành `.t9`), rồi thêm vào `MODULES` trong `auth.js` trước `"skills.js"`.
+Thêm Listening/Writing/Speaking cho đề khác: tạo `de/skills-t16.js` (chép cấu trúc từ `de/skills-t15.js`, đổi `.t15` thành `.t16`), rồi thêm vào `MODULES` trong `auth.js` trước `"skills.js"`.
 
 Ảnh Speaking Part 2 và tab Tả tranh: ảnh miễn phí từ [Unsplash](https://unsplash.com) (Unsplash License, dùng tự do, không cần xin phép), nhúng trực tiếp qua `img: "https://images.unsplash.com/photo-…"` trong `part2.photos`. Nếu ảnh không tải được (mất mạng), web tự hiện emoji `icon` thay thế. Đổi ảnh: tìm ảnh trên Unsplash (tránh ảnh "Unsplash+"), mở ảnh, chép mã sau `photo-` vào đường dẫn.
 
