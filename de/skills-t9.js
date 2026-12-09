@@ -149,11 +149,11 @@
     part2: [
       { task: "Your photographs show people learning new skills. I'd like you to compare the photographs, and say what the people might find difficult about learning these skills.",
         question: "What might the people find difficult about learning these skills?",
-        photos: [{ icon: "🎻", text: "An adult having a violin lesson with a teacher" }, { icon: "🧗", text: "A young woman learning to climb on an indoor climbing wall" }],
+        photos: [{ icon: "🎻", text: "A woman practising the violin next to a piano", img: "https://images.unsplash.com/photo-1499442711659-a9566695faed?auto=format&fit=crop&w=900&q=70" }, { icon: "🧗", text: "A woman climbing an indoor wall while two people hold her rope", img: "https://images.unsplash.com/photo-1794209367337-0418bb171c86?auto=format&fit=crop&w=900&q=70" }],
         followup: "Which of these skills would you prefer to learn?" },
       { task: "Your photographs show people spending time with animals. I'd like you to compare the photographs, and say what the people might be enjoying about spending time with these animals.",
         question: "What might the people be enjoying about spending time with these animals?",
-        photos: [{ icon: "🐕", text: "A family walking their dog on a beach" }, { icon: "🐴", text: "A girl brushing a horse at a riding school" }],
+        photos: [{ icon: "🐕", text: "Two people walking their dog on a beach", img: "https://images.unsplash.com/photo-1782423064630-1cccf37fc6a5?auto=format&fit=crop&w=900&q=70" }, { icon: "🐴", text: "A girl stroking a horse in a stable", img: "https://images.unsplash.com/photo-1739249678649-b516dea3371c?auto=format&fit=crop&w=900&q=70" }],
         followup: "Do you have a pet, or would you like one?" }
     ],
     part3: {

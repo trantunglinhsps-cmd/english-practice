@@ -149,11 +149,11 @@
     part2: [
       { task: "Your photographs show children playing in different places. I'd like you to compare the photographs, and say what the children might be learning from playing in these places.",
         question: "What might the children be learning from playing in these places?",
-        photos: [{ icon: "🌳", text: "Children climbing a tree in a park" }, { icon: "🏖️", text: "Two children building a sandcastle on a beach" }],
+        photos: [{ icon: "🌳", text: "A girl climbing a tree", img: "https://images.unsplash.com/photo-1780234256483-0693d11b0371?auto=format&fit=crop&w=900&q=70" }, { icon: "🏖️", text: "Two children building a sandcastle on a beach", img: "https://images.unsplash.com/photo-1762280408876-196488a23fa0?auto=format&fit=crop&w=900&q=70" }],
         followup: "Where did you like to play when you were a child?" },
       { task: "Your photographs show people studying at different stages of life. I'd like you to compare the photographs, and say why the people might have decided to study.",
         question: "Why might the people have decided to study?",
-        photos: [{ icon: "👴", text: "An older man in a university lecture hall" }, { icon: "💻", text: "A young woman studying online late at night" }],
+        photos: [{ icon: "👴", text: "An older man studying on a laptop", img: "https://images.unsplash.com/photo-1758612898258-398a43e7fd65?auto=format&fit=crop&w=900&q=70" }, { icon: "💻", text: "A young woman with headphones studying at her desk", img: "https://images.unsplash.com/photo-1759984782106-4b56d0aa05b8?auto=format&fit=crop&w=900&q=70" }],
         followup: "Would you like to go back to studying in the future?" }
     ],
     part3: {

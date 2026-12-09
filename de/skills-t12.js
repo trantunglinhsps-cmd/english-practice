@@ -149,11 +149,11 @@
     part2: [
       { task: "Your photographs show people doing sports in different places. I'd like you to compare the photographs, and say why the people might have chosen to do these sports.",
         question: "Why might the people have chosen to do these sports?",
-        photos: [{ icon: "⛷️", text: "A group of friends skiing on a mountain" }, { icon: "🏊", text: "An older woman swimming in an indoor pool" }],
+        photos: [{ icon: "⛷️", text: "Two friends skiing down a snowy slope", img: "https://images.unsplash.com/photo-1674551967678-2bb2b90a5ab8?auto=format&fit=crop&w=900&q=70" }, { icon: "🏊", text: "A woman in a swimming cap waving from a pool", img: "https://images.unsplash.com/photo-1792932772678-ab7a0b4b8677?auto=format&fit=crop&w=900&q=70" }],
         followup: "Which of these sports would you prefer to do?" },
       { task: "Your photographs show different generations spending time together. I'd like you to compare the photographs, and say what the people might be learning from each other.",
         question: "What might the people be learning from each other?",
-        photos: [{ icon: "👵", text: "A grandmother teaching her granddaughter to knit" }, { icon: "📱", text: "A teenager showing his grandfather how to use a smartphone" }],
+        photos: [{ icon: "👵", text: "A grandmother baking with her granddaughter", img: "https://images.unsplash.com/photo-1758874960324-856f4f052273?auto=format&fit=crop&w=900&q=70" }, { icon: "📱", text: "A grandfather and grandson taking a selfie with a phone", img: "https://images.unsplash.com/photo-1758612897487-41d0c44c4420?auto=format&fit=crop&w=900&q=70" }],
         followup: "What have you learned from older people in your family?" }
     ],
     part3: {

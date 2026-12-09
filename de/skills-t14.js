@@ -149,11 +149,11 @@
     part2: [
       { task: "Your photographs show people living in different kinds of homes. I'd like you to compare the photographs, and say what the people might like about living in these homes.",
         question: "What might the people like about living in these homes?",
-        photos: [{ icon: "🚐", text: "A young woman sitting outside a camper van by a lake" }, { icon: "🏙️", text: "A family on the balcony of a flat in a tall city building" }],
+        photos: [{ icon: "🚐", text: "A camper van parked beside a lake", img: "https://images.unsplash.com/photo-1687349086294-3f9d3b8eb2cf?auto=format&fit=crop&w=900&q=70" }, { icon: "🏙️", text: "Breakfast on the balcony of a flat above a city street", img: "https://images.unsplash.com/photo-1776095582810-0200c3b3c97d?auto=format&fit=crop&w=900&q=70" }],
         followup: "Which of these homes would you prefer to live in?" },
-      { task: "Your photographs show people eating in different situations. I'd like you to compare the photographs, and say why the people might have chosen to eat in these situations.",
-        question: "Why might the people have chosen to eat in these situations?",
-        photos: [{ icon: "🛵", text: "A delivery rider handing a bag of food to a customer at the door" }, { icon: "🍲", text: "A family cooking and eating a meal together at home" }],
+      { task: "Your photographs show different ways of getting a meal. I'd like you to compare the photographs, and say why people might choose to get their meals in these ways.",
+        question: "Why might people choose to get their meals in these ways?",
+        photos: [{ icon: "🛵", text: "A delivery rider on a scooter in the city at night", img: "https://images.unsplash.com/photo-1617347454431-f49d7ff5c3b1?auto=format&fit=crop&w=900&q=70" }, { icon: "🍲", text: "A family cooking together in their kitchen", img: "https://images.unsplash.com/photo-1761839258568-fd466a93f68b?auto=format&fit=crop&w=900&q=70" }],
         followup: "Do you prefer eating at home or eating out?" }
     ],
     part3: {

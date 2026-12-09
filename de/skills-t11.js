@@ -149,11 +149,11 @@
     part2: [
       { task: "Your photographs show people working in different places. I'd like you to compare the photographs, and say what might be difficult about working in these places.",
         question: "What might be difficult about working in these places?",
-        photos: [{ icon: "🏠", text: "A man working on a laptop at his kitchen table with a child nearby" }, { icon: "🏢", text: "People working in a busy open-plan office" }],
+        photos: [{ icon: "🏠", text: "A father working on a laptop at home while his son sits next to him", img: "https://images.unsplash.com/photo-1758687126539-78415b6fe67a?auto=format&fit=crop&w=900&q=70" }, { icon: "🏢", text: "People working at desks in an open-plan office", img: "https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&w=900&q=70" }],
         followup: "Where would you prefer to work?" },
       { task: "Your photographs show people visiting historic places. I'd like you to compare the photographs, and say why the people might have decided to visit these places.",
         question: "Why might the people have decided to visit these places?",
-        photos: [{ icon: "🏰", text: "A family on a guided tour of an old castle" }, { icon: "🏛️", text: "Tourists taking photos of ancient ruins" }],
+        photos: [{ icon: "🏰", text: "Visitors walking up a stone path to an old castle", img: "https://images.unsplash.com/photo-1769317048871-9b150a644304?auto=format&fit=crop&w=900&q=70" }, { icon: "🏛️", text: "The ruins of an ancient Roman city", img: "https://images.unsplash.com/photo-1687825372830-d2fc1d6b76e0?auto=format&fit=crop&w=900&q=70" }],
         followup: "Do you enjoy visiting historic places?" }
     ],
     part3: {

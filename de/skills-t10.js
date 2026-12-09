@@ -149,11 +149,11 @@
     part2: [
       { task: "Your photographs show people celebrating special occasions. I'd like you to compare the photographs, and say why these occasions might be important to the people.",
         question: "Why might these occasions be important to the people?",
-        photos: [{ icon: "🎓", text: "Students throwing their hats in the air at a graduation" }, { icon: "🧧", text: "A family having a big meal together at Lunar New Year" }],
+        photos: [{ icon: "🎓", text: "Graduates throwing their caps in the air", img: "https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=900&q=70" }, { icon: "🧧", text: "A family sitting around a table full of food at a celebration", img: "https://images.unsplash.com/photo-1723853310545-b657f3e36396?auto=format&fit=crop&w=900&q=70" }],
         followup: "Which special occasion do you enjoy most?" },
       { task: "Your photographs show people travelling in different ways. I'd like you to compare the photographs, and say what the people might enjoy about travelling in these ways.",
         question: "What might the people enjoy about travelling in these ways?",
-        photos: [{ icon: "🚴", text: "Two friends cycling along a country road" }, { icon: "🚆", text: "A woman looking out of the window on a long train journey" }],
+        photos: [{ icon: "🚴", text: "Two friends cycling together along a road", img: "https://images.unsplash.com/photo-1672769145340-1041b3203ee4?auto=format&fit=crop&w=900&q=70" }, { icon: "🚆", text: "A woman looking out of the window on a train", img: "https://images.unsplash.com/photo-1714805864167-1407e6df85d4?auto=format&fit=crop&w=900&q=70" }],
         followup: "How do you prefer to travel?" }
     ],
     part3: {

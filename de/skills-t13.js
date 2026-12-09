@@ -149,11 +149,11 @@
     part2: [
       { task: "Your photographs show people working with their hands. I'd like you to compare the photographs, and say what skills the people need to do these jobs.",
         question: "What skills do the people need to do these jobs?",
-        photos: [{ icon: "🏺", text: "A woman shaping a pot on a potter's wheel" }, { icon: "🔧", text: "A mechanic repairing a car engine" }],
+        photos: [{ icon: "🏺", text: "A woman shaping clay on a potter's wheel", img: "https://images.unsplash.com/photo-1764507768733-667e135d8cb9?auto=format&fit=crop&w=900&q=70" }, { icon: "🔧", text: "A mechanic working on a car engine", img: "https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=900&q=70" }],
         followup: "Are you good at making or repairing things?" },
       { task: "Your photographs show people relaxing in different ways. I'd like you to compare the photographs, and say how the people might be feeling.",
         question: "How might the people be feeling?",
-        photos: [{ icon: "🌱", text: "An older couple working in a vegetable garden" }, { icon: "🛋️", text: "A young man lying on a sofa watching TV" }],
+        photos: [{ icon: "🌱", text: "An older couple looking at plants in their garden", img: "https://images.unsplash.com/photo-1788885917443-1f27c41c294c?auto=format&fit=crop&w=900&q=70" }, { icon: "🛋️", text: "A man lying on a sofa in front of the TV", img: "https://images.unsplash.com/photo-1539786723186-577e290c1bee?auto=format&fit=crop&w=900&q=70" }],
         followup: "How do you prefer to relax after a busy day?" }
     ],
     part3: {
