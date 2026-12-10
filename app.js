@@ -11,7 +11,7 @@
   }
   loadTests();
   /* Mỗi đề chỉ dùng cho MỘT mục để câu hỏi không trùng nhau:
-     "drill" = Luyện tập theo Part (Đề 1–8), "test" = Luyện đề (Đề 9–15 và đề tự soạn), "exam" = Thi thử (Đề thi 1–5, file de/thi*.js).
+     "drill" = Luyện tập theo Part (Đề 1–10: t1–t8, t16, t17), "test" = Luyện đề (Đề 1–10: t9–t15, t18–t20, và đề tự soạn), "exam" = Thi thử (Đề thi 1–10, file de/thi*.js).
      Đề có thể tự khai báo use: "drill" | "test" | "exam"; nếu không thì theo danh sách dưới. */
   const DRILL_IDS = ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"];
   const useOf = t => t.use || (DRILL_IDS.includes(t.id) ? "drill" : "test");

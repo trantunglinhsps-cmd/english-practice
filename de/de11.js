@@ -1,8 +1,8 @@
-/* Đề 11 – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
+/* Đề 3 (Luyện đề) – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
 window.FCE_TESTS.push({
   id: "t11",
-  label: "Đề 11 (Full P1–7)",
-  title: "Đề 11 – Reading & Use of English (Part 1–7)",
+  label: "Đề 3 (Full P1–7)",
+  title: "Đề 3 – Reading & Use of English (Part 1–7)",
   examMinutes: 75,
   parts: [
     {
@@ -18,14 +18,14 @@ Many famous writers and thinkers were keen walkers. Charles Dickens regularly wa
 
 If you find it hard to [[7]] time for exercise, try making small changes: get off the bus one stop early, or take the stairs instead of the lift. You may be surprised how quickly the kilometres [[8]] up.`,
       questions: [
-        { n: 1, opts: ["done", "made", "played", "worked"], ans: 0, ex: "do exercise / can be done anywhere." },
-        { n: 2, opts: ["amount", "number", "quantity", "deal"], ans: 1, ex: "a large number of people (danh từ đếm được)." },
-        { n: 3, opts: ["known", "realised", "recognised", "aware"], ans: 0, ex: "well known = được biết đến rộng rãi." },
-        { n: 4, opts: ["focus", "pay", "attend", "fix"], ans: 0, ex: "focus on = tập trung vào." },
-        { n: 5, opts: ["claiming", "demanding", "requesting", "ordering"], ans: 0, ex: "claiming that = cho rằng. Demand/request/order không dùng để nêu một nhận định." },
-        { n: 6, opts: ["round", "about", "along", "through"], ans: 0, ex: "walk round the block = đi bộ quanh khu nhà." },
-        { n: 7, opts: ["find", "get", "catch", "take"], ans: 0, ex: "find time for = sắp xếp được thời gian." },
-        { n: 8, opts: ["add", "build", "count", "pile"], ans: 0, ex: "add up = cộng dồn lại." }
+        { n: 1, opts: ["played", "done", "worked", "made"], ans: 1, ex: "do exercise / can be done anywhere." },
+        { n: 2, opts: ["amount", "deal", "number", "quantity"], ans: 2, ex: "a large number of people (danh từ đếm được)." },
+        { n: 3, opts: ["realised", "recognised", "aware", "known"], ans: 3, ex: "well known = được biết đến rộng rãi." },
+        { n: 4, opts: ["focus", "pay", "fix", "attend"], ans: 0, ex: "focus on = tập trung vào." },
+        { n: 5, opts: ["ordering", "demanding", "claiming", "requesting"], ans: 2, ex: "claiming that = cho rằng. Demand/request/order không dùng để nêu một nhận định." },
+        { n: 6, opts: ["along", "round", "through", "about"], ans: 1, ex: "walk round the block = đi bộ quanh khu nhà." },
+        { n: 7, opts: ["get", "take", "catch", "find"], ans: 3, ex: "find time for = sắp xếp được thời gian." },
+        { n: 8, opts: ["add", "pile", "count", "build"], ans: 0, ex: "add up = cộng dồn lại." }
       ]
     },
     {
@@ -101,12 +101,12 @@ On the day of the wedding, my hands were shaking so much that I could barely do 
 
 I still go to Rosa's studio every Thursday. I am not a good dancer, and I probably never will be. But I have discovered that being bad at something, and doing it anyway, is one of the most enjoyable experiences there is.`,
       questions: [
-        { n: 31, q: "How did the writer feel when his sister made her announcement?", opts: ["excited about the wedding", "horrified at what she expected", "worried about his brothers", "annoyed that she had not asked earlier"], ans: 1, ex: "\"seriously considered moving to another country\" – hoảng sợ." },
-        { n: 32, q: "What does Rosa's reaction at the first lesson suggest?", opts: ["She was impressed by the brothers.", "She thought the brothers had a lot to learn.", "She was unsure whether to teach them.", "She found the brothers amusing."], ans: 1, ex: "\"We have work to do\" – còn nhiều việc phải làm." },
-        { n: 33, q: "What surprised the writer about learning to dance?", opts: ["how tiring it was", "how much mental effort it required", "how quickly he improved", "how strict the teacher was"], ans: 1, ex: "\"how much thinking dancing involves\"." },
-        { n: 34, q: "What point is Rosa making when she says \"Some people just practise more\"?", opts: ["Practice matters more than natural ability.", "The writer should find a different hobby.", "Some people are born dancers.", "The writer's brothers practised harder."], ans: 0, ex: "Không ai có cơ thể 'đúng'; chỉ là luyện tập nhiều hơn." },
-        { n: 35, q: "What happened during the wedding dance?", opts: ["The writer forgot the steps.", "The performance went better than expected.", "The writer's sister was disappointed.", "The brothers had to stop and start again."], ans: 1, ex: "Đôi chân nhớ được những gì đầu óc quên; khách cổ vũ." },
-        { n: 36, q: "What has the writer learned from the experience?", opts: ["that he has a hidden talent", "that it is enjoyable to try something you are not good at", "that he should have started dancing earlier", "that dancing is mainly about confidence"], ans: 1, ex: "\"being bad at something, and doing it anyway, is one of the most enjoyable experiences\"." }
+        { n: 31, q: "How did the writer feel when his sister made her announcement?", opts: ["horrified at what she expected", "worried about his brothers", "excited about the wedding", "annoyed that she had not asked earlier"], ans: 0, ex: "\"seriously considered moving to another country\" – hoảng sợ." },
+        { n: 32, q: "What does Rosa's reaction at the first lesson suggest?", opts: ["She was impressed by the brothers.", "She found the brothers amusing.", "She thought the brothers had a lot to learn.", "She was unsure whether to teach them."], ans: 2, ex: "\"We have work to do\" – còn nhiều việc phải làm." },
+        { n: 33, q: "What surprised the writer about learning to dance?", opts: ["how strict the teacher was", "how much mental effort it required", "how tiring it was", "how quickly he improved"], ans: 1, ex: "\"how much thinking dancing involves\"." },
+        { n: 34, q: "What point is Rosa making when she says \"Some people just practise more\"?", opts: ["The writer's brothers practised harder.", "The writer should find a different hobby.", "Some people are born dancers.", "Practice matters more than natural ability."], ans: 3, ex: "Không ai có cơ thể 'đúng'; chỉ là luyện tập nhiều hơn." },
+        { n: 35, q: "What happened during the wedding dance?", opts: ["The writer's sister was disappointed.", "The performance went better than expected.", "The writer forgot the steps.", "The brothers had to stop and start again."], ans: 1, ex: "Đôi chân nhớ được những gì đầu óc quên; khách cổ vũ." },
+        { n: 36, q: "What has the writer learned from the experience?", opts: ["that he should have started dancing earlier", "that he has a hidden talent", "that it is enjoyable to try something you are not good at", "that dancing is mainly about confidence"], ans: 2, ex: "\"being bad at something, and doing it anyway, is one of the most enjoyable experiences\"." }
       ]
     },
     {

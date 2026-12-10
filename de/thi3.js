@@ -19,13 +19,13 @@ However, tiny homes are not without their problems. In many countries, planning 
 
 Despite these difficulties, interest continues to grow. Several towns have now [[6]] aside land specifically for tiny-home communities, where residents share gardens, laundry facilities and even tools. For many, the [[7]] of living simply, close to nature and among like-minded people, more than [[8]] up for the lack of space.`,
       questions: [
-        { n: 1, opts: ["afford", "manage", "pay", "spend"], ans: 0, ex: "can no longer afford to buy = không còn đủ tiền mua." },
+        { n: 1, opts: ["pay", "afford", "manage", "spend"], ans: 1, ex: "can no longer afford to buy = không còn đủ tiền mua." },
         { n: 2, opts: ["appreciate", "approve", "agree", "object"], ans: 0, ex: "appreciate the fact that… = đánh giá cao việc…. Approve cần 'of', agree cần 'with', object cần 'to'." },
-        { n: 3, opts: ["makes", "does", "gets", "turns"], ans: 0, ex: "make sth + adj/noun: makes them a more… choice." },
-        { n: 4, opts: ["park", "stand", "stop", "rest"], ans: 0, ex: "park a (house on wheels) = đỗ, đặt." },
-        { n: 5, opts: ["strain", "weight", "pressure", "load"], ans: 0, ex: "put a strain on relationships = gây căng thẳng cho các mối quan hệ. ('put pressure on' không dùng mạo từ 'a' thông thường.)" },
-        { n: 6, opts: ["set", "put", "laid", "kept"], ans: 0, ex: "set aside = dành riêng." },
-        { n: 7, opts: ["benefits", "profits", "earnings", "incomes"], ans: 0, ex: "the benefits of living simply = lợi ích của lối sống giản dị. Profits/earnings/incomes chỉ tiền bạc." },
+        { n: 3, opts: ["does", "turns", "makes", "gets"], ans: 2, ex: "make sth + adj/noun: makes them a more… choice." },
+        { n: 4, opts: ["stand", "stop", "rest", "park"], ans: 3, ex: "park a (house on wheels) = đỗ, đặt." },
+        { n: 5, opts: ["weight", "strain", "load", "pressure"], ans: 1, ex: "put a strain on relationships = gây căng thẳng cho các mối quan hệ. ('put pressure on' không dùng mạo từ 'a' thông thường.)" },
+        { n: 6, opts: ["kept", "laid", "put", "set"], ans: 3, ex: "set aside = dành riêng." },
+        { n: 7, opts: ["earnings", "profits", "benefits", "incomes"], ans: 2, ex: "the benefits of living simply = lợi ích của lối sống giản dị. Profits/earnings/incomes chỉ tiền bạc." },
         { n: 8, opts: ["make", "take", "keep", "put"], ans: 0, ex: "make up for = bù đắp cho (chủ ngữ số nhiều 'the benefits')." }
       ]
     },
@@ -104,12 +104,12 @@ By the end of the summer, I could milk a goat, plant a field of potatoes and dri
 
 I did not become a farmer. I went back to the city and found a job with a charity, which suits me far better than advertising ever did. But I still grow tomatoes on my balcony, and every time I pick one, I think of Henrik, silently handing me those enormous boots.`,
       questions: [
-        { n: 31, q: "What did the writer think when Henrik mentioned the starting time?", opts: ["that it was too early for her", "that he was not serious", "that she would need an alarm", "that he was testing her"], ans: 1, ex: "\"I assumed he was joking\"." },
-        { n: 32, q: "Why had the writer gone to the farm?", opts: ["to learn about organic farming for a new job", "to save money", "to do practical work after leaving a job she disliked", "to improve her language skills"], ans: 2, ex: "Bỏ việc quảng cáo, muốn làm việc thực tế bằng tay." },
-        { n: 33, q: "How did the writer's feelings about Henrik's silence change?", opts: ["She found it rude and later annoying.", "She found it strange at first but later valued it.", "She never got used to it.", "She asked him to explain more."], ans: 1, ex: "Lúc đầu thấy bất an, sau thấy đó là sự tôn trọng." },
-        { n: 34, q: "What does the writer say about the evenings on the farm?", opts: ["They were usually quiet and lonely.", "The volunteers spent them on their phones.", "Lively discussion was the main entertainment.", "She preferred to spend them alone."], ans: 2, ex: "Không có sóng, trò chuyện là giải trí chính." },
-        { n: 35, q: "What does \"a revelation\" suggest about the writer's experience of patience?", opts: ["It was a surprising and important discovery.", "It was something she already knew.", "It was difficult to accept.", "It made her feel anxious."], ans: 0, ex: "Một khám phá bất ngờ và quan trọng với người quen chạy theo deadline." },
-        { n: 36, q: "What does the final paragraph show?", opts: ["The writer regrets not becoming a farmer.", "The experience has had a lasting effect on the writer.", "The writer has returned to advertising.", "The writer is planning to visit Henrik again."], ans: 1, ex: "Vẫn trồng cà chua, vẫn nhớ Henrik – ảnh hưởng lâu dài." }
+        { n: 31, q: "What did the writer think when Henrik mentioned the starting time?", opts: ["that he was testing her", "that she would need an alarm", "that it was too early for her", "that he was not serious"], ans: 3, ex: "\"I assumed he was joking\"." },
+        { n: 32, q: "Why had the writer gone to the farm?", opts: ["to learn about organic farming for a new job", "to do practical work after leaving a job she disliked", "to save money", "to improve her language skills"], ans: 1, ex: "Bỏ việc quảng cáo, muốn làm việc thực tế bằng tay." },
+        { n: 33, q: "How did the writer's feelings about Henrik's silence change?", opts: ["She asked him to explain more.", "She never got used to it.", "She found it strange at first but later valued it.", "She found it rude and later annoying."], ans: 2, ex: "Lúc đầu thấy bất an, sau thấy đó là sự tôn trọng." },
+        { n: 34, q: "What does the writer say about the evenings on the farm?", opts: ["Lively discussion was the main entertainment.", "They were usually quiet and lonely.", "The volunteers spent them on their phones.", "She preferred to spend them alone."], ans: 0, ex: "Không có sóng, trò chuyện là giải trí chính." },
+        { n: 35, q: "What does \"a revelation\" suggest about the writer's experience of patience?", opts: ["It was difficult to accept.", "It was a surprising and important discovery.", "It made her feel anxious.", "It was something she already knew."], ans: 1, ex: "Một khám phá bất ngờ và quan trọng với người quen chạy theo deadline." },
+        { n: 36, q: "What does the final paragraph show?", opts: ["The experience has had a lasting effect on the writer.", "The writer regrets not becoming a farmer.", "The writer has returned to advertising.", "The writer is planning to visit Henrik again."], ans: 0, ex: "Vẫn trồng cà chua, vẫn nhớ Henrik – ảnh hưởng lâu dài." }
       ]
     },
     {

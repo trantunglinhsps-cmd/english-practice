@@ -1,8 +1,8 @@
-/* Đề 13 – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
+/* Đề 5 (Luyện đề) – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
 window.FCE_TESTS.push({
   id: "t13",
-  label: "Đề 13 (Full P1–7)",
-  title: "Đề 13 – Reading & Use of English (Part 1–7)",
+  label: "Đề 5 (Full P1–7)",
+  title: "Đề 5 – Reading & Use of English (Part 1–7)",
   examMinutes: 75,
   parts: [
     {
@@ -18,14 +18,14 @@ The "doorway effect" mentioned above has a particularly interesting [[4]]. Resea
 
 So what can we do to improve our memory? Experts [[6]] getting plenty of sleep, since the brain stores new memories while we rest. Regular exercise also helps, as does [[7]] information in different ways, for example by saying it out loud or writing it down. And if you do forget why you came into a room, try going back to where you started. The memory will often [[8]] back to you.`,
       questions: [
-        { n: 1, opts: ["see", "look", "notice", "watch"], ans: 0, ex: "see sth as sth = xem cái gì là…." },
-        { n: 2, opts: ["amount", "number", "range", "variety"], ans: 0, ex: "an enormous amount of information (danh từ không đếm được)." },
-        { n: 3, opts: ["get", "make", "put", "set"], ans: 0, ex: "get rid of = loại bỏ." },
-        { n: 4, opts: ["explanation", "reason", "cause", "description"], ans: 0, ex: "have an interesting explanation = có lời giải thích thú vị." },
-        { n: 5, opts: ["result", "effect", "consequence", "outcome"], ans: 0, ex: "As a result = kết quả là." },
-        { n: 6, opts: ["recommend", "persuade", "encourage", "insist"], ans: 0, ex: "recommend + V-ing. Persuade/encourage cần tân ngữ + to V; insist cần 'on'." },
-        { n: 7, opts: ["repeating", "returning", "renewing", "replacing"], ans: 0, ex: "repeating information = lặp lại thông tin." },
-        { n: 8, opts: ["come", "go", "turn", "bring"], ans: 0, ex: "come back to you = nhớ lại." }
+        { n: 1, opts: ["see", "watch", "look", "notice"], ans: 0, ex: "see sth as sth = xem cái gì là…." },
+        { n: 2, opts: ["variety", "number", "range", "amount"], ans: 3, ex: "an enormous amount of information (danh từ không đếm được)." },
+        { n: 3, opts: ["put", "get", "set", "make"], ans: 1, ex: "get rid of = loại bỏ." },
+        { n: 4, opts: ["cause", "description", "explanation", "reason"], ans: 2, ex: "have an interesting explanation = có lời giải thích thú vị." },
+        { n: 5, opts: ["effect", "result", "consequence", "outcome"], ans: 1, ex: "As a result = kết quả là." },
+        { n: 6, opts: ["recommend", "persuade", "insist", "encourage"], ans: 0, ex: "recommend + V-ing. Persuade/encourage cần tân ngữ + to V; insist cần 'on'." },
+        { n: 7, opts: ["returning", "replacing", "renewing", "repeating"], ans: 3, ex: "repeating information = lặp lại thông tin." },
+        { n: 8, opts: ["bring", "turn", "come", "go"], ans: 2, ex: "come back to you = nhớ lại." }
       ]
     },
     {
@@ -105,12 +105,12 @@ Things are very different now. I still use some of my old skills – I renegotia
 
 My father comes in every afternoon, sits at the corner table where I used to do my homework, and reads the newspaper. He pretends not to watch what is happening in the kitchen. He is not very good at pretending.`,
       questions: [
-        { n: 31, q: "How did the writer feel about restaurants as a child?", opts: ["She thought they were exciting places.", "She saw mainly the disadvantages of the work.", "She wanted to be a chef.", "She enjoyed helping her parents."], ans: 1, ex: "Giờ làm dài, bỏng tay, bố mẹ quá mệt – thề không làm." },
-        { n: 32, q: "What does \"They did not need to\" suggest?", opts: ["The writer's parents had other plans.", "The writer understood what she had to do.", "The writer was reluctant to help.", "The restaurant was about to close."], ans: 1, ex: "Không ai cần yêu cầu – cô tự hiểu mình phải làm gì." },
-        { n: 33, q: "How did the staff react to the writer at first?", opts: ["They openly criticised her.", "They expected her to be unsuccessful.", "They were extremely helpful.", "Several of them left."], ans: 1, ex: "\"they were waiting for me to fail\"." },
-        { n: 34, q: "What did Mr Chen tell the writer?", opts: ["She should give the staff more freedom.", "She should introduce more rules.", "She should ask her father for help.", "She should hire a new chef."], ans: 0, ex: "Nhân viên muốn được tin tưởng; bố cô không bảo ai phải làm thế nào." },
-        { n: 35, q: "What does the writer say about the restaurant now?", opts: ["She has stopped using her legal skills.", "She makes all the important decisions alone.", "Collaborating with the chef has been successful.", "The menu has not changed."], ans: 2, ex: "Cùng đầu bếp lên thực đơn; món quê anh ấy bán chạy nhất." },
-        { n: 36, q: "What does the final paragraph suggest about the writer's father?", opts: ["He is not interested in the restaurant any more.", "He is still very interested in what goes on.", "He disapproves of the changes.", "He wants to return to work."], ans: 1, ex: "Giả vờ không nhìn bếp – nhưng giả vờ không giỏi." }
+        { n: 31, q: "How did the writer feel about restaurants as a child?", opts: ["She enjoyed helping her parents.", "She wanted to be a chef.", "She thought they were exciting places.", "She saw mainly the disadvantages of the work."], ans: 3, ex: "Giờ làm dài, bỏng tay, bố mẹ quá mệt – thề không làm." },
+        { n: 32, q: "What does \"They did not need to\" suggest?", opts: ["The writer understood what she had to do.", "The restaurant was about to close.", "The writer was reluctant to help.", "The writer's parents had other plans."], ans: 0, ex: "Không ai cần yêu cầu – cô tự hiểu mình phải làm gì." },
+        { n: 33, q: "How did the staff react to the writer at first?", opts: ["They were extremely helpful.", "Several of them left.", "They expected her to be unsuccessful.", "They openly criticised her."], ans: 2, ex: "\"they were waiting for me to fail\"." },
+        { n: 34, q: "What did Mr Chen tell the writer?", opts: ["She should ask her father for help.", "She should give the staff more freedom.", "She should hire a new chef.", "She should introduce more rules."], ans: 1, ex: "Nhân viên muốn được tin tưởng; bố cô không bảo ai phải làm thế nào." },
+        { n: 35, q: "What does the writer say about the restaurant now?", opts: ["The menu has not changed.", "She has stopped using her legal skills.", "Collaborating with the chef has been successful.", "She makes all the important decisions alone."], ans: 2, ex: "Cùng đầu bếp lên thực đơn; món quê anh ấy bán chạy nhất." },
+        { n: 36, q: "What does the final paragraph suggest about the writer's father?", opts: ["He wants to return to work.", "He is still very interested in what goes on.", "He disapproves of the changes.", "He is not interested in the restaurant any more."], ans: 1, ex: "Giả vờ không nhìn bếp – nhưng giả vờ không giỏi." }
       ]
     },
     {

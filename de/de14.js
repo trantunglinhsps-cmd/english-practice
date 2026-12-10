@@ -1,8 +1,8 @@
-/* Đề 14 – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
+/* Đề 6 (Luyện đề) – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
 window.FCE_TESTS.push({
   id: "t14",
-  label: "Đề 14 (Full P1–7)",
-  title: "Đề 14 – Reading & Use of English (Part 1–7)",
+  label: "Đề 6 (Full P1–7)",
+  title: "Đề 6 – Reading & Use of English (Part 1–7)",
   examMinutes: 75,
   parts: [
     {
@@ -18,14 +18,14 @@ However, the apps have their critics. Restaurants often have to pay a large perc
 
 There are also concerns about health and the environment. Takeaway food tends to be high in fat and salt, and every order produces packaging that usually ends up in the bin. As the industry continues to grow, many people believe it is time for clearer rules to [[8]] both workers and customers.`,
       questions: [
-        { n: 1, opts: ["answer", "reply", "respond", "pick"], ans: 0, ex: "answer the phone = nghe máy." },
-        { n: 2, opts: ["delivered", "posted", "shipped", "transported"], ans: 0, ex: "have food delivered to your door." },
-        { n: 3, opts: ["provide", "supply", "give", "produce"], ans: 0, ex: "provide an alternative = mang lại lựa chọn thay thế." },
-        { n: 4, opts: ["access", "entry", "approach", "admission"], ans: 0, ex: "offer access to = cho phép tiếp cận." },
-        { n: 5, opts: ["make", "do", "win", "earn"], ans: 0, ex: "make a profit = có lãi." },
-        { n: 6, opts: ["security", "safety", "protection", "defence"], ans: 0, ex: "job security = sự ổn định công việc." },
-        { n: 7, opts: ["result", "lead", "end", "cause"], ans: 0, ex: "result in = dẫn đến. 'Lead' cần 'to'; 'end in' nghĩa là kết thúc bằng." },
-        { n: 8, opts: ["protect", "guard", "shelter", "defend"], ans: 0, ex: "rules to protect workers = quy định bảo vệ người lao động." }
+        { n: 1, opts: ["pick", "respond", "reply", "answer"], ans: 3, ex: "answer the phone = nghe máy." },
+        { n: 2, opts: ["shipped", "delivered", "posted", "transported"], ans: 1, ex: "have food delivered to your door." },
+        { n: 3, opts: ["give", "supply", "provide", "produce"], ans: 2, ex: "provide an alternative = mang lại lựa chọn thay thế." },
+        { n: 4, opts: ["access", "admission", "entry", "approach"], ans: 0, ex: "offer access to = cho phép tiếp cận." },
+        { n: 5, opts: ["do", "make", "earn", "win"], ans: 1, ex: "make a profit = có lãi." },
+        { n: 6, opts: ["security", "safety", "defence", "protection"], ans: 0, ex: "job security = sự ổn định công việc." },
+        { n: 7, opts: ["lead", "cause", "result", "end"], ans: 2, ex: "result in = dẫn đến. 'Lead' cần 'to'; 'end in' nghĩa là kết thúc bằng." },
+        { n: 8, opts: ["guard", "defend", "shelter", "protect"], ans: 3, ex: "rules to protect workers = quy định bảo vệ người lao động." }
       ]
     },
     {
@@ -103,12 +103,12 @@ These days, I spend part of each year running workshops for other photographers.
 
 I worry, though, about how few places remain where the night is truly dark. Light pollution is increasing every year, and many children will grow up never having seen the Milky Way. That, more than anything, is why I keep taking these photographs.`,
       questions: [
-        { n: 31, q: "How did the writer feel when first seeing the Milky Way?", opts: ["frightened by the darkness", "disappointed that it was not clearer", "resentful about having missed it for so long", "worried about getting lost in the desert"], ans: 2, ex: "\"I felt cheated, as though something had been hidden from me\"." },
-        { n: 32, q: "What does the writer say about the first photograph of the stars?", opts: ["It was surprisingly good.", "Its poor quality did not stop the writer's enthusiasm.", "It was taken with borrowed equipment.", "It was spoiled by bad weather."], ans: 1, ex: "Ảnh tệ – \"But I was hooked\"." },
-        { n: 33, q: "According to the writer, what takes up most time in night photography?", opts: ["planning", "editing the photographs", "travelling", "learning to use the camera"], ans: 0, ex: "Nghiên cứu bản đồ và dự báo thời tiết nhiều hơn chụp ảnh." },
-        { n: 34, q: "What point does the writer make in the fourth paragraph?", opts: ["Unsuccessful nights still offer rewarding experiences.", "Night photography is too difficult for most people.", "The writer's friends find the hobby boring.", "Bad weather is the biggest problem for photographers."], ans: 0, ex: "\"those nights are rarely wasted\" – thấy sao băng, cú, cáo." },
-        { n: 35, q: "What do most people remember from the writer's workshops?", opts: ["the technical advice", "seeing the night sky properly for the first time", "meeting other photographers", "the photographs they took"], ans: 1, ex: "Khoảnh khắc ngước lên và thấy bầu trời như tác giả từng thấy." },
-        { n: 36, q: "Why does the writer continue to photograph the night sky?", opts: ["to earn money from workshops", "to record something that is disappearing", "to win photography competitions", "to help scientists study the stars"], ans: 1, ex: "Ô nhiễm ánh sáng tăng – trẻ em có thể không bao giờ thấy Dải Ngân Hà." }
+        { n: 31, q: "How did the writer feel when first seeing the Milky Way?", opts: ["disappointed that it was not clearer", "worried about getting lost in the desert", "resentful about having missed it for so long", "frightened by the darkness"], ans: 2, ex: "\"I felt cheated, as though something had been hidden from me\"." },
+        { n: 32, q: "What does the writer say about the first photograph of the stars?", opts: ["It was taken with borrowed equipment.", "It was surprisingly good.", "It was spoiled by bad weather.", "Its poor quality did not stop the writer's enthusiasm."], ans: 3, ex: "Ảnh tệ – \"But I was hooked\"." },
+        { n: 33, q: "According to the writer, what takes up most time in night photography?", opts: ["editing the photographs", "planning", "learning to use the camera", "travelling"], ans: 1, ex: "Nghiên cứu bản đồ và dự báo thời tiết nhiều hơn chụp ảnh." },
+        { n: 34, q: "What point does the writer make in the fourth paragraph?", opts: ["Unsuccessful nights still offer rewarding experiences.", "Bad weather is the biggest problem for photographers.", "Night photography is too difficult for most people.", "The writer's friends find the hobby boring."], ans: 0, ex: "\"those nights are rarely wasted\" – thấy sao băng, cú, cáo." },
+        { n: 35, q: "What do most people remember from the writer's workshops?", opts: ["the photographs they took", "the technical advice", "meeting other photographers", "seeing the night sky properly for the first time"], ans: 3, ex: "Khoảnh khắc ngước lên và thấy bầu trời như tác giả từng thấy." },
+        { n: 36, q: "Why does the writer continue to photograph the night sky?", opts: ["to record something that is disappearing", "to win photography competitions", "to help scientists study the stars", "to earn money from workshops"], ans: 0, ex: "Ô nhiễm ánh sáng tăng – trẻ em có thể không bao giờ thấy Dải Ngân Hà." }
       ]
     },
     {

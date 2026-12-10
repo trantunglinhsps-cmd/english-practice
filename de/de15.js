@@ -1,8 +1,8 @@
-/* Đề 15 – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
+/* Đề 7 (Luyện đề) – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
 window.FCE_TESTS.push({
   id: "t15",
-  label: "Đề 15 (Full P1–7)",
-  title: "Đề 15 – Reading & Use of English (Part 1–7)",
+  label: "Đề 7 (Full P1–7)",
+  title: "Đề 7 – Reading & Use of English (Part 1–7)",
   examMinutes: 75,
   parts: [
     {
@@ -18,14 +18,14 @@ Colour may even affect how well we work. In one experiment, people who saw the c
 
 Of course, personal [[7]] also plays a part. A colour that one person finds relaxing might make another feel uncomfortable. Still, next time you choose what to wear for an interview, it might be [[8]] thinking about the message your clothes are sending.`,
       questions: [
-        { n: 1, opts: ["influence", "control", "direct", "lead"], ans: 0, ex: "influence the way customers feel = ảnh hưởng đến cảm nhận." },
-        { n: 2, opts: ["stimulate", "excite", "wake", "raise"], ans: 0, ex: "stimulate the appetite = kích thích sự thèm ăn." },
+        { n: 1, opts: ["control", "lead", "direct", "influence"], ans: 3, ex: "influence the way customers feel = ảnh hưởng đến cảm nhận." },
+        { n: 2, opts: ["wake", "stimulate", "excite", "raise"], ans: 1, ex: "stimulate the appetite = kích thích sự thèm ăn." },
         { n: 3, opts: ["associated", "connected", "joined", "related"], ans: 0, ex: "be associated with = gắn liền với." },
-        { n: 4, opts: ["represent", "show", "express", "display"], ans: 0, ex: "represent nature = tượng trưng cho thiên nhiên." },
-        { n: 5, opts: ["take", "bring", "put", "keep"], ans: 0, ex: "take sth into account = tính đến." },
-        { n: 6, opts: ["suggested", "advised", "recommended", "proposed"], ans: 0, ex: "suggested that… = cho rằng (đưa ra giả thuyết)." },
-        { n: 7, opts: ["taste", "flavour", "liking", "desire"], ans: 0, ex: "personal taste = sở thích cá nhân." },
-        { n: 8, opts: ["worth", "useful", "valuable", "good"], ans: 0, ex: "it might be worth + V-ing = đáng để làm gì." }
+        { n: 4, opts: ["express", "display", "represent", "show"], ans: 2, ex: "represent nature = tượng trưng cho thiên nhiên." },
+        { n: 5, opts: ["take", "keep", "bring", "put"], ans: 0, ex: "take sth into account = tính đến." },
+        { n: 6, opts: ["recommended", "suggested", "proposed", "advised"], ans: 1, ex: "suggested that… = cho rằng (đưa ra giả thuyết)." },
+        { n: 7, opts: ["flavour", "liking", "taste", "desire"], ans: 2, ex: "personal taste = sở thích cá nhân." },
+        { n: 8, opts: ["valuable", "useful", "good", "worth"], ans: 3, ex: "it might be worth + V-ing = đáng để làm gì." }
       ]
     },
     {
@@ -103,12 +103,12 @@ The other students were kinder than I had any right to expect. At first they tre
 
 I graduated last summer, at sixty-three. My grandchildren came to the ceremony and cheered so loudly that the person reading out the names had to pause. I am now considering a master's degree. My wife says she is not surprised. She says she always knew that the shop was never quite enough.`,
       questions: [
-        { n: 31, q: "What does the writer suggest about the incident in the corridor?", opts: ["It made him want to leave university.", "It was typical of what happened in his first term.", "It was the only time he felt out of place.", "It led to a lasting friendship."], ans: 1, ex: "\"a scene that would be repeated… throughout my first term\"." },
-        { n: 32, q: "How does the writer feel about leaving school at sixteen?", opts: ["He is bitter about it.", "He accepts that it was necessary.", "He blames his father.", "He regrets not studying at night."], ans: 1, ex: "\"I did not resent this… was, on the whole, content\"." },
-        { n: 33, q: "What role did the writer's wife play in his decision?", opts: ["She was against the idea at first.", "She took practical steps to make it happen.", "She persuaded him to sell the shop.", "She decided to study with him."], ans: 1, ex: "Tìm đơn đăng ký trong vòng một tháng." },
+        { n: 31, q: "What does the writer suggest about the incident in the corridor?", opts: ["It made him want to leave university.", "It was the only time he felt out of place.", "It led to a lasting friendship.", "It was typical of what happened in his first term."], ans: 3, ex: "\"a scene that would be repeated… throughout my first term\"." },
+        { n: 32, q: "How does the writer feel about leaving school at sixteen?", opts: ["He is bitter about it.", "He regrets not studying at night.", "He accepts that it was necessary.", "He blames his father."], ans: 2, ex: "\"I did not resent this… was, on the whole, content\"." },
+        { n: 33, q: "What role did the writer's wife play in his decision?", opts: ["She took practical steps to make it happen.", "She decided to study with him.", "She persuaded him to sell the shop.", "She was against the idea at first."], ans: 0, ex: "Tìm đơn đăng ký trong vòng một tháng." },
         { n: 34, q: "What did the writer find most difficult about university?", opts: ["the amount of reading", "writing in an academic way", "getting up early for lectures", "using computers"], ans: 1, ex: "Viết luận theo phong cách giảng viên muốn – kể chuyện thay vì lập luận." },
-        { n: 35, q: "Why has the writer kept his first essay?", opts: ["He is proud of the high mark he received.", "It shows how far he has progressed.", "His lecturer asked him to.", "He wants to show it to his grandchildren."], ans: 1, ex: "\"It reminds me how much I had to learn\"." },
-        { n: 36, q: "What could the writer offer the other students?", opts: ["help with their essays", "personal experience of historical events", "advice about careers", "financial support"], ans: 1, ex: "Đã sống qua những sự kiện đang học." }
+        { n: 35, q: "Why has the writer kept his first essay?", opts: ["His lecturer asked him to.", "He is proud of the high mark he received.", "He wants to show it to his grandchildren.", "It shows how far he has progressed."], ans: 3, ex: "\"It reminds me how much I had to learn\"." },
+        { n: 36, q: "What could the writer offer the other students?", opts: ["personal experience of historical events", "advice about careers", "financial support", "help with their essays"], ans: 0, ex: "Đã sống qua những sự kiện đang học." }
       ]
     },
     {

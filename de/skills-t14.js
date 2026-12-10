@@ -1,4 +1,4 @@
-/* Đề 14 – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
+/* Đề 6 (Luyện đề) – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
 (window.FCE_SKILLS = window.FCE_SKILLS || {}).t14 = {
   listening: {
     parts: [
@@ -10,25 +10,25 @@
           { n: 1, context: "You hear a woman talking about a delivery.", q: "What is she complaining about?", opts: ["The parcel arrived late.", "The wrong item was sent.", "The parcel was damaged."], ans: 1,
             script: [["F", "It arrived the next morning, exactly as promised, and the box was in perfect condition. But when I opened it, instead of a blue winter coat, there was a pair of pink football boots inside. I've no idea how that happened."]],
             ex: "Gửi nhầm hàng." },
-          { n: 2, context: "You hear a man talking about a puzzle app.", q: "Why does he like it?", opts: ["It helps him relax.", "He can play with friends.", "It is free."], ans: 0,
+          { n: 2, context: "You hear a man talking about a puzzle app.", q: "Why does he like it?", opts: ["It is free.", "He can play with friends.", "It helps him relax."], ans: 2,
             script: [["M", "I do pay for it, actually, a small amount each month, and I always play alone. But after a stressful day at work, ten minutes of solving puzzles on the train completely clears my head. By the time I get home, I've forgotten all about the office."]],
             ex: "Giúp thư giãn sau ngày làm việc căng thẳng." },
-          { n: 3, context: "You hear two friends talking about a trip to the city.", q: "How will they travel?", opts: ["by car", "by train", "by bus"], ans: 1,
+          { n: 3, context: "You hear two friends talking about a trip to the city.", q: "How will they travel?", opts: ["by train", "by car", "by bus"], ans: 0,
             script: [["M", "Shall we drive? It's quicker."], ["F", "But parking in the centre costs a fortune. What about the bus?"], ["M", "Three hours on a bus? No thanks. The train's only an hour and a half."], ["F", "OK, the train, then. I'll book the tickets tonight."]],
             ex: "Đi tàu." },
-          { n: 4, context: "You hear a woman talking about her new home.", q: "What surprised her about it?", opts: ["how quiet it is", "how big it is", "how friendly the neighbours are"], ans: 2,
+          { n: 4, context: "You hear a woman talking about her new home.", q: "What surprised her about it?", opts: ["how quiet it is", "how friendly the neighbours are", "how big it is"], ans: 1,
             script: [["F", "I knew the flat was small, and being on a main road, I knew it'd be noisy. What I didn't expect was the neighbours. On my first day, three different people knocked on the door with cakes and flowers. In my old building, nobody even said hello."]],
             ex: "Hàng xóm thân thiện bất ngờ." },
-          { n: 5, context: "You hear a man talking about cycling to work.", q: "What is the main benefit for him?", opts: ["saving money", "getting fit", "avoiding traffic"], ans: 1,
+          { n: 5, context: "You hear a man talking about cycling to work.", q: "What is the main benefit for him?", opts: ["avoiding traffic", "saving money", "getting fit"], ans: 2,
             script: [["M", "I'd love to say it saves me money, but I've spent a fortune on the bike and the clothes. And it takes about the same time as the bus. But I've lost eight kilos since January, and I feel healthier than I have in years."]],
             ex: "Giảm 8 kg – khoẻ hơn." },
-          { n: 6, context: "You hear a girl talking about a school play.", q: "What was her role?", opts: ["She acted in it.", "She designed the costumes.", "She was in charge of the lighting."], ans: 2,
+          { n: 6, context: "You hear a girl talking about a school play.", q: "What was her role?", opts: ["She was in charge of the lighting.", "She designed the costumes.", "She acted in it."], ans: 0,
             script: [["F", "I'm terrible at acting, and I can't sew, so the costumes were never going to be my thing. But I loved being up in the box at the back, controlling all the lights. When the stage went dark at the end, that was me!"]],
             ex: "Phụ trách ánh sáng." },
-          { n: 7, context: "You hear a man talking about a café.", q: "What does he say about it?", opts: ["It has changed for the worse.", "It has become too popular.", "It is always closed."], ans: 0,
+          { n: 7, context: "You hear a man talking about a café.", q: "What does he say about it?", opts: ["It has become too popular.", "It is always closed.", "It has changed for the worse."], ans: 2,
             script: [["M", "I've been going there for ten years. But the new owners have changed everything. The comfortable old sofas have gone, the coffee is weaker and twice the price, and they play loud music all day. I'm sorry to say I won't be going back."]],
             ex: "Chủ mới thay đổi theo hướng tệ hơn." },
-          { n: 8, context: "You hear a woman talking about a sports competition.", q: "Why didn't she win?", opts: ["She started too slowly.", "She was injured.", "She went the wrong way."], ans: 0,
+          { n: 8, context: "You hear a woman talking about a sports competition.", q: "Why didn't she win?", opts: ["She went the wrong way.", "She started too slowly.", "She was injured."], ans: 1,
             script: [["F", "I felt fine physically, no injuries at all, and I knew the course well. But I was too nervous at the start and held back. By the time I got going, the leaders were too far ahead. I finished fourth, just a second behind third place."]],
             ex: "Xuất phát quá chậm." }
         ]
@@ -108,12 +108,12 @@
           ["M", "I'd like to open a workshop where people can come and learn to make their own furniture. Skills like these are disappearing, and I think that's a real shame."]
         ],
         questions: [
-          { n: 24, q: "What led Owen to start his business?", opts: ["He lost his job as a builder.", "He saw good wood being wasted.", "He studied furniture design."], ans: 1, ex: "Thấy gỗ tốt bị đưa ra bãi rác hằng ngày." },
-          { n: 25, q: "Where does most of Owen's wood come from now?", opts: ["buildings that are being demolished", "furniture shops", "forests near his home"], ans: 0, ex: "Từ các toà nhà bị phá dỡ." },
-          { n: 26, q: "What does Owen say about old wood?", opts: ["It is easier to work with than new wood.", "It is often of higher quality than new wood.", "It is difficult to find."], ans: 1, ex: "\"often better quality than new wood\"." },
-          { n: 27, q: "Why is Owen's furniture expensive?", opts: ["The wood costs a lot to buy.", "Each piece is handmade and individual.", "He has to pay many employees."], ans: 1, ex: "Làm thủ công, độc nhất vô nhị." },
-          { n: 28, q: "What do Owen's customers have in common?", opts: ["They are interested in the origin of things.", "They live in old houses.", "They are mostly young."], ans: 0, ex: "\"they care about where things come from\"." },
-          { n: 29, q: "What did Owen find difficult as the business grew?", opts: ["finding enough wood", "trusting his staff to make decisions", "finding new customers"], ans: 1, ex: "Học cách để nhân viên tự quyết định." },
+          { n: 24, q: "What led Owen to start his business?", opts: ["He saw good wood being wasted.", "He lost his job as a builder.", "He studied furniture design."], ans: 0, ex: "Thấy gỗ tốt bị đưa ra bãi rác hằng ngày." },
+          { n: 25, q: "Where does most of Owen's wood come from now?", opts: ["furniture shops", "forests near his home", "buildings that are being demolished"], ans: 2, ex: "Từ các toà nhà bị phá dỡ." },
+          { n: 26, q: "What does Owen say about old wood?", opts: ["It is difficult to find.", "It is often of higher quality than new wood.", "It is easier to work with than new wood."], ans: 1, ex: "\"often better quality than new wood\"." },
+          { n: 27, q: "Why is Owen's furniture expensive?", opts: ["Each piece is handmade and individual.", "He has to pay many employees.", "The wood costs a lot to buy."], ans: 0, ex: "Làm thủ công, độc nhất vô nhị." },
+          { n: 28, q: "What do Owen's customers have in common?", opts: ["They are mostly young.", "They live in old houses.", "They are interested in the origin of things."], ans: 2, ex: "\"they care about where things come from\"." },
+          { n: 29, q: "What did Owen find difficult as the business grew?", opts: ["trusting his staff to make decisions", "finding enough wood", "finding new customers"], ans: 0, ex: "Học cách để nhân viên tự quyết định." },
           { n: 30, q: "What does Owen hope to do in the future?", opts: ["open more shops", "teach people furniture-making skills", "sell his furniture abroad"], ans: 1, ex: "Mở xưởng dạy người khác tự làm đồ gỗ." }
         ]
       }

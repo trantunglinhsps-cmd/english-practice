@@ -1,8 +1,8 @@
-/* Đề 10 – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
+/* Đề 2 (Luyện đề) – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
 window.FCE_TESTS.push({
   id: "t10",
-  label: "Đề 10 (Full P1–7)",
-  title: "Đề 10 – Reading & Use of English (Part 1–7)",
+  label: "Đề 2 (Full P1–7)",
+  title: "Đề 2 – Reading & Use of English (Part 1–7)",
   examMinutes: 75,
   parts: [
     {
@@ -16,14 +16,14 @@ A more recent theory [[3]] that yawning helps to cool the brain. When we open ou
 
 What is perhaps most curious is that yawning is contagious. Simply seeing, hearing or even reading about someone yawning can [[6]] us to do the same. Some researchers think this is [[7]] to empathy, our ability to understand the feelings of others, since we are more likely to [[8]] a yawn from a close friend than from a stranger. Are you yawning yet?`,
       questions: [
-        { n: 1, opts: ["aim", "purpose", "point", "target"], ans: 1, ex: "serve a purpose = phục vụ một mục đích." },
-        { n: 2, opts: ["shown", "told", "said", "pointed"], ans: 0, ex: "experiments have shown that… = thí nghiệm cho thấy." },
-        { n: 3, opts: ["proposes", "suggests", "advises", "recommends"], ans: 1, ex: "A theory suggests that… = giả thuyết cho rằng." },
-        { n: 4, opts: ["degree", "temperature", "heat", "level"], ans: 1, ex: "lower the temperature of the blood = hạ nhiệt độ máu." },
-        { n: 5, opts: ["probable", "possible", "likely", "able"], ans: 2, ex: "be likely to be = có khả năng là. 'Probable' không đi với 'to'." },
-        { n: 6, opts: ["cause", "make", "let", "bring"], ans: 0, ex: "cause sb to do sth. Make/let + V nguyên mẫu không 'to'; bring không dùng với cấu trúc này." },
-        { n: 7, opts: ["joined", "linked", "attached", "tied"], ans: 1, ex: "be linked to = có liên quan đến." },
-        { n: 8, opts: ["catch", "take", "get", "hold"], ans: 0, ex: "catch a yawn (như catch a cold) = bị lây ngáp." }
+        { n: 1, opts: ["aim", "point", "target", "purpose"], ans: 3, ex: "serve a purpose = phục vụ một mục đích." },
+        { n: 2, opts: ["pointed", "shown", "told", "said"], ans: 1, ex: "experiments have shown that… = thí nghiệm cho thấy." },
+        { n: 3, opts: ["proposes", "recommends", "suggests", "advises"], ans: 2, ex: "A theory suggests that… = giả thuyết cho rằng." },
+        { n: 4, opts: ["temperature", "heat", "degree", "level"], ans: 0, ex: "lower the temperature of the blood = hạ nhiệt độ máu." },
+        { n: 5, opts: ["possible", "likely", "probable", "able"], ans: 1, ex: "be likely to be = có khả năng là. 'Probable' không đi với 'to'." },
+        { n: 6, opts: ["cause", "bring", "make", "let"], ans: 0, ex: "cause sb to do sth. Make/let + V nguyên mẫu không 'to'; bring không dùng với cấu trúc này." },
+        { n: 7, opts: ["attached", "tied", "linked", "joined"], ans: 2, ex: "be linked to = có liên quan đến." },
+        { n: 8, opts: ["hold", "get", "take", "catch"], ans: 3, ex: "catch a yawn (như catch a cold) = bị lây ngáp." }
       ]
     },
     {
@@ -97,12 +97,12 @@ Then, one evening in July, a storm arrived without warning. Two climbers were st
 
 I went back to university in September, and I did finish my law degree. But something had shifted. I no longer saw the city as the centre of the world, and I had learned that being competent matters more than being clever. I go back to the hut for two weeks every summer now. Greta has finally retired, but she still walks up once a year to check that we are not wasting the bread.`,
       questions: [
-        { n: 31, q: "How did the writer's parents react to the job?", opts: ["They tried to persuade the writer not to go.", "They did not believe it at first.", "They were proud of the writer.", "They offered to visit the hut."], ans: 1, ex: "\"My parents assumed it was a joke\"." },
-        { n: 32, q: "What does Greta's comment about the helicopter explain?", opts: ["why the hut was so expensive", "why nothing was thrown away", "why the writer had to carry heavy loads", "why there were so few visitors"], ans: 1, ex: "\"So we waste nothing\" – mọi thứ phải vận chuyển lên khó khăn." },
-        { n: 33, q: "What does the writer say about the first two weeks?", opts: ["Exhaustion prevented the writer from appreciating the scenery.", "The writer found the climbers difficult to deal with.", "The writer was often cold and wet.", "The work was easier than expected."], ans: 0, ex: "\"so tired that I barely noticed the mountains at all\"." },
-        { n: 34, q: "How did Greta behave during the storm?", opts: ["She went out to look for the climbers.", "She hid her worry from the others.", "She criticised the climbers for being careless.", "She asked the writer to call for help."], ans: 1, ex: "Bình tĩnh trước mặt mọi người, sau đó ngồi một mình tay run – che giấu lo lắng." },
-        { n: 35, q: "What does the writer mean by \"something had shifted\" in the final paragraph?", opts: ["The writer had changed their opinion about what is important.", "The writer had decided to stop studying law.", "The writer wanted to move to the countryside.", "The writer had become more interested in climbing."], ans: 0, ex: "Không còn xem thành phố là trung tâm; năng lực quan trọng hơn sự thông minh." },
-        { n: 36, q: "What does the final sentence suggest about Greta?", opts: ["She is unhappy about being retired.", "She does not trust the new staff.", "Her values have not changed.", "She is too old to climb to the hut."], ans: 2, ex: "Vẫn lên kiểm tra không lãng phí bánh mì – giá trị cũ vẫn giữ nguyên." }
+        { n: 31, q: "How did the writer's parents react to the job?", opts: ["They tried to persuade the writer not to go.", "They offered to visit the hut.", "They were proud of the writer.", "They did not believe it at first."], ans: 3, ex: "\"My parents assumed it was a joke\"." },
+        { n: 32, q: "What does Greta's comment about the helicopter explain?", opts: ["why nothing was thrown away", "why the hut was so expensive", "why the writer had to carry heavy loads", "why there were so few visitors"], ans: 0, ex: "\"So we waste nothing\" – mọi thứ phải vận chuyển lên khó khăn." },
+        { n: 33, q: "What does the writer say about the first two weeks?", opts: ["The writer found the climbers difficult to deal with.", "Exhaustion prevented the writer from appreciating the scenery.", "The writer was often cold and wet.", "The work was easier than expected."], ans: 1, ex: "\"so tired that I barely noticed the mountains at all\"." },
+        { n: 34, q: "How did Greta behave during the storm?", opts: ["She asked the writer to call for help.", "She criticised the climbers for being careless.", "She hid her worry from the others.", "She went out to look for the climbers."], ans: 2, ex: "Bình tĩnh trước mặt mọi người, sau đó ngồi một mình tay run – che giấu lo lắng." },
+        { n: 35, q: "What does the writer mean by \"something had shifted\" in the final paragraph?", opts: ["The writer wanted to move to the countryside.", "The writer had changed their opinion about what is important.", "The writer had become more interested in climbing.", "The writer had decided to stop studying law."], ans: 1, ex: "Không còn xem thành phố là trung tâm; năng lực quan trọng hơn sự thông minh." },
+        { n: 36, q: "What does the final sentence suggest about Greta?", opts: ["Her values have not changed.", "She does not trust the new staff.", "She is too old to climb to the hut.", "She is unhappy about being retired."], ans: 0, ex: "Vẫn lên kiểm tra không lãng phí bánh mì – giá trị cũ vẫn giữ nguyên." }
       ]
     },
     {

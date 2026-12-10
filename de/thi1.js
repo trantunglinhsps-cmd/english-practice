@@ -17,14 +17,14 @@ According to one popular theory, we put off tasks that make us feel uncomfortabl
 
 So what can we do? Experts suggest breaking large tasks into smaller steps and [[5]] a start with the easiest one. Removing distractions also helps: simply putting your phone in another room can [[6]] a surprising difference. Another useful technique is to work for twenty-five minutes and then take a short break. Many people find that once they have started, it is much easier to [[7]] going. And if you do slip back into old habits, try not to be too hard on yourself. Feeling guilty only makes it more [[8]] that you will put things off again.`,
       questions: [
-        { n: 1, opts: ["set", "taken", "put", "gone"], ans: 0, ex: "set out to do sth = bắt tay vào làm gì (có mục đích)." },
-        { n: 2, opts: ["case", "fact", "matter", "truth"], ans: 0, ex: "this is not the case = điều đó không đúng." },
-        { n: 3, opts: ["result", "lead", "cause", "end"], ans: 0, ex: "result in = dẫn đến. 'Lead' cần 'to'; 'cause' không đi với 'in'." },
-        { n: 4, opts: ["set", "put", "make", "give"], ans: 0, ex: "set (yourself) high standards = đặt tiêu chuẩn cao." },
-        { n: 5, opts: ["making", "doing", "taking", "getting"], ans: 0, ex: "make a start = bắt đầu." },
-        { n: 6, opts: ["make", "do", "give", "have"], ans: 0, ex: "make a difference = tạo ra khác biệt." },
-        { n: 7, opts: ["keep", "stay", "hold", "remain"], ans: 0, ex: "keep going = tiếp tục." },
-        { n: 8, opts: ["likely", "able", "capable", "willing"], ans: 0, ex: "it is more likely that… = càng có khả năng…. Able/capable/willing dùng cho người, không đi với 'it… that'." }
+        { n: 1, opts: ["gone", "set", "taken", "put"], ans: 1, ex: "set out to do sth = bắt tay vào làm gì (có mục đích)." },
+        { n: 2, opts: ["fact", "truth", "matter", "case"], ans: 3, ex: "this is not the case = điều đó không đúng." },
+        { n: 3, opts: ["lead", "cause", "result", "end"], ans: 2, ex: "result in = dẫn đến. 'Lead' cần 'to'; 'cause' không đi với 'in'." },
+        { n: 4, opts: ["set", "put", "give", "make"], ans: 0, ex: "set (yourself) high standards = đặt tiêu chuẩn cao." },
+        { n: 5, opts: ["getting", "taking", "doing", "making"], ans: 3, ex: "make a start = bắt đầu." },
+        { n: 6, opts: ["make", "have", "do", "give"], ans: 0, ex: "make a difference = tạo ra khác biệt." },
+        { n: 7, opts: ["hold", "stay", "keep", "remain"], ans: 2, ex: "keep going = tiếp tục." },
+        { n: 8, opts: ["willing", "likely", "capable", "able"], ans: 1, ex: "it is more likely that… = càng có khả năng…. Able/capable/willing dùng cho người, không đi với 'it… that'." }
       ]
     },
     {
@@ -100,12 +100,12 @@ I would love to say that everything changed after that. It did not. There were s
 
 On the last day of the year, Daniel left a card on my desk. It said only, "Thanks, Miss. Maths isn't that bad." I keep it in my drawer, and on the days when nothing seems to go right, I take it out and read it again.`,
       questions: [
-        { n: 31, q: "How did the writer feel on the morning of her first day?", opts: ["confident because she had prepared well", "nervous despite her preparation", "worried about what to wear to impress the students", "annoyed by the students' behaviour"], ans: 1, ex: "Đã chuẩn bị kỹ nhưng tay vẫn run – lo lắng." },
-        { n: 32, q: "What did the writer learn from Mr Osei at lunchtime?", opts: ["that her lesson had been too long", "that she had made a basic mistake", "that the students did not like her", "that she should plan less carefully"], ans: 1, ex: "Cô quay lưng về phía lớp gần cả giờ – lỗi cơ bản." },
-        { n: 33, q: "What does the writer say about her evenings?", opts: ["She spent them on tasks she had not expected.", "She enjoyed planning creative lessons.", "She usually stayed late at school.", "She found time to relax."], ans: 0, ex: "Tưởng soạn bài thú vị, thực tế toàn chấm bài, trả lời email, điền giấy tờ." },
-        { n: 34, q: "Why does the writer mention sitting in her car in November?", opts: ["to show how much she disliked her colleagues", "to explain why she was often late", "to illustrate how exhausted and unsure she felt", "to describe a problem with her car"], ans: 2, ex: "Quá mệt, tự hỏi mình có chọn sai nghề không." },
-        { n: 35, q: "What changed Daniel's attitude?", opts: ["being punished for not doing homework", "a task connected to his own interest", "being moved to the front of the class", "help from another student"], ans: 1, ex: "Bài toán dựa trên bảng xếp hạng bóng đá – sở thích của Daniel." },
-        { n: 36, q: "What is the main lesson the writer learned?", opts: ["Strict rules are the key to good behaviour.", "Understanding the cause of behaviour works better than punishment.", "Teachers should not listen to complaints from parents.", "Every lesson must be planned in detail."], ans: 1, ex: "\"finding [the reason] is usually more effective than punishment\"." }
+        { n: 31, q: "How did the writer feel on the morning of her first day?", opts: ["confident because she had prepared well", "nervous despite her preparation", "annoyed by the students' behaviour", "worried about what to wear to impress the students"], ans: 1, ex: "Đã chuẩn bị kỹ nhưng tay vẫn run – lo lắng." },
+        { n: 32, q: "What did the writer learn from Mr Osei at lunchtime?", opts: ["that she had made a basic mistake", "that the students did not like her", "that she should plan less carefully", "that her lesson had been too long"], ans: 0, ex: "Cô quay lưng về phía lớp gần cả giờ – lỗi cơ bản." },
+        { n: 33, q: "What does the writer say about her evenings?", opts: ["She usually stayed late at school.", "She found time to relax.", "She spent them on tasks she had not expected.", "She enjoyed planning creative lessons."], ans: 2, ex: "Tưởng soạn bài thú vị, thực tế toàn chấm bài, trả lời email, điền giấy tờ." },
+        { n: 34, q: "Why does the writer mention sitting in her car in November?", opts: ["to explain why she was often late", "to show how much she disliked her colleagues", "to describe a problem with her car", "to illustrate how exhausted and unsure she felt"], ans: 3, ex: "Quá mệt, tự hỏi mình có chọn sai nghề không." },
+        { n: 35, q: "What changed Daniel's attitude?", opts: ["a task connected to his own interest", "help from another student", "being moved to the front of the class", "being punished for not doing homework"], ans: 0, ex: "Bài toán dựa trên bảng xếp hạng bóng đá – sở thích của Daniel." },
+        { n: 36, q: "What is the main lesson the writer learned?", opts: ["Every lesson must be planned in detail.", "Strict rules are the key to good behaviour.", "Teachers should not listen to complaints from parents.", "Understanding the cause of behaviour works better than punishment."], ans: 3, ex: "\"finding [the reason] is usually more effective than punishment\"." }
       ]
     },
     {

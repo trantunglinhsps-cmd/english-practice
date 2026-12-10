@@ -19,14 +19,14 @@ A [[4]] of sleep also affects the body. People who regularly sleep for less than
 
 So how can we sleep better? Experts recommend going to bed and getting up at the same time every day, even at weekends. They also suggest avoiding screens for at least an hour before bed, since the light they [[6]] off tricks the brain into thinking it is still daytime. Keeping the bedroom cool, dark and quiet can also make a big [[7]]. Above all, they say, we should stop seeing sleep as a waste of time and start treating it as a [[8]] priority.`,
       questions: [
-        { n: 1, opts: ["reach", "hold", "catch", "grab"], ans: 0, ex: "reach for sth = với tay lấy." },
-        { n: 2, opts: ["convinced", "persuasive", "believing", "trusting"], ans: 0, ex: "become convinced that… = tin chắc rằng…. Persuasive = có sức thuyết phục (nói về lập luận); believing/trusting không đi với 'that'." },
-        { n: 3, opts: ["perform", "act", "behave", "work"], ans: 0, ex: "perform worse = làm bài kém hơn." },
-        { n: 4, opts: ["lack", "loss", "need", "shortage"], ans: 0, ex: "a lack of sleep = thiếu ngủ." },
-        { n: 5, opts: ["on", "up", "in", "over"], ans: 0, ex: "put on weight = tăng cân." },
-        { n: 6, opts: ["give", "send", "put", "take"], ans: 0, ex: "give off light = phát ra ánh sáng." },
-        { n: 7, opts: ["difference", "change", "effect", "result"], ans: 0, ex: "make a big difference." },
-        { n: 8, opts: ["top", "high", "first", "main"], ans: 0, ex: "a top priority = ưu tiên hàng đầu." }
+        { n: 1, opts: ["reach", "catch", "grab", "hold"], ans: 0, ex: "reach for sth = với tay lấy." },
+        { n: 2, opts: ["believing", "convinced", "persuasive", "trusting"], ans: 1, ex: "become convinced that… = tin chắc rằng…. Persuasive = có sức thuyết phục (nói về lập luận); believing/trusting không đi với 'that'." },
+        { n: 3, opts: ["work", "behave", "perform", "act"], ans: 2, ex: "perform worse = làm bài kém hơn." },
+        { n: 4, opts: ["need", "shortage", "loss", "lack"], ans: 3, ex: "a lack of sleep = thiếu ngủ." },
+        { n: 5, opts: ["in", "up", "on", "over"], ans: 2, ex: "put on weight = tăng cân." },
+        { n: 6, opts: ["give", "put", "send", "take"], ans: 0, ex: "give off light = phát ra ánh sáng." },
+        { n: 7, opts: ["result", "change", "effect", "difference"], ans: 3, ex: "make a big difference." },
+        { n: 8, opts: ["high", "top", "first", "main"], ans: 1, ex: "a top priority = ưu tiên hàng đầu." }
       ]
     },
     {
@@ -106,12 +106,12 @@ Not everything was positive. I missed taking photos, and I felt left out when my
 
 When the year ended, my brother returned my smartphone with a grudging respect. I use it again now, but differently. Notifications are switched off, the phone stays in another room when I am working, and I never take it to bed. I won the bet, but the real prize was discovering that I could control my phone, rather than the other way round.`,
       questions: [
-        { n: 31, q: "Why did the writer agree to give up her smartphone?", opts: ["Her parents asked her to.", "She wanted to prove her brother wrong.", "Her phone had broken.", "She was spending too much money on it."], ans: 1, ex: "Cá cược với anh trai." },
-        { n: 32, q: "What does the writer say about the first few weeks?", opts: ["She was surprised how easy it was.", "She realised how dependent she had been.", "She used her brother's phone in secret.", "She stopped going out."], ans: 1, ex: "Không biết mình dành bao nhiêu thời gian kiểm tra tin nhắn – nhận ra sự phụ thuộc." },
-        { n: 33, q: "How did some of the writer's friends react?", opts: ["They admired her decision.", "They stopped inviting her out.", "They tried to persuade her to give up.", "They thought she was being foolish."], ans: 0, ex: "Một số gần như ghen tị, ước có can đảm như cô." },
-        { n: 34, q: "Which change in herself does the writer mention?", opts: ["She made new friends.", "She became more attentive in conversations.", "She did better in exams.", "She started exercising."], ans: 1, ex: "Trở thành người biết lắng nghe hơn." },
-        { n: 35, q: "What problem did the writer have at university?", opts: ["She could not find her way around.", "She missed information shared through an app.", "She could not contact her family.", "Her classmates were unfriendly."], ans: 1, ex: "Thay đổi thời khoá biểu chỉ thông báo qua app." },
-        { n: 36, q: "What does the writer feel she gained from the experience?", opts: ["money from the bet", "a decision never to use a smartphone again", "the ability to manage her phone use", "her brother's admiration"], ans: 2, ex: "\"I could control my phone, rather than the other way round\"." }
+        { n: 31, q: "Why did the writer agree to give up her smartphone?", opts: ["Her parents asked her to.", "She wanted to prove her brother wrong.", "She was spending too much money on it.", "Her phone had broken."], ans: 1, ex: "Cá cược với anh trai." },
+        { n: 32, q: "What does the writer say about the first few weeks?", opts: ["She was surprised how easy it was.", "She used her brother's phone in secret.", "She stopped going out.", "She realised how dependent she had been."], ans: 3, ex: "Không biết mình dành bao nhiêu thời gian kiểm tra tin nhắn – nhận ra sự phụ thuộc." },
+        { n: 33, q: "How did some of the writer's friends react?", opts: ["They stopped inviting her out.", "They tried to persuade her to give up.", "They admired her decision.", "They thought she was being foolish."], ans: 2, ex: "Một số gần như ghen tị, ước có can đảm như cô." },
+        { n: 34, q: "Which change in herself does the writer mention?", opts: ["She became more attentive in conversations.", "She did better in exams.", "She started exercising.", "She made new friends."], ans: 0, ex: "Trở thành người biết lắng nghe hơn." },
+        { n: 35, q: "What problem did the writer have at university?", opts: ["Her classmates were unfriendly.", "She could not contact her family.", "She could not find her way around.", "She missed information shared through an app."], ans: 3, ex: "Thay đổi thời khoá biểu chỉ thông báo qua app." },
+        { n: 36, q: "What does the writer feel she gained from the experience?", opts: ["the ability to manage her phone use", "money from the bet", "a decision never to use a smartphone again", "her brother's admiration"], ans: 0, ex: "\"I could control my phone, rather than the other way round\"." }
       ]
     },
     {

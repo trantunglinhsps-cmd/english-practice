@@ -7,28 +7,28 @@
         title: "Part 1 – Multiple choice (Câu 1–8)",
         instructions: "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
         questions: [
-          { n: 1, context: "You hear a woman talking about a cooking class.", q: "Why did she sign up for it?", opts: ["to meet new people", "to learn to cook healthier food", "because it was a gift"], ans: 2,
+          { n: 1, context: "You hear a woman talking about a cooking class.", q: "Why did she sign up for it?", opts: ["because it was a gift", "to learn to cook healthier food", "to meet new people"], ans: 0,
             script: [["F", "I'd never have booked it myself – I'm not that interested in cooking, and I already know plenty of people. But my sister gave me the voucher for my birthday, so I felt I had to go. And actually, it was brilliant."]],
             ex: "Chị gái tặng phiếu – là quà." },
-          { n: 2, context: "You hear a man talking about his journey to work.", q: "What has changed recently?", opts: ["He now goes by train.", "He now works from home on some days.", "He has moved closer to the office."], ans: 0,
+          { n: 2, context: "You hear a man talking about his journey to work.", q: "What has changed recently?", opts: ["He has moved closer to the office.", "He now goes by train.", "He now works from home on some days."], ans: 1,
             script: [["M", "I still live in the same place and I'm in the office every day. But since they opened the new railway line, I've left the car at home. It takes twenty minutes instead of an hour, and I can read on the way."]],
             ex: "Đi tàu từ khi mở tuyến mới." },
-          { n: 3, context: "You hear two friends talking about a restaurant.", q: "What do they agree about?", opts: ["The prices were too high.", "The staff were very friendly.", "The portions were too small."], ans: 1,
+          { n: 3, context: "You hear two friends talking about a restaurant.", q: "What do they agree about?", opts: ["The prices were too high.", "The portions were too small.", "The staff were very friendly."], ans: 2,
             script: [["M", "I thought the prices were fair, actually, for that quality."], ["F", "Maybe. I was still hungry afterwards, though."], ["M", "Really? I was full. But the waiters were lovely, weren't they?"], ["F", "Oh, absolutely. Nothing was too much trouble."]],
             ex: "Cả hai đồng ý nhân viên rất thân thiện." },
           { n: 4, context: "You hear a student talking about an exam.", q: "How does he feel about it?", opts: ["confident", "disappointed", "worried"], ans: 2,
             script: [["M", "I thought I'd revised everything, but when I turned over the paper, the first question was on something we'd only covered once. I've no idea if I passed. The results come out next week, and I can't stop thinking about it."]],
             ex: "Không biết có đỗ không, cứ nghĩ mãi – lo lắng." },
-          { n: 5, context: "You hear a woman talking about a hotel.", q: "What did she like most?", opts: ["the location", "the food", "the room"], ans: 0,
+          { n: 5, context: "You hear a woman talking about a hotel.", q: "What did she like most?", opts: ["the room", "the location", "the food"], ans: 1,
             script: [["F", "The room was a bit small and the breakfast was nothing special. But you could walk to the old town in five minutes and the beach was just across the road. That made up for everything."]],
             ex: "Gần phố cổ và bãi biển – vị trí." },
-          { n: 6, context: "You hear a man leaving a voice message.", q: "Why is he calling?", opts: ["to apologise", "to ask for help", "to give some news"], ans: 1,
+          { n: 6, context: "You hear a man leaving a voice message.", q: "Why is he calling?", opts: ["to ask for help", "to apologise", "to give some news"], ans: 0,
             script: [["M", "Hi Sarah, it's Mike. Listen, I'm moving flat on Saturday and the friend who was going to help me has hurt his back. I know it's short notice, but is there any chance you could give me a hand for a couple of hours? I'll buy you lunch!"]],
             ex: "Nhờ giúp chuyển nhà." },
-          { n: 7, context: "You hear a girl talking about a new hobby.", q: "What does she say about it?", opts: ["It is more difficult than she expected.", "It is quite expensive.", "She does it with her family."], ans: 0,
+          { n: 7, context: "You hear a girl talking about a new hobby.", q: "What does she say about it?", opts: ["It is more difficult than she expected.", "She does it with her family.", "It is quite expensive."], ans: 0,
             script: [["F", "I thought skateboarding would be easy – I've seen people do it for years. But just standing on the board without falling off took me a week! It doesn't cost much, and I go on my own, but it's much harder than it looks."]],
             ex: "\"much harder than it looks\"." },
-          { n: 8, context: "You hear a man talking about a film.", q: "What did he think of it?", opts: ["The ending was disappointing.", "The music was excellent.", "It was too long."], ans: 0,
+          { n: 8, context: "You hear a man talking about a film.", q: "What did he think of it?", opts: ["The music was excellent.", "The ending was disappointing.", "It was too long."], ans: 1,
             script: [["M", "Three hours sounds like a lot, but it flew by. The soundtrack was fine, nothing memorable. But after all that build-up, the ending just fell flat. It was as if they'd run out of ideas."]],
             ex: "Kết thúc nhạt – gây thất vọng." }
         ]
@@ -108,13 +108,13 @@
           ["F", "I'd like to train other boat owners to do the same thing on different canals. There are so many places that could benefit."]
         ],
         questions: [
-          { n: 24, q: "Why did Grace start the floating library?", opts: ["She had lost her job as a librarian.", "Village libraries near the canal had closed.", "She wanted to live on a boat."], ans: 1, ex: "Các thư viện làng gần kênh đóng cửa." },
+          { n: 24, q: "Why did Grace start the floating library?", opts: ["She wanted to live on a boat.", "She had lost her job as a librarian.", "Village libraries near the canal had closed."], ans: 2, ex: "Các thư viện làng gần kênh đóng cửa." },
           { n: 25, q: "What does Grace say is the main challenge of the boat?", opts: ["the limited space", "the cost of fuel", "finding popular books"], ans: 0, ex: "\"Space is the biggest challenge\"." },
           { n: 26, q: "How often does Grace usually visit each village?", opts: ["every week", "every two days", "about once a month"], ans: 2, ex: "\"the next time I visit, usually a month later\"." },
           { n: 27, q: "What has surprised Grace most?", opts: ["how many children use the library", "how important her visits are socially", "how much money people donate"], ans: 1, ex: "Với nhiều người sống một mình, đó là cuộc trò chuyện duy nhất trong tuần." },
-          { n: 28, q: "What problem does Grace mention about winter?", opts: ["Fewer people visit the boat.", "The canal sometimes freezes.", "The days are too short."], ans: 1, ex: "\"Sometimes the canal freezes and I can't move at all\"." },
+          { n: 28, q: "What problem does Grace mention about winter?", opts: ["Fewer people visit the boat.", "The days are too short.", "The canal sometimes freezes."], ans: 2, ex: "\"Sometimes the canal freezes and I can't move at all\"." },
           { n: 29, q: "How is the library funded now?", opts: ["entirely by Grace herself", "partly by a charity", "by a large company"], ans: 1, ex: "Một tổ chức từ thiện trả tiền nhiên liệu." },
-          { n: 30, q: "What does Grace hope to do in the future?", opts: ["buy a bigger boat", "help others start similar projects", "open a library on land"], ans: 1, ex: "Đào tạo chủ thuyền khác làm điều tương tự." }
+          { n: 30, q: "What does Grace hope to do in the future?", opts: ["help others start similar projects", "open a library on land", "buy a bigger boat"], ans: 0, ex: "Đào tạo chủ thuyền khác làm điều tương tự." }
         ]
       }
     ]

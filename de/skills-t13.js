@@ -1,4 +1,4 @@
-/* Đề 13 – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
+/* Đề 5 (Luyện đề) – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
 (window.FCE_SKILLS = window.FCE_SKILLS || {}).t13 = {
   listening: {
     parts: [
@@ -7,28 +7,28 @@
         title: "Part 1 – Multiple choice (Câu 1–8)",
         instructions: "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
         questions: [
-          { n: 1, context: "You hear a man talking about a camping trip.", q: "What went wrong?", opts: ["The tent was damaged.", "They forgot the food.", "It rained all weekend."], ans: 0,
+          { n: 1, context: "You hear a man talking about a camping trip.", q: "What went wrong?", opts: ["They forgot the food.", "It rained all weekend.", "The tent was damaged."], ans: 2,
             script: [["M", "The weather was actually lovely, and we'd packed enough food for a week. But on the first night, the wind got up and snapped one of the tent poles. We spent the rest of the weekend sleeping in the car."]],
             ex: "Gió làm gãy cọc lều." },
-          { n: 2, context: "You hear a woman talking about a language course.", q: "What did she like about it?", opts: ["the small classes", "the teacher", "the materials"], ans: 1,
+          { n: 2, context: "You hear a woman talking about a language course.", q: "What did she like about it?", opts: ["the materials", "the teacher", "the small classes"], ans: 1,
             script: [["F", "There were twenty of us in the class, which was a lot, and the books were really out of date. But the teacher was amazing. She made every lesson fun and remembered everyone's name on the first day. I'd take another course with her tomorrow."]],
             ex: "Giáo viên tuyệt vời." },
-          { n: 3, context: "You hear two friends talking about a new shopping centre.", q: "What do they agree about?", opts: ["It is too far from town.", "It has too few shops.", "It is too crowded."], ans: 2,
+          { n: 3, context: "You hear two friends talking about a new shopping centre.", q: "What do they agree about?", opts: ["It is too crowded.", "It is too far from town.", "It has too few shops."], ans: 0,
             script: [["F", "Have you been to the new shopping centre yet?"], ["M", "Last Saturday. It took me half an hour to find a parking space and I could hardly move inside."], ["F", "Same for me! There were so many people. The shops are good, though."], ["M", "Oh, the shops are great. Just too many people."]],
             ex: "Cả hai đồng ý quá đông." },
-          { n: 4, context: "You hear a man talking about his new boss.", q: "What does he think of her?", opts: ["She is too strict.", "She is very fair.", "She is often absent."], ans: 1,
+          { n: 4, context: "You hear a man talking about his new boss.", q: "What does he think of her?", opts: ["She is often absent.", "She is very fair.", "She is too strict."], ans: 1,
             script: [["M", "Some people expected her to be really tough, but she's not like that. She listens to everyone, and when there's extra work, she shares it out equally instead of giving it all to the same people. She treats us all the same, which is how it should be."]],
             ex: "Đối xử công bằng." },
-          { n: 5, context: "You hear a woman talking about a holiday.", q: "Why did she come home early?", opts: ["She was ill.", "Her flight was changed.", "There was a family emergency."], ans: 2,
+          { n: 5, context: "You hear a woman talking about a holiday.", q: "Why did she come home early?", opts: ["Her flight was changed.", "She was ill.", "There was a family emergency."], ans: 2,
             script: [["F", "I was feeling great, and the hotel was fantastic. But on the third day my sister phoned to say our mother had fallen and broken her hip. I got the first flight home. She's fine now, but I never did see the rest of the island."]],
             ex: "Mẹ bị ngã gãy xương hông – việc khẩn cấp gia đình." },
-          { n: 6, context: "You hear a teacher talking to a student.", q: "What is the teacher doing?", opts: ["praising the student's work", "giving the student advice", "telling the student off"], ans: 1,
+          { n: 6, context: "You hear a teacher talking to a student.", q: "What is the teacher doing?", opts: ["giving the student advice", "praising the student's work", "telling the student off"], ans: 0,
             script: [["M", "Your ideas are good, Sophie, but your essays are too long. Try to plan before you write. Make a list of your three main points, and stick to them. And leave five minutes at the end to check your spelling. You'll see a big difference."]],
             ex: "Đưa lời khuyên về cách viết bài." },
           { n: 7, context: "You hear a man talking about his car.", q: "Why is he selling it?", opts: ["He needs a bigger car.", "He doesn't use it often.", "It keeps breaking down."], ans: 1,
             script: [["M", "There's nothing wrong with it – it's never broken down once. But since I moved into the city centre, I walk or cycle everywhere. It sits outside the house for weeks at a time. It just doesn't make sense to keep paying the insurance."]],
             ex: "Hầu như không dùng." },
-          { n: 8, context: "You hear a girl talking about a competition.", q: "How does she feel?", opts: ["disappointed", "surprised", "confident"], ans: 1,
+          { n: 8, context: "You hear a girl talking about a competition.", q: "How does she feel?", opts: ["surprised", "confident", "disappointed"], ans: 0,
             script: [["F", "I only entered the poetry competition because my friend dared me to. I wrote the poem in about an hour the night before. When they read out my name as the winner, I honestly thought they'd made a mistake. I still can't quite believe it."]],
             ex: "Không tin mình thắng – bất ngờ." }
         ]
@@ -108,13 +108,13 @@
           ["F", "Put your phone in another room an hour before bed. Read a book instead. It sounds simple, but it makes a huge difference."]
         ],
         questions: [
-          { n: 24, q: "Why did Ruth become interested in sleep?", opts: ["She had problems sleeping herself.", "A teacher encouraged her.", "She read a book about it."], ans: 0, ex: "Bị mất ngủ thời sinh viên." },
-          { n: 25, q: "According to Ruth, what is the main reason people sleep less?", opts: ["stress", "long working hours", "the use of screens"], ans: 2, ex: "\"not stress… but screens\"." },
+          { n: 24, q: "Why did Ruth become interested in sleep?", opts: ["A teacher encouraged her.", "She read a book about it.", "She had problems sleeping herself."], ans: 2, ex: "Bị mất ngủ thời sinh viên." },
+          { n: 25, q: "According to Ruth, what is the main reason people sleep less?", opts: ["long working hours", "the use of screens", "stress"], ans: 1, ex: "\"not stress… but screens\"." },
           { n: 26, q: "What does Ruth say surprises people about lack of sleep?", opts: ["its effect on their emotions", "its effect on their weight", "how quickly they recover"], ans: 0, ex: "Ảnh hưởng đến cảm xúc – dễ nổi giận." },
-          { n: 27, q: "What has happened at schools that start classes later?", opts: ["Students have been less tired.", "Exam results have improved.", "Teachers have complained."], ans: 1, ex: "\"they've seen exam results improve\"." },
-          { n: 28, q: "What mistake do many people make, according to Ruth?", opts: ["going to bed too early", "sleeping much longer at weekends", "drinking coffee in the evening"], ans: 1, ex: "Ngủ bù cuối tuần làm rối đồng hồ sinh học." },
-          { n: 29, q: "What do Ruth's friends think of her habits?", opts: ["They admire her.", "They find her dull.", "They try to copy her."], ans: 1, ex: "\"My friends think I'm very boring!\"" },
-          { n: 30, q: "What does Ruth advise listeners to do tonight?", opts: ["Go to bed earlier than usual.", "Keep their phone out of the bedroom.", "Avoid reading in bed."], ans: 1, ex: "Để điện thoại ở phòng khác một tiếng trước khi ngủ." }
+          { n: 27, q: "What has happened at schools that start classes later?", opts: ["Students have been less tired.", "Teachers have complained.", "Exam results have improved."], ans: 2, ex: "\"they've seen exam results improve\"." },
+          { n: 28, q: "What mistake do many people make, according to Ruth?", opts: ["sleeping much longer at weekends", "going to bed too early", "drinking coffee in the evening"], ans: 0, ex: "Ngủ bù cuối tuần làm rối đồng hồ sinh học." },
+          { n: 29, q: "What do Ruth's friends think of her habits?", opts: ["They try to copy her.", "They admire her.", "They find her dull."], ans: 2, ex: "\"My friends think I'm very boring!\"" },
+          { n: 30, q: "What does Ruth advise listeners to do tonight?", opts: ["Avoid reading in bed.", "Keep their phone out of the bedroom.", "Go to bed earlier than usual."], ans: 1, ex: "Để điện thoại ở phòng khác một tiếng trước khi ngủ." }
         ]
       }
     ]

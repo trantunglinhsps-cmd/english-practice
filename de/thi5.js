@@ -19,14 +19,14 @@ For customers, the [[6]] is obvious: good food at reasonable prices, served quic
 
 But success has brought problems. In some cities, the number of stalls has grown so quickly that local authorities have introduced strict rules about where they can [[7]] business. Some traditional stall owners also complain that rising rents are pushing them out of markets they have worked in for decades. If street food is to [[8]] its character, cities will need to find a way to protect these small traders.`,
       questions: [
-        { n: 1, opts: ["afford", "manage", "allow", "spare"], ans: 0, ex: "could not afford a kitchen = không đủ tiền có bếp." },
-        { n: 2, opts: ["part", "piece", "section", "share"], ans: 0, ex: "a central part of daily life." },
-        { n: 3, opts: ["built up", "put up", "set up", "made up"], ans: 0, ex: "build up a reputation = gây dựng danh tiếng." },
+        { n: 1, opts: ["manage", "spare", "afford", "allow"], ans: 2, ex: "could not afford a kitchen = không đủ tiền có bếp." },
+        { n: 2, opts: ["share", "part", "section", "piece"], ans: 1, ex: "a central part of daily life." },
+        { n: 3, opts: ["made up", "set up", "put up", "built up"], ans: 3, ex: "build up a reputation = gây dựng danh tiếng." },
         { n: 4, opts: ["requires", "demands", "asks", "needs"], ans: 0, ex: "requires less money = cần ít tiền hơn." },
-        { n: 5, opts: ["making", "doing", "taking", "putting"], ans: 0, ex: "make an investment = đầu tư." },
-        { n: 6, opts: ["appeal", "attraction", "interest", "charm"], ans: 0, ex: "the appeal is obvious = sức hấp dẫn rõ ràng." },
-        { n: 7, opts: ["do", "make", "run", "have"], ans: 0, ex: "do business = kinh doanh." },
-        { n: 8, opts: ["keep", "hold", "save", "stay"], ans: 0, ex: "keep its character = giữ bản sắc." }
+        { n: 5, opts: ["putting", "making", "doing", "taking"], ans: 1, ex: "make an investment = đầu tư." },
+        { n: 6, opts: ["charm", "interest", "attraction", "appeal"], ans: 3, ex: "the appeal is obvious = sức hấp dẫn rõ ràng." },
+        { n: 7, opts: ["do", "have", "run", "make"], ans: 0, ex: "do business = kinh doanh." },
+        { n: 8, opts: ["save", "hold", "keep", "stay"], ans: 2, ex: "keep its character = giữ bản sắc." }
       ]
     },
     {
@@ -108,12 +108,12 @@ Slowly, I began to make the restaurant my own. I kept the dishes our regular cus
 
 I still have days when I miss my old life – the regular hours, the free weekends. But I understand my parents now in a way I never did as a child. The restaurant was never just a job for them. It was the place where they built a life, and, I am beginning to realise, so am I.`,
       questions: [
-        { n: 31, q: "How did the writer feel about the restaurant as a child?", opts: ["He was proud of it.", "He resented the time it took.", "He wanted to work there when he grew up.", "He enjoyed helping in the kitchen."], ans: 1, ex: "Ghét vì mất hết cuối tuần, hứa không bao giờ làm bếp." },
-        { n: 32, q: "Why did the writer take over the restaurant?", opts: ["He was unhappy in his office job.", "His father was no longer able to work as before.", "His parents wanted to retire.", "He had always planned to."], ans: 1, ex: "Bố bị đau tim, không thể làm 14 giờ/ngày." },
-        { n: 33, q: "What does the example of the onions show?", opts: ["the writer's lack of practical experience", "the restaurant's financial problems", "Marco's mistakes", "how busy the restaurant was"], ans: 0, ex: "Thiếu kinh nghiệm thực tế." },
-        { n: 34, q: "What had the writer expected Marco's attitude to be?", opts: ["helpful", "hostile", "indifferent", "enthusiastic"], ans: 1, ex: "Sợ Marco sẽ bực bội (resent) với anh." },
-        { n: 35, q: "What changes has the writer made?", opts: ["He has replaced the whole menu.", "He has added some dishes and online booking.", "He has hired a new chef.", "He has moved the restaurant."], ans: 1, ex: "Thêm vài món, lập website đặt bàn." },
-        { n: 36, q: "What does the writer realise in the final paragraph?", opts: ["He wants to return to the city.", "The restaurant has become important to him too.", "His parents made a mistake.", "He prefers office work."], ans: 1, ex: "Nhà hàng cũng là nơi anh xây dựng cuộc sống." }
+        { n: 31, q: "How did the writer feel about the restaurant as a child?", opts: ["He wanted to work there when he grew up.", "He resented the time it took.", "He enjoyed helping in the kitchen.", "He was proud of it."], ans: 1, ex: "Ghét vì mất hết cuối tuần, hứa không bao giờ làm bếp." },
+        { n: 32, q: "Why did the writer take over the restaurant?", opts: ["He had always planned to.", "His parents wanted to retire.", "His father was no longer able to work as before.", "He was unhappy in his office job."], ans: 2, ex: "Bố bị đau tim, không thể làm 14 giờ/ngày." },
+        { n: 33, q: "What does the example of the onions show?", opts: ["the writer's lack of practical experience", "Marco's mistakes", "how busy the restaurant was", "the restaurant's financial problems"], ans: 0, ex: "Thiếu kinh nghiệm thực tế." },
+        { n: 34, q: "What had the writer expected Marco's attitude to be?", opts: ["helpful", "enthusiastic", "indifferent", "hostile"], ans: 3, ex: "Sợ Marco sẽ bực bội (resent) với anh." },
+        { n: 35, q: "What changes has the writer made?", opts: ["He has replaced the whole menu.", "He has moved the restaurant.", "He has hired a new chef.", "He has added some dishes and online booking."], ans: 3, ex: "Thêm vài món, lập website đặt bàn." },
+        { n: 36, q: "What does the writer realise in the final paragraph?", opts: ["He wants to return to the city.", "He prefers office work.", "The restaurant has become important to him too.", "His parents made a mistake."], ans: 2, ex: "Nhà hàng cũng là nơi anh xây dựng cuộc sống." }
       ]
     },
     {

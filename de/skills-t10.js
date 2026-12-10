@@ -1,4 +1,4 @@
-/* Đề 10 – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
+/* Đề 2 (Luyện đề) – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
 (window.FCE_SKILLS = window.FCE_SKILLS || {}).t10 = {
   listening: {
     parts: [
@@ -7,7 +7,7 @@
         title: "Part 1 – Multiple choice (Câu 1–8)",
         instructions: "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
         questions: [
-          { n: 1, context: "You hear a woman talking about a restaurant.", q: "What was the problem?", opts: ["The food was cold.", "The service was slow.", "The bill was wrong."], ans: 1,
+          { n: 1, context: "You hear a woman talking about a restaurant.", q: "What was the problem?", opts: ["The service was slow.", "The food was cold.", "The bill was wrong."], ans: 0,
             script: [["F", "The food was lovely when it finally came, piping hot, and the price was exactly what the menu said. But we waited fifty minutes for our main course. Fifty minutes! The waiter kept saying 'two more minutes'. We nearly walked out."]],
             ex: "Chờ 50 phút – phục vụ chậm." },
           { n: 2, context: "You hear a man talking about his weekend.", q: "What did he do?", opts: ["He went camping.", "He decorated his flat.", "He visited his parents."], ans: 1,
@@ -16,13 +16,13 @@
           { n: 3, context: "You hear two colleagues talking about a meeting.", q: "What does the woman think?", opts: ["It should be shorter.", "It should be moved to a different day.", "It is unnecessary."], ans: 2,
             script: [["M", "Are you coming to the Monday meeting?"], ["F", "I suppose so, but honestly, what's the point? Everything we discuss could be sent in one email. It doesn't matter how short it is or which day it's on. We just don't need it."]],
             ex: "\"We just don't need it\" – không cần thiết." },
-          { n: 4, context: "You hear a boy talking about a football match.", q: "Why was he disappointed?", opts: ["His team lost.", "He didn't get to play.", "He got injured."], ans: 1,
+          { n: 4, context: "You hear a boy talking about a football match.", q: "Why was he disappointed?", opts: ["His team lost.", "He got injured.", "He didn't get to play."], ans: 2,
             script: [["M", "We won three–nil, which was great, and nobody got hurt. But I sat on the bench the whole game. The coach said he'd put me on in the second half, and he never did. I'd been practising all week for nothing."]],
             ex: "Ngồi dự bị cả trận – không được ra sân." },
-          { n: 5, context: "You hear a woman talking about a book.", q: "What does she say about it?", opts: ["The ending was surprising.", "It was too long.", "The characters were realistic."], ans: 0,
+          { n: 5, context: "You hear a woman talking about a book.", q: "What does she say about it?", opts: ["The ending was surprising.", "The characters were realistic.", "It was too long."], ans: 0,
             script: [["F", "It's quite long, but I didn't mind that, and to be honest, some of the characters were a bit unbelievable. But that ending! I did not see it coming at all. I actually went back and read the last chapter twice."]],
             ex: "\"I did not see it coming at all\" – kết thúc bất ngờ." },
-          { n: 6, context: "You hear a man phoning a garage.", q: "Why is he calling?", opts: ["to ask about the cost of a repair", "to book a service for his car", "to complain about a repair"], ans: 2,
+          { n: 6, context: "You hear a man phoning a garage.", q: "Why is he calling?", opts: ["to ask about the cost of a repair", "to complain about a repair", "to book a service for his car"], ans: 1,
             script: [["M", "Hello, I brought my car in on Tuesday to have the brakes fixed, and I paid the bill. But there's still a terrible noise every time I stop. I'm not happy about this at all. I'd like someone to look at it again today, and I'm not expecting to pay any more."]],
             ex: "Phanh vẫn kêu sau khi sửa – phàn nàn." },
           { n: 7, context: "You hear a girl talking about a school trip.", q: "What did she enjoy most?", opts: ["the bus journey", "the castle", "the beach"], ans: 2,
@@ -108,13 +108,13 @@
           ["M", "Plan your meals before you go shopping. That's it, really. Most food waste at home happens because people buy things they don't need and forget about them at the back of the fridge."]
         ],
         questions: [
-          { n: 24, q: "What made Marco want to reduce food waste?", opts: ["a documentary he watched", "his experience in a hotel kitchen", "advice from a farmer"], ans: 1, ex: "Công việc đầu tiên ở bếp khách sạn lớn, vứt bỏ nhiều đồ ăn." },
-          { n: 25, q: "How does Marco's restaurant plan its menu?", opts: ["It offers the same five dishes every day.", "It is based on what ingredients are available.", "Customers choose dishes in advance."], ans: 1, ex: "Thay đổi thực đơn hằng ngày theo nguyên liệu có sẵn." },
-          { n: 26, q: "According to Marco, how do most customers feel about the limited menu?", opts: ["They are glad not to have to choose from many options.", "They find it disappointing.", "They prefer to order food in advance."], ans: 0, ex: "\"most people find it a relief\"." },
-          { n: 27, q: "What happens to food the restaurant cannot use?", opts: ["It is given to people in need.", "It is used to make compost.", "It is given to a farmer's animals."], ans: 2, ex: "Gửi đến trang trại cho gà ăn." },
-          { n: 28, q: "What does Marco say about the cost of running the restaurant?", opts: ["It costs less than a normal restaurant.", "It is more expensive because of the extra staff.", "It costs about the same."], ans: 0, ex: "Chi phí nguyên liệu ít hơn khoảng 30%." },
-          { n: 29, q: "Why does Marco think big restaurant chains find it hard to change?", opts: ["Their customers do not care about waste.", "They have to offer identical food everywhere.", "They do not have enough space."], ans: 1, ex: "Các chuỗi lớn cần mọi nhà hàng phục vụ giống hệt nhau." },
-          { n: 30, q: "What is Marco's main advice for people at home?", opts: ["Buy smaller fridges.", "Shop every day.", "Plan meals before shopping."], ans: 2, ex: "\"Plan your meals before you go shopping\"." }
+          { n: 24, q: "What made Marco want to reduce food waste?", opts: ["his experience in a hotel kitchen", "advice from a farmer", "a documentary he watched"], ans: 0, ex: "Công việc đầu tiên ở bếp khách sạn lớn, vứt bỏ nhiều đồ ăn." },
+          { n: 25, q: "How does Marco's restaurant plan its menu?", opts: ["It is based on what ingredients are available.", "It offers the same five dishes every day.", "Customers choose dishes in advance."], ans: 0, ex: "Thay đổi thực đơn hằng ngày theo nguyên liệu có sẵn." },
+          { n: 26, q: "According to Marco, how do most customers feel about the limited menu?", opts: ["They prefer to order food in advance.", "They find it disappointing.", "They are glad not to have to choose from many options."], ans: 2, ex: "\"most people find it a relief\"." },
+          { n: 27, q: "What happens to food the restaurant cannot use?", opts: ["It is used to make compost.", "It is given to a farmer's animals.", "It is given to people in need."], ans: 1, ex: "Gửi đến trang trại cho gà ăn." },
+          { n: 28, q: "What does Marco say about the cost of running the restaurant?", opts: ["It costs about the same.", "It is more expensive because of the extra staff.", "It costs less than a normal restaurant."], ans: 2, ex: "Chi phí nguyên liệu ít hơn khoảng 30%." },
+          { n: 29, q: "Why does Marco think big restaurant chains find it hard to change?", opts: ["They do not have enough space.", "They have to offer identical food everywhere.", "Their customers do not care about waste."], ans: 1, ex: "Các chuỗi lớn cần mọi nhà hàng phục vụ giống hệt nhau." },
+          { n: 30, q: "What is Marco's main advice for people at home?", opts: ["Plan meals before shopping.", "Buy smaller fridges.", "Shop every day."], ans: 0, ex: "\"Plan your meals before you go shopping\"." }
         ]
       }
     ]

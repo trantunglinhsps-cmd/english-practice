@@ -19,14 +19,14 @@ Interestingly, a large [[5]] of buyers are young people who grew up with smartph
 
 The revival has [[7]] benefits for small independent record shops, many of which had been struggling to survive. Shop owners say customers enjoy browsing, chatting about music and discovering artists they would never have [[8]] across online.`,
       questions: [
-        { n: 1, opts: ["replaced", "exchanged", "switched", "changed"], ans: 0, ex: "replace sth = thay thế." },
-        { n: 2, opts: ["risen", "raised", "lifted", "grown up"], ans: 0, ex: "sales have risen = doanh số tăng (nội động từ)." },
+        { n: 1, opts: ["switched", "changed", "exchanged", "replaced"], ans: 3, ex: "replace sth = thay thế." },
+        { n: 2, opts: ["grown up", "risen", "raised", "lifted"], ans: 1, ex: "sales have risen = doanh số tăng (nội động từ)." },
         { n: 3, opts: ["attracted", "interested", "keen", "fond"], ans: 0, ex: "be attracted to = bị thu hút bởi. Interested in, keen on, fond of." },
-        { n: 4, opts: ["ownership", "property", "possession", "belonging"], ans: 0, ex: "a sense of ownership = cảm giác sở hữu." },
-        { n: 5, opts: ["proportion", "amount", "quantity", "deal"], ans: 0, ex: "a large proportion of buyers = một tỉ lệ lớn người mua. Amount/quantity/deal dùng với danh từ không đếm được." },
-        { n: 6, opts: ["hang", "fix", "put", "stick"], ans: 0, ex: "hang them on the wall = treo lên tường." },
-        { n: 7, opts: ["brought", "made", "given", "taken"], ans: 0, ex: "bring benefits = mang lại lợi ích." },
-        { n: 8, opts: ["come", "got", "run", "gone"], ans: 0, ex: "come across = tình cờ gặp/phát hiện." }
+        { n: 4, opts: ["property", "possession", "ownership", "belonging"], ans: 2, ex: "a sense of ownership = cảm giác sở hữu." },
+        { n: 5, opts: ["proportion", "deal", "amount", "quantity"], ans: 0, ex: "a large proportion of buyers = một tỉ lệ lớn người mua. Amount/quantity/deal dùng với danh từ không đếm được." },
+        { n: 6, opts: ["fix", "put", "stick", "hang"], ans: 3, ex: "hang them on the wall = treo lên tường." },
+        { n: 7, opts: ["taken", "given", "brought", "made"], ans: 2, ex: "bring benefits = mang lại lợi ích." },
+        { n: 8, opts: ["run", "come", "gone", "got"], ans: 1, ex: "come across = tình cờ gặp/phát hiện." }
       ]
     },
     {
@@ -106,12 +106,12 @@ By the end of the week, I could sail a small boat round the bay on my own. It wa
 
 What I have learned is not really about sailing. It is that fear of looking foolish had stopped me from trying all sorts of things for most of my adult life. I am trying to make up for lost time.`,
       questions: [
-        { n: 31, q: "What does the writer say about his family's attitude to the sea?", opts: ["They loved sailing but could not afford it.", "They thought boats were not for people like them.", "They were frightened of water.", "They lived too far away to visit the coast."], ans: 1, ex: "\"Boats… were for other people – richer, braver people\"." },
-        { n: 32, q: "What does the writer suggest about his decision to learn to sail?", opts: ["It was carefully planned.", "It was made on impulse.", "It was his daughter's idea.", "It was part of a family holiday."], ans: 1, ex: "\"The decision had been made… rather suddenly\"." },
-        { n: 33, q: "Why did Kate say the writer would \"be fine\"?", opts: ["He was not afraid of capsizing.", "He had admitted his real fear openly.", "He was older than the other students.", "He had sailed before."], ans: 1, ex: "Những người gặp khó khăn là những người cố che giấu – anh đã nói thật." },
-        { n: 34, q: "What happened when the writer capsized?", opts: ["He felt humiliated.", "He decided to give up.", "His embarrassment disappeared.", "He was injured."], ans: 2, ex: "\"realised that I was no longer embarrassed\"." },
-        { n: 35, q: "What does the writer say about his boat?", opts: ["It is in perfect condition.", "It needs a lot of work.", "It was a gift from his parents.", "It is too big for him to sail alone."], ans: 1, ex: "\"needs more repairs than I would like to admit\"." },
-        { n: 36, q: "What is the main point of the final paragraph?", opts: ["Sailing is the best hobby for older people.", "Fear of embarrassment had held him back in life.", "He regrets not learning to sail as a child.", "He plans to become a sailing instructor."], ans: 1, ex: "Nỗi sợ trông ngớ ngẩn đã ngăn anh thử nhiều điều." }
+        { n: 31, q: "What does the writer say about his family's attitude to the sea?", opts: ["They loved sailing but could not afford it.", "They were frightened of water.", "They thought boats were not for people like them.", "They lived too far away to visit the coast."], ans: 2, ex: "\"Boats… were for other people – richer, braver people\"." },
+        { n: 32, q: "What does the writer suggest about his decision to learn to sail?", opts: ["It was his daughter's idea.", "It was part of a family holiday.", "It was carefully planned.", "It was made on impulse."], ans: 3, ex: "\"The decision had been made… rather suddenly\"." },
+        { n: 33, q: "Why did Kate say the writer would \"be fine\"?", opts: ["He had admitted his real fear openly.", "He was older than the other students.", "He was not afraid of capsizing.", "He had sailed before."], ans: 0, ex: "Những người gặp khó khăn là những người cố che giấu – anh đã nói thật." },
+        { n: 34, q: "What happened when the writer capsized?", opts: ["He was injured.", "His embarrassment disappeared.", "He decided to give up.", "He felt humiliated."], ans: 1, ex: "\"realised that I was no longer embarrassed\"." },
+        { n: 35, q: "What does the writer say about his boat?", opts: ["It is in perfect condition.", "It was a gift from his parents.", "It is too big for him to sail alone.", "It needs a lot of work."], ans: 3, ex: "\"needs more repairs than I would like to admit\"." },
+        { n: 36, q: "What is the main point of the final paragraph?", opts: ["He plans to become a sailing instructor.", "Sailing is the best hobby for older people.", "Fear of embarrassment had held him back in life.", "He regrets not learning to sail as a child."], ans: 2, ex: "Nỗi sợ trông ngớ ngẩn đã ngăn anh thử nhiều điều." }
       ]
     },
     {

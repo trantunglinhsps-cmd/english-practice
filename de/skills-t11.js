@@ -1,4 +1,4 @@
-/* Đề 11 – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
+/* Đề 3 (Luyện đề) – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
 (window.FCE_SKILLS = window.FCE_SKILLS || {}).t11 = {
   listening: {
     parts: [
@@ -7,28 +7,28 @@
         title: "Part 1 – Multiple choice (Câu 1–8)",
         instructions: "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
         questions: [
-          { n: 1, context: "You hear a man talking about a running race.", q: "Why didn't he finish the race?", opts: ["He was injured.", "He felt ill.", "He got lost."], ans: 2,
+          { n: 1, context: "You hear a man talking about a running race.", q: "Why didn't he finish the race?", opts: ["He was injured.", "He got lost.", "He felt ill."], ans: 1,
             script: [["M", "I was feeling great, legs fine, no problems at all. Then, at about kilometre fifteen, I followed a group of runners down a side road, and it turned out they weren't in the race at all! By the time I found the course again, they'd closed the finish."]],
             ex: "Chạy nhầm đường – lạc." },
-          { n: 2, context: "You hear a woman talking about her flat.", q: "What does she like most about it?", opts: ["the location", "the size", "the view"], ans: 2,
+          { n: 2, context: "You hear a woman talking about her flat.", q: "What does she like most about it?", opts: ["the view", "the location", "the size"], ans: 0,
             script: [["F", "It's tiny, honestly, I can touch both walls of the kitchen at once, and it's a forty-minute bus ride to work. But from the living room I can see right across the river to the hills. I could look at it for hours."]],
             ex: "Nhìn ra sông và đồi – tầm nhìn." },
-          { n: 3, context: "You hear two students talking about a project.", q: "What do they decide to do?", opts: ["ask the teacher for more time", "divide the work between them", "change the topic"], ans: 1,
+          { n: 3, context: "You hear two students talking about a project.", q: "What do they decide to do?", opts: ["change the topic", "ask the teacher for more time", "divide the work between them"], ans: 2,
             script: [["F", "We'll never finish this by Friday if we keep doing everything together."], ["M", "You're right. How about you do the research and I'll write the presentation?"], ["F", "Fine. And we'll meet on Thursday to put it together."], ["M", "Deal. No need to bother the teacher then."]],
             ex: "Chia việc: một người nghiên cứu, một người làm bài trình bày." },
           { n: 4, context: "You hear a man talking about a jacket he bought.", q: "What is the problem with it?", opts: ["It is the wrong size.", "It is not waterproof.", "The zip is broken."], ans: 1,
             script: [["M", "It fits perfectly, and the zip's really strong. But the label says waterproof, and I got completely soaked in the first shower of rain. My shirt underneath was wet through. I'm taking it back this afternoon."]],
             ex: "Nhãn ghi chống nước nhưng bị ướt." },
-          { n: 5, context: "You hear a woman talking about a TV programme.", q: "What is her opinion of it?", opts: ["It is educational.", "It is too long.", "It is badly acted."], ans: 0,
+          { n: 5, context: "You hear a woman talking about a TV programme.", q: "What is her opinion of it?", opts: ["It is too long.", "It is badly acted.", "It is educational."], ans: 2,
             script: [["F", "I only started watching it for the scenery, but I've learned so much – about volcanoes, about how islands form, about animals I'd never heard of. My kids watch it with me now, and they ask questions all week. Each episode's only half an hour, which is perfect."]],
             ex: "Học được nhiều – mang tính giáo dục." },
-          { n: 6, context: "You hear a man talking to a shop assistant.", q: "What does he want to do?", opts: ["exchange a present", "order an item", "get a refund"], ans: 1,
+          { n: 6, context: "You hear a man talking to a shop assistant.", q: "What does he want to do?", opts: ["order an item", "exchange a present", "get a refund"], ans: 0,
             script: [["M", "I saw a blue lamp in your window last week, the one with the glass base, but it's gone now. Is there any chance you could get another one for me? I don't mind waiting a couple of weeks. I'll pay a deposit now if you like."]],
             ex: "Muốn đặt hàng một chiếc đèn." },
-          { n: 7, context: "You hear a woman talking about her grandfather.", q: "What does she admire most about him?", opts: ["his sense of humour", "his patience", "his courage"], ans: 1,
+          { n: 7, context: "You hear a woman talking about her grandfather.", q: "What does she admire most about him?", opts: ["his courage", "his patience", "his sense of humour"], ans: 1,
             script: [["F", "My grandfather can be quite funny, and he's certainly brave – he was a firefighter for thirty years. But what I really admire is how patient he is. He taught me to fish when I was seven, and he never once got annoyed, even when I lost his best fishing rod in the lake."]],
             ex: "\"what I really admire is how patient he is\"." },
-          { n: 8, context: "You hear a man talking about a hotel.", q: "Why did he choose it?", opts: ["It was cheap.", "A friend recommended it.", "It was close to the beach."], ans: 1,
+          { n: 8, context: "You hear a man talking about a hotel.", q: "Why did he choose it?", opts: ["A friend recommended it.", "It was cheap.", "It was close to the beach."], ans: 0,
             script: [["M", "It wasn't cheap, and it's a good twenty-minute walk from the beach. But my friend Ollie stayed there last summer and he wouldn't stop talking about it, so I booked it without even looking at anywhere else. And he was right. The breakfast alone was worth it."]],
             ex: "Bạn giới thiệu nên đặt luôn." }
         ]
@@ -108,12 +108,12 @@
           ["M", "Don't wait until you're an expert. I knew almost nothing when I started. You learn by trying, failing and trying again."]
         ],
         questions: [
-          { n: 24, q: "What gave Jake the idea for the water filter?", opts: ["a news report about a flood", "something he saw on a school trip", "a project his teacher set"], ans: 1, ex: "Chuyến đi thực tế thấy làng bị ô nhiễm nước sau lũ." },
-          { n: 25, q: "What does Jake say is the main advantage of his filter?", opts: ["It removes all bacteria.", "The materials are easy to find.", "It is very small."], ans: 1, ex: "\"all the materials can be found locally\"." },
-          { n: 26, q: "Who helped Jake most while he was developing the filter?", opts: ["his mother", "a university professor", "his chemistry teacher"], ans: 2, ex: "\"What kept me going was my chemistry teacher\"." },
-          { n: 27, q: "How did Jake react when the filter finally worked?", opts: ["He doubted the results.", "He told everyone immediately.", "He started work on a new version."], ans: 0, ex: "Gửi mẫu nước đi kiểm tra ba lần vì không tin." },
-          { n: 28, q: "What does Jake's charity do?", opts: ["It gives filters to families for free.", "It teaches people to make filters.", "It pays for new wells."], ans: 1, ex: "Đào tạo người dân tự làm bộ lọc." },
-          { n: 29, q: "What has Jake found most challenging recently?", opts: ["finding enough money", "managing his time", "working with other people"], ans: 1, ex: "Cân bằng việc học đại học và từ thiện." },
+          { n: 24, q: "What gave Jake the idea for the water filter?", opts: ["a news report about a flood", "a project his teacher set", "something he saw on a school trip"], ans: 2, ex: "Chuyến đi thực tế thấy làng bị ô nhiễm nước sau lũ." },
+          { n: 25, q: "What does Jake say is the main advantage of his filter?", opts: ["The materials are easy to find.", "It is very small.", "It removes all bacteria."], ans: 0, ex: "\"all the materials can be found locally\"." },
+          { n: 26, q: "Who helped Jake most while he was developing the filter?", opts: ["a university professor", "his mother", "his chemistry teacher"], ans: 2, ex: "\"What kept me going was my chemistry teacher\"." },
+          { n: 27, q: "How did Jake react when the filter finally worked?", opts: ["He started work on a new version.", "He doubted the results.", "He told everyone immediately."], ans: 1, ex: "Gửi mẫu nước đi kiểm tra ba lần vì không tin." },
+          { n: 28, q: "What does Jake's charity do?", opts: ["It pays for new wells.", "It teaches people to make filters.", "It gives filters to families for free."], ans: 1, ex: "Đào tạo người dân tự làm bộ lọc." },
+          { n: 29, q: "What has Jake found most challenging recently?", opts: ["managing his time", "working with other people", "finding enough money"], ans: 0, ex: "Cân bằng việc học đại học và từ thiện." },
           { n: 30, q: "What is Jake's advice to young people?", opts: ["Learn as much as possible before starting.", "Find a good teacher.", "Start before you feel ready."], ans: 2, ex: "\"Don't wait until you're an expert\"." }
         ]
       }

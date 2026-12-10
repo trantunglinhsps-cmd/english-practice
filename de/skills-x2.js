@@ -7,28 +7,28 @@
         title: "Part 1 – Multiple choice (Câu 1–8)",
         instructions: "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
         questions: [
-          { n: 1, context: "You hear a man talking about a record shop.", q: "Why does he go there?", opts: ["The prices are low.", "The owner gives good advice.", "It is near his office."], ans: 1,
+          { n: 1, context: "You hear a man talking about a record shop.", q: "Why does he go there?", opts: ["The owner gives good advice.", "The prices are low.", "It is near his office."], ans: 0,
             script: [["M", "It's not cheap, and it's actually quite a long way from where I work. But the owner knows everything about music. I tell him what I've been listening to, and he always finds me something new that I end up loving."]],
             ex: "Chủ cửa hàng tư vấn rất hay." },
-          { n: 2, context: "You hear a woman talking about her garden.", q: "What problem does she have?", opts: ["Animals eat her plants.", "There is not enough sun.", "The soil is too dry."], ans: 0,
+          { n: 2, context: "You hear a woman talking about her garden.", q: "What problem does she have?", opts: ["The soil is too dry.", "There is not enough sun.", "Animals eat her plants."], ans: 2,
             script: [["F", "The garden gets sun all day and I water it every evening, so everything should grow beautifully. But the rabbits get in under the fence and eat every lettuce I plant. I've tried everything to keep them out."]],
             ex: "Thỏ ăn rau." },
-          { n: 3, context: "You hear two colleagues talking about a training course.", q: "What does the woman think of it?", opts: ["It was too basic.", "It was very useful.", "It was badly organised."], ans: 0,
+          { n: 3, context: "You hear two colleagues talking about a training course.", q: "What does the woman think of it?", opts: ["It was badly organised.", "It was too basic.", "It was very useful."], ans: 1,
             script: [["M", "How was the computer course?"], ["F", "Well, it was well run, I'll give them that. But they spent the whole morning explaining how to send an email! I've been doing that for twenty years. I didn't learn a thing."]],
             ex: "Quá cơ bản – không học được gì." },
-          { n: 4, context: "You hear a man talking about a holiday.", q: "What did he enjoy most?", opts: ["the scenery", "the local people", "the food"], ans: 1,
+          { n: 4, context: "You hear a man talking about a holiday.", q: "What did he enjoy most?", opts: ["the food", "the local people", "the scenery"], ans: 1,
             script: [["M", "The mountains were beautiful, and the food was fine, nothing special. But the people were amazing. A family we met on the bus invited us to their home for dinner, and we ended up staying with them for three days."]],
             ex: "Người dân địa phương." },
-          { n: 5, context: "You hear a woman talking about a book club.", q: "Why did she join it?", opts: ["to read more", "to make friends", "because her friend asked her to"], ans: 1,
+          { n: 5, context: "You hear a woman talking about a book club.", q: "Why did she join it?", opts: ["to make friends", "because her friend asked her to", "to read more"], ans: 0,
             script: [["F", "I read loads anyway, so that wasn't the reason, and nobody invited me. But I'd just moved to the area and didn't know a soul. A book club seemed like a good way to meet people. And it worked – we go out together every week now."]],
             ex: "Vừa chuyển đến, muốn kết bạn." },
-          { n: 6, context: "You hear a man talking on the phone to a shop.", q: "What does he want?", opts: ["a refund", "information about delivery", "a different colour"], ans: 1,
+          { n: 6, context: "You hear a man talking on the phone to a shop.", q: "What does he want?", opts: ["a different colour", "a refund", "information about delivery"], ans: 2,
             script: [["M", "Hello, I ordered a sofa from you two weeks ago, order number four five six two. The website said delivery within ten days, but I haven't heard anything. Could you tell me when it's likely to arrive? I need to arrange to be at home."]],
             ex: "Hỏi về thời gian giao hàng." },
-          { n: 7, context: "You hear a girl talking about her school.", q: "What does she want to change?", opts: ["the lunch break", "the uniform", "the starting time"], ans: 2,
+          { n: 7, context: "You hear a girl talking about her school.", q: "What does she want to change?", opts: ["the uniform", "the lunch break", "the starting time"], ans: 2,
             script: [["F", "I don't mind the uniform, and lunch is long enough. But school starts at ten to eight, which means I have to get up at six thirty. Teenagers need more sleep! If it started at nine, everyone would learn much better."]],
             ex: "Muốn giờ vào học muộn hơn." },
-          { n: 8, context: "You hear a man talking about a concert.", q: "How did he feel afterwards?", opts: ["inspired", "exhausted", "disappointed"], ans: 0,
+          { n: 8, context: "You hear a man talking about a concert.", q: "How did he feel afterwards?", opts: ["disappointed", "inspired", "exhausted"], ans: 1,
             script: [["M", "Watching that guitarist was incredible. I went home and got my old guitar out of the cupboard for the first time in years. I practised until midnight. I've booked lessons for next week."]],
             ex: "Về nhà lấy đàn ra tập – được truyền cảm hứng." }
         ]
@@ -108,13 +108,13 @@
           ["M", "Learn basic woodwork first. Too many people want to start with the beautiful parts, but it's the boring basics that make a good instrument."]
         ],
         questions: [
-          { n: 24, q: "How did Ryan become interested in making guitars?", opts: ["He did a course in instrument making.", "He tried to repair a damaged guitar.", "A musician asked him to make one."], ans: 1, ex: "Đàn yêu thích bị nứt, tự sửa." },
+          { n: 24, q: "How did Ryan become interested in making guitars?", opts: ["He tried to repair a damaged guitar.", "A musician asked him to make one.", "He did a course in instrument making."], ans: 0, ex: "Đàn yêu thích bị nứt, tự sửa." },
           { n: 25, q: "Why does making a guitar take so long?", opts: ["Much of the time is spent waiting.", "Ryan works alone.", "The wood is difficult to find."], ans: 0, ex: "\"A lot of that is waiting\"." },
-          { n: 26, q: "Why does Ryan tap the wood?", opts: ["to check it is dry", "to find out how it will sound", "to test how strong it is"], ans: 1, ex: "Nghe tiếng vang để biết đàn sẽ có âm thanh thế nào." },
-          { n: 27, q: "Why does Ryan meet his customers first?", opts: ["to agree on the price", "to learn about their playing style", "to show them his workshop"], ans: 1, ex: "\"I want to understand how they play\"." },
+          { n: 26, q: "Why does Ryan tap the wood?", opts: ["to test how strong it is", "to find out how it will sound", "to check it is dry"], ans: 1, ex: "Nghe tiếng vang để biết đàn sẽ có âm thanh thế nào." },
+          { n: 27, q: "Why does Ryan meet his customers first?", opts: ["to show them his workshop", "to agree on the price", "to learn about their playing style"], ans: 2, ex: "\"I want to understand how they play\"." },
           { n: 28, q: "What does Ryan say about the price of his guitars?", opts: ["Most people accept it once he explains.", "He is planning to lower it.", "Customers often complain about it."], ans: 0, ex: "\"most people accept it\"." },
-          { n: 29, q: "How did Ryan feel at the concert?", opts: ["proud but embarrassed", "nervous", "disappointed"], ans: 0, ex: "\"I was so embarrassed, but very proud\"." },
-          { n: 30, q: "What is Ryan's advice to people who want to make guitars?", opts: ["Start with the most beautiful parts.", "Learn the basic skills first.", "Buy the best tools available."], ans: 1, ex: "Học nghề mộc cơ bản trước." }
+          { n: 29, q: "How did Ryan feel at the concert?", opts: ["nervous", "proud but embarrassed", "disappointed"], ans: 1, ex: "\"I was so embarrassed, but very proud\"." },
+          { n: 30, q: "What is Ryan's advice to people who want to make guitars?", opts: ["Start with the most beautiful parts.", "Buy the best tools available.", "Learn the basic skills first."], ans: 2, ex: "Học nghề mộc cơ bản trước." }
         ]
       }
     ]

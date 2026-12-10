@@ -1,4 +1,4 @@
-/* Đề 15 – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
+/* Đề 7 (Luyện đề) – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
 (window.FCE_SKILLS = window.FCE_SKILLS || {}).t15 = {
   listening: {
     parts: [
@@ -7,28 +7,28 @@
         title: "Part 1 – Multiple choice (Câu 1–8)",
         instructions: "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
         questions: [
-          { n: 1, context: "You hear a man talking about a university course.", q: "Why did he choose it?", opts: ["It was close to home.", "It had a good reputation.", "It included a year abroad."], ans: 2,
+          { n: 1, context: "You hear a man talking about a university course.", q: "Why did he choose it?", opts: ["It included a year abroad.", "It had a good reputation.", "It was close to home."], ans: 0,
             script: [["M", "Honestly, it's not the most famous university, and it's six hours from my parents' house. But the course includes a whole year studying in Spain, and that's what I really wanted. None of the others offered that."]],
             ex: "Có một năm học ở Tây Ban Nha." },
-          { n: 2, context: "You hear a woman talking about a painting she bought.", q: "Where did she buy it?", opts: ["at a market", "in a gallery", "online"], ans: 0,
+          { n: 2, context: "You hear a woman talking about a painting she bought.", q: "Where did she buy it?", opts: ["in a gallery", "online", "at a market"], ans: 2,
             script: [["F", "I'd been looking in galleries for months, but everything was so expensive. Then one Sunday, I was wandering round the flea market and there it was, leaning against a box of old books. I paid twenty pounds for it. It's my favourite thing in the flat."]],
             ex: "Mua ở chợ trời." },
-          { n: 3, context: "You hear two friends talking about a present.", q: "What do they decide to buy?", opts: ["a book", "concert tickets", "a plant"], ans: 1,
+          { n: 3, context: "You hear two friends talking about a present.", q: "What do they decide to buy?", opts: ["a plant", "concert tickets", "a book"], ans: 1,
             script: [["F", "What about a book for Sam?"], ["M", "He's got hundreds. And he'd only kill a plant."], ["F", "True! Oh, his favourite band's playing next month."], ["M", "Perfect. Let's get him two tickets so he can take someone."]],
             ex: "Mua vé xem ca nhạc." },
-          { n: 4, context: "You hear a woman talking about her colleague.", q: "What annoys her about him?", opts: ["He talks too loudly.", "He is always late.", "He takes credit for her work."], ans: 2,
+          { n: 4, context: "You hear a woman talking about her colleague.", q: "What annoys her about him?", opts: ["He talks too loudly.", "He takes credit for her work.", "He is always late."], ans: 1,
             script: [["F", "He's loud, but I can live with that, and he's never late. What I can't stand is that in meetings he presents my ideas as if they were his. Last week, the boss praised him for a report I wrote. I'm going to have to say something."]],
             ex: "Nhận công việc của cô là của mình." },
-          { n: 5, context: "You hear a man talking about a museum visit.", q: "What did he think of it?", opts: ["It was too crowded.", "It was better than he expected.", "It was too expensive."], ans: 1,
+          { n: 5, context: "You hear a man talking about a museum visit.", q: "What did he think of it?", opts: ["It was better than he expected.", "It was too crowded.", "It was too expensive."], ans: 0,
             script: [["M", "I only went because it was raining and my kids were bored. I was expecting a few dusty old pots. But the dinosaur room was incredible, and there was a planetarium too. We stayed four hours. It's free as well, which is amazing."]],
             ex: "Hay hơn mong đợi." },
-          { n: 6, context: "You hear a woman phoning a doctor's surgery.", q: "Why is she calling?", opts: ["to cancel an appointment", "to ask for test results", "to make an appointment"], ans: 0,
+          { n: 6, context: "You hear a woman phoning a doctor's surgery.", q: "Why is she calling?", opts: ["to make an appointment", "to ask for test results", "to cancel an appointment"], ans: 2,
             script: [["F", "Hello, I've got an appointment with Doctor Green at half past three this afternoon. My name's Laura Hill. I'm afraid I can't make it – I've been called into work. I'll ring again tomorrow to book another time. Sorry for the short notice."]],
             ex: "Huỷ lịch hẹn." },
           { n: 7, context: "You hear a boy talking about learning the piano.", q: "How does he feel about it now?", opts: ["bored", "enthusiastic", "worried"], ans: 1,
             script: [["M", "When my parents first made me have lessons, I hated it. I used to hide when my teacher arrived. But then I learned to play songs I actually like, from films and games, and now I practise every day without anyone asking. I want to start a band."]],
             ex: "Giờ rất hào hứng, luyện mỗi ngày." },
-          { n: 8, context: "You hear a woman talking about a hotel room.", q: "What was wrong with it?", opts: ["It was dirty.", "It was noisy.", "It was too small."], ans: 1,
+          { n: 8, context: "You hear a woman talking about a hotel room.", q: "What was wrong with it?", opts: ["It was noisy.", "It was dirty.", "It was too small."], ans: 0,
             script: [["F", "The room was spotless, and bigger than I'd expected. But it was right above the hotel's nightclub. The music didn't stop until four in the morning. I asked to change rooms, but they were fully booked."]],
             ex: "Ồn – ngay trên hộp đêm." }
         ]
@@ -108,12 +108,12 @@
           ["F", "Step back a little. Let children work things out for themselves. Don't rush to help the moment they get stuck. They'll surprise you."]
         ],
         questions: [
-          { n: 24, q: "Why did Helen start designing playgrounds?", opts: ["She was asked to by her local council.", "She was disappointed by the playgrounds she visited.", "She lost her job as an architect."], ans: 1, ex: "Phần lớn sân chơi rất nhàm chán." },
-          { n: 25, q: "According to Helen, what is most important in a playground?", opts: ["that it is completely safe", "that it gives children some challenge", "that it is suitable for all ages"], ans: 1, ex: "Cho trẻ chấp nhận rủi ro nhỏ." },
-          { n: 26, q: "What does the research show about challenging playgrounds?", opts: ["Children have more accidents in them.", "Children become more careful in them.", "Parents prefer them."], ans: 1, ex: "Trẻ cẩn thận hơn vì hiểu rủi ro." },
-          { n: 27, q: "How does Helen involve children in her designs?", opts: ["She asks them for ideas before starting.", "She lets them test the finished playground.", "She asks them to vote on her designs."], ans: 0, ex: "Đến trường hỏi ý kiến trẻ trước khi vẽ." },
-          { n: 28, q: "Why does Helen prefer natural materials?", opts: ["They are cheaper.", "They last longer.", "They are more pleasant and environmentally friendly."], ans: 2, ex: "Cảm giác và trông đẹp hơn, tốt cho môi trường hơn nhựa." },
-          { n: 29, q: "What made the hospital playground special for Helen?", opts: ["It won an award.", "It brought happiness to sick children.", "It was her biggest project."], ans: 1, ex: "Thấy trẻ bệnh nặng cười trên xích đu." },
+          { n: 24, q: "Why did Helen start designing playgrounds?", opts: ["She was asked to by her local council.", "She lost her job as an architect.", "She was disappointed by the playgrounds she visited."], ans: 2, ex: "Phần lớn sân chơi rất nhàm chán." },
+          { n: 25, q: "According to Helen, what is most important in a playground?", opts: ["that it is suitable for all ages", "that it gives children some challenge", "that it is completely safe"], ans: 1, ex: "Cho trẻ chấp nhận rủi ro nhỏ." },
+          { n: 26, q: "What does the research show about challenging playgrounds?", opts: ["Parents prefer them.", "Children have more accidents in them.", "Children become more careful in them."], ans: 2, ex: "Trẻ cẩn thận hơn vì hiểu rủi ro." },
+          { n: 27, q: "How does Helen involve children in her designs?", opts: ["She asks them for ideas before starting.", "She asks them to vote on her designs.", "She lets them test the finished playground."], ans: 0, ex: "Đến trường hỏi ý kiến trẻ trước khi vẽ." },
+          { n: 28, q: "Why does Helen prefer natural materials?", opts: ["They last longer.", "They are cheaper.", "They are more pleasant and environmentally friendly."], ans: 2, ex: "Cảm giác và trông đẹp hơn, tốt cho môi trường hơn nhựa." },
+          { n: 29, q: "What made the hospital playground special for Helen?", opts: ["It was her biggest project.", "It brought happiness to sick children.", "It won an award."], ans: 1, ex: "Thấy trẻ bệnh nặng cười trên xích đu." },
           { n: 30, q: "What is Helen's advice to parents?", opts: ["Give children more independence.", "Visit playgrounds more often.", "Teach children about safety."], ans: 0, ex: "Lùi lại, để trẻ tự giải quyết." }
         ]
       }

@@ -10,25 +10,25 @@
           { n: 1, context: "You hear a woman talking about her new flat.", q: "What is she unhappy about?", opts: ["the size", "the noise", "the rent"], ans: 1,
             script: [["F", "It's small, but I don't need much space, and the rent's very reasonable for the area. The problem is the bar downstairs. Every Friday and Saturday, the music goes on until three in the morning. I'm exhausted."]],
             ex: "Quán bar ồn đến 3 giờ sáng." },
-          { n: 2, context: "You hear a man talking about a robot vacuum cleaner.", q: "What does he say about it?", opts: ["It saves him time.", "It often gets stuck.", "It was too expensive."], ans: 1,
+          { n: 2, context: "You hear a man talking about a robot vacuum cleaner.", q: "What does he say about it?", opts: ["It was too expensive.", "It saves him time.", "It often gets stuck."], ans: 2,
             script: [["M", "It was on special offer, so it didn't cost much. And in theory it cleans while I'm at work. But I come home and find it trapped under the sofa or tangled in a cable. Half the floor's still dirty."]],
             ex: "Thường bị kẹt dưới ghế, vướng dây." },
-          { n: 3, context: "You hear two friends talking about a party.", q: "What does the man regret?", opts: ["arriving late", "not bringing a present", "leaving early"], ans: 2,
+          { n: 3, context: "You hear two friends talking about a party.", q: "What does the man regret?", opts: ["leaving early", "not bringing a present", "arriving late"], ans: 0,
             script: [["F", "You missed the best part! They had a band at midnight."], ["M", "No! I left at eleven because I was tired. I got there on time and everything. I wish I'd stayed."]],
             ex: "Về sớm – lỡ phần hay nhất." },
-          { n: 4, context: "You hear a woman talking about her job as a nurse.", q: "What does she find most difficult?", opts: ["working at night", "dealing with relatives", "the amount of paperwork"], ans: 0,
+          { n: 4, context: "You hear a woman talking about her job as a nurse.", q: "What does she find most difficult?", opts: ["the amount of paperwork", "dealing with relatives", "working at night"], ans: 2,
             script: [["F", "Families can be upset, but I understand that, and the forms don't bother me too much. What I've never got used to is night shifts. My body just doesn't want to be awake at four in the morning."]],
             ex: "Ca đêm." },
-          { n: 5, context: "You hear a man talking about a farm holiday.", q: "What surprised him?", opts: ["how hard the work was", "how comfortable the room was", "how friendly the animals were"], ans: 0,
+          { n: 5, context: "You hear a man talking about a farm holiday.", q: "What surprised him?", opts: ["how friendly the animals were", "how hard the work was", "how comfortable the room was"], ans: 1,
             script: [["M", "I thought it would be a relaxing break – feeding a few chickens, that kind of thing. But we were up at six every day, carrying hay and cleaning out the stables. I needed a holiday afterwards to recover!"]],
             ex: "Công việc vất vả hơn tưởng." },
-          { n: 6, context: "You hear a girl talking to her friend.", q: "What is she doing?", opts: ["apologising", "making a suggestion", "asking for advice"], ans: 1,
+          { n: 6, context: "You hear a girl talking to her friend.", q: "What is she doing?", opts: ["making a suggestion", "apologising", "asking for advice"], ans: 0,
             script: [["F", "The cinema's going to be packed tonight. Why don't we go to the early show tomorrow instead? It's cheaper, and we could have lunch first at that new place by the river."]],
             ex: "\"Why don't we…?\" – đưa ra gợi ý." },
-          { n: 7, context: "You hear a man talking about a smile.", q: "What point is he making?", opts: ["Smiling can improve your mood.", "People smile less than they used to.", "It is easy to see when a smile is false."], ans: 0,
+          { n: 7, context: "You hear a man talking about a smile.", q: "What point is he making?", opts: ["People smile less than they used to.", "It is easy to see when a smile is false.", "Smiling can improve your mood."], ans: 2,
             script: [["M", "I was having a terrible day, and a colleague told me to just smile for a minute, even if I didn't feel like it. I thought it was silly, but it actually worked. I felt calmer and more cheerful almost immediately."]],
             ex: "Mỉm cười giúp tâm trạng tốt hơn." },
-          { n: 8, context: "You hear a woman talking about a bus journey.", q: "Why was she late?", opts: ["The bus broke down.", "She got on the wrong bus.", "There was heavy traffic."], ans: 1,
+          { n: 8, context: "You hear a woman talking about a bus journey.", q: "Why was she late?", opts: ["She got on the wrong bus.", "The bus broke down.", "There was heavy traffic."], ans: 0,
             script: [["F", "The traffic was fine and the bus was on time. But I was reading and didn't look at the number. Twenty minutes later, I realised I was on the other side of town. I had to get a taxi back."]],
             ex: "Lên nhầm xe buýt." }
         ]
@@ -109,12 +109,12 @@
         ],
         questions: [
           { n: 24, q: "Why did Daniel start the classes?", opts: ["He needed staff for his restaurant.", "Many young people lacked basic cooking skills.", "He wanted to become a teacher."], ans: 1, ex: "Nhiều người trẻ chưa từng nấu bữa nào." },
-          { n: 25, q: "What does Daniel teach first?", opts: ["how to plan a menu", "how to use a knife safely", "how to make soup"], ans: 1, ex: "\"How to use a knife safely\"." },
-          { n: 26, q: "Why do most teenagers continue coming to the classes?", opts: ["Their parents make them.", "They find it rewarding.", "They want to become chefs."], ans: 1, ex: "\"something very satisfying\"." },
+          { n: 25, q: "What does Daniel teach first?", opts: ["how to use a knife safely", "how to plan a menu", "how to make soup"], ans: 0, ex: "\"How to use a knife safely\"." },
+          { n: 26, q: "Why do most teenagers continue coming to the classes?", opts: ["They want to become chefs.", "Their parents make them.", "They find it rewarding."], ans: 2, ex: "\"something very satisfying\"." },
           { n: 27, q: "What is Daniel's rule about food?", opts: ["Students must finish everything.", "Students must taste everything.", "Students can choose what to cook."], ans: 1, ex: "\"you have to taste it\"." },
-          { n: 28, q: "What does Daniel say about the effect of the classes?", opts: ["Small changes are as valuable as big ones.", "Most students become chefs.", "The classes have had little effect."], ans: 0, ex: "\"That's just as important\"." },
+          { n: 28, q: "What does Daniel say about the effect of the classes?", opts: ["Most students become chefs.", "The classes have had little effect.", "Small changes are as valuable as big ones."], ans: 2, ex: "\"That's just as important\"." },
           { n: 29, q: "Who pays for the ingredients?", opts: ["a local supermarket", "Daniel's restaurant", "the students' families"], ans: 1, ex: "\"My restaurant pays for the ingredients\"." },
-          { n: 30, q: "What does Daniel advise parents to do?", opts: ["cook with their children", "send them to cooking classes", "buy fewer ready meals"], ans: 0, ex: "Cho con vào bếp, nấu cùng con." }
+          { n: 30, q: "What does Daniel advise parents to do?", opts: ["cook with their children", "buy fewer ready meals", "send them to cooking classes"], ans: 0, ex: "Cho con vào bếp, nấu cùng con." }
         ]
       }
     ]

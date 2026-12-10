@@ -1,4 +1,4 @@
-/* Đề 9 – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
+/* Đề 1 (Luyện đề) – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
 (window.FCE_SKILLS = window.FCE_SKILLS || {}).t9 = {
   listening: {
     parts: [
@@ -7,19 +7,19 @@
         title: "Part 1 – Multiple choice (Câu 1–8)",
         instructions: "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
         questions: [
-          { n: 1, context: "You hear a man talking about a café he often visits.", q: "Why does he go there?", opts: ["The coffee is cheap.", "It is quiet enough to work.", "His friends meet there."], ans: 1,
+          { n: 1, context: "You hear a man talking about a café he often visits.", q: "Why does he go there?", opts: ["His friends meet there.", "It is quiet enough to work.", "The coffee is cheap."], ans: 1,
             script: [["M", "It's not the cheapest place in town, far from it, and none of my friends would be seen dead in there. But there's no music, the tables are big, and nobody minds if you sit for three hours with one cup. I've written most of my thesis at the table by the window."]],
             ex: "Không có nhạc, bàn rộng – yên tĩnh để làm việc." },
-          { n: 2, context: "You hear a woman talking about learning to drive.", q: "What did she find most difficult?", opts: ["parking", "driving at night", "driving on the motorway"], ans: 0,
+          { n: 2, context: "You hear a woman talking about learning to drive.", q: "What did she find most difficult?", opts: ["driving at night", "driving on the motorway", "parking"], ans: 2,
             script: [["F", "Everyone warned me about motorways, but I actually enjoyed them, and night driving was fine once I got used to the lights. What nearly made me give up was parking. I failed my first test because I hit the kerb three times trying to get into one space."]],
             ex: "Đậu xe khiến cô suýt bỏ cuộc." },
-          { n: 3, context: "You hear two friends talking about a concert.", q: "What do they agree about?", opts: ["The tickets were too expensive.", "The band played too long.", "The sound quality was poor."], ans: 2,
+          { n: 3, context: "You hear two friends talking about a concert.", q: "What do they agree about?", opts: ["The sound quality was poor.", "The band played too long.", "The tickets were too expensive."], ans: 0,
             script: [["M", "Well, I thought it was worth every penny."], ["F", "Me too, and I could've listened for another hour. But you couldn't hear the singer at all."], ["M", "No, that was terrible. The guitars drowned everything out."], ["F", "Such a shame, because the songs were great."]],
             ex: "Cả hai đồng ý không nghe được ca sĩ – âm thanh kém." },
-          { n: 4, context: "You hear a teacher talking to her class.", q: "What is she doing?", opts: ["changing the date of a test", "explaining a homework task", "giving back some essays"], ans: 1,
+          { n: 4, context: "You hear a teacher talking to her class.", q: "What is she doing?", opts: ["giving back some essays", "changing the date of a test", "explaining a homework task"], ans: 2,
             script: [["F", "Right, before you go. For Thursday, I'd like you to find a newspaper article about the environment, any article, and write a short summary, about a hundred words. Then underline five words you didn't know. And no, the test is still next Monday, nothing's changed there."]],
             ex: "Giao bài tập về nhà cho thứ Năm." },
-          { n: 5, context: "You hear a man talking about a new phone.", q: "What does he say about it?", opts: ["It was a present.", "It is difficult to use.", "He regrets buying it."], ans: 2,
+          { n: 5, context: "You hear a man talking about a new phone.", q: "What does he say about it?", opts: ["He regrets buying it.", "It is difficult to use.", "It was a present."], ans: 0,
             script: [["M", "I saved up for months for this. It takes amazing photos, I'll give it that, and it's easy enough to use. But honestly, my old phone did everything I needed. I've spent a fortune on something I didn't need. I should've just got the battery replaced."]],
             ex: "\"I should've just got the battery replaced\" – hối tiếc." },
           { n: 6, context: "You hear a woman leaving a message for a friend.", q: "Why is she calling?", opts: ["to cancel a meeting", "to change the place of a meeting", "to ask for directions"], ans: 1,
@@ -28,7 +28,7 @@
           { n: 7, context: "You hear a man talking about his first day at a new school.", q: "How did he feel?", opts: ["lonely", "excited", "embarrassed"], ans: 2,
             script: [["M", "Everyone was really friendly, actually, so it wasn't lonely at all. But I walked into the wrong classroom and sat down, and it was only when the teacher started speaking French that I realised. The whole class laughed. My face was bright red for the rest of the morning."]],
             ex: "Vào nhầm lớp, cả lớp cười, mặt đỏ bừng – xấu hổ." },
-          { n: 8, context: "You hear a woman talking about a museum.", q: "What did she enjoy most?", opts: ["the guided tour", "the interactive displays", "the café"], ans: 1,
+          { n: 8, context: "You hear a woman talking about a museum.", q: "What did she enjoy most?", opts: ["the interactive displays", "the café", "the guided tour"], ans: 0,
             script: [["F", "The guide knew a lot, but he spoke so quietly I missed half of it. And the café was overpriced. But the rooms where you could actually touch things and try experiments, like making electricity on a bicycle, were brilliant. I spent two hours in there."]],
             ex: "Phòng trưng bày tương tác – thích nhất." }
         ]
@@ -108,13 +108,13 @@
           ["F", "Start with what's around you. You don't need to travel to Africa. Learn everything about the birds in your garden first. Knowing an animal's habits is far more important than having an expensive camera."]
         ],
         questions: [
-          { n: 24, q: "How did Nina start her career as a photographer?", opts: ["She studied photography at university.", "A picture she took by chance won a prize.", "Her tutor offered her a job."], ans: 1, ex: "Chụp được con cáo tình cờ, bức ảnh thắng cuộc thi." },
-          { n: 25, q: "What does Nina find most difficult about her job?", opts: ["the dangerous conditions", "the long periods of waiting", "the cold weather"], ans: 1, ex: "\"really it's patience\" – chờ đợi lâu." },
-          { n: 26, q: "Why does Nina photograph animals in cities?", opts: ["to make people aware of wildlife near them", "because it is cheaper than travelling", "because city animals are easier to find"], ans: 0, ex: "Cho mọi người thấy động vật sống ngay cạnh mình để họ muốn bảo vệ." },
-          { n: 27, q: "What does Nina say is the main benefit of modern cameras?", opts: ["They are lighter to carry.", "They are cheaper than before.", "They can take pictures in the dark without a flash."], ans: 2, ex: "Chụp trong ánh sáng yếu, không cần đèn flash." },
-          { n: 28, q: "What does Nina do if an animal reacts to her?", opts: ["She stays very still.", "She goes away.", "She changes her position."], ans: 1, ex: "\"if an animal changes its behaviour because of me, I leave\"." },
-          { n: 29, q: "What does Nina say about her favourite photograph?", opts: ["It is her most famous picture.", "It is technically perfect.", "It gives her pleasure to look at."], ans: 2, ex: "\"it makes me smile every time I see it\"." },
-          { n: 30, q: "What advice does Nina give to young photographers?", opts: ["Buy the best camera they can afford.", "Get to know the animals in their local area.", "Travel to places with exotic wildlife."], ans: 1, ex: "Bắt đầu với chim chóc trong vườn nhà, hiểu tập tính động vật." }
+          { n: 24, q: "How did Nina start her career as a photographer?", opts: ["Her tutor offered her a job.", "A picture she took by chance won a prize.", "She studied photography at university."], ans: 1, ex: "Chụp được con cáo tình cờ, bức ảnh thắng cuộc thi." },
+          { n: 25, q: "What does Nina find most difficult about her job?", opts: ["the cold weather", "the dangerous conditions", "the long periods of waiting"], ans: 2, ex: "\"really it's patience\" – chờ đợi lâu." },
+          { n: 26, q: "Why does Nina photograph animals in cities?", opts: ["to make people aware of wildlife near them", "because city animals are easier to find", "because it is cheaper than travelling"], ans: 0, ex: "Cho mọi người thấy động vật sống ngay cạnh mình để họ muốn bảo vệ." },
+          { n: 27, q: "What does Nina say is the main benefit of modern cameras?", opts: ["They are lighter to carry.", "They can take pictures in the dark without a flash.", "They are cheaper than before."], ans: 1, ex: "Chụp trong ánh sáng yếu, không cần đèn flash." },
+          { n: 28, q: "What does Nina do if an animal reacts to her?", opts: ["She stays very still.", "She changes her position.", "She goes away."], ans: 2, ex: "\"if an animal changes its behaviour because of me, I leave\"." },
+          { n: 29, q: "What does Nina say about her favourite photograph?", opts: ["It is technically perfect.", "It gives her pleasure to look at.", "It is her most famous picture."], ans: 1, ex: "\"it makes me smile every time I see it\"." },
+          { n: 30, q: "What advice does Nina give to young photographers?", opts: ["Get to know the animals in their local area.", "Buy the best camera they can afford.", "Travel to places with exotic wildlife."], ans: 0, ex: "Bắt đầu với chim chóc trong vườn nhà, hiểu tập tính động vật." }
         ]
       }
     ]

@@ -1,8 +1,8 @@
-/* Đề 12 – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
+/* Đề 4 (Luyện đề) – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
 window.FCE_TESTS.push({
   id: "t12",
-  label: "Đề 12 (Full P1–7)",
-  title: "Đề 12 – Reading & Use of English (Part 1–7)",
+  label: "Đề 4 (Full P1–7)",
+  title: "Đề 4 – Reading & Use of English (Part 1–7)",
   examMinutes: 75,
   parts: [
     {
@@ -18,14 +18,14 @@ Interestingly, the researchers found that good teams also shared a similar patte
 
 The lesson for managers is clear: creating an atmosphere of trust may do more to [[8]] performance than hiring the most talented individuals.`,
       questions: [
-        { n: 1, opts: ["set", "went", "put", "took"], ans: 0, ex: "set out to do sth = bắt tay vào làm gì (có mục đích)." },
+        { n: 1, opts: ["went", "set", "took", "put"], ans: 1, ex: "set out to do sth = bắt tay vào làm gì (có mục đích)." },
         { n: 2, opts: ["made", "built", "formed", "put"], ans: 0, ex: "be made up of = bao gồm." },
-        { n: 3, opts: ["case", "matter", "fact", "point"], ans: 0, ex: "this is not the case = điều đó không đúng." },
-        { n: 4, opts: ["ask", "say", "tell", "speak"], ans: 0, ex: "ask questions = đặt câu hỏi. Say/tell/speak không đi với 'questions'." },
-        { n: 5, opts: ["hidden", "covered", "disguised", "buried"], ans: 0, ex: "problems were hidden = vấn đề bị che giấu." },
-        { n: 6, opts: ["amount", "number", "length", "size"], ans: 0, ex: "the same amount of time = cùng lượng thời gian." },
-        { n: 7, opts: ["picking", "taking", "getting", "catching"], ans: 0, ex: "pick up on sth = nhận ra (điều không được nói rõ)." },
-        { n: 8, opts: ["improve", "advance", "progress", "rise"], ans: 0, ex: "improve performance = cải thiện hiệu suất." }
+        { n: 3, opts: ["matter", "point", "fact", "case"], ans: 3, ex: "this is not the case = điều đó không đúng." },
+        { n: 4, opts: ["tell", "say", "ask", "speak"], ans: 2, ex: "ask questions = đặt câu hỏi. Say/tell/speak không đi với 'questions'." },
+        { n: 5, opts: ["disguised", "buried", "hidden", "covered"], ans: 2, ex: "problems were hidden = vấn đề bị che giấu." },
+        { n: 6, opts: ["amount", "number", "size", "length"], ans: 0, ex: "the same amount of time = cùng lượng thời gian." },
+        { n: 7, opts: ["getting", "picking", "catching", "taking"], ans: 1, ex: "pick up on sth = nhận ra (điều không được nói rõ)." },
+        { n: 8, opts: ["progress", "advance", "rise", "improve"], ans: 3, ex: "improve performance = cải thiện hiệu suất." }
       ]
     },
     {
@@ -103,12 +103,12 @@ Meanwhile, I was applying for jobs and getting nowhere. Nell never lectured me. 
 
 I have my own flat again now, but I still play bridge with Nell every Wednesday. Last month, for the first time, we won the club tournament. She pretended not to care, but I noticed she put the trophy on the shelf where everyone who visits can see it.`,
       questions: [
-        { n: 31, q: "Why did the writer move in with his grandmother?", opts: ["She needed someone to look after her.", "He had no money for his own home.", "His parents asked him to.", "He wanted to get to know her better."], ans: 1, ex: "Mất việc, không trả nổi tiền thuê nhà." },
-        { n: 32, q: "What did the writer discover about Nell in the first week?", opts: ["She was in poor health.", "She led a much more active life than he expected.", "She spent most of her time alone.", "She was worried about money."], ans: 1, ex: "Yoga, câu lạc bộ sách, bài giảng thiên văn, biểu tình – trái hẳn suy nghĩ của anh." },
-        { n: 33, q: "How did the writer and Nell deal with their differences at first?", opts: ["They argued loudly.", "They avoided each other.", "They remained polite despite the tension.", "They asked a relative for advice."], ans: 2, ex: "\"tense conversations, conducted with great politeness on both sides\"." },
-        { n: 34, q: "What does the writer say about Nell's bridge partners?", opts: ["They were patient teachers.", "They taught him about the past.", "They disapproved of him.", "They let him win to encourage him."], ans: 1, ex: "\"I learned more about history from them than from any textbook\"." },
-        { n: 35, q: "How did Nell help the writer find work?", opts: ["She gave him direct advice.", "She quietly showed him possible jobs.", "She contacted employers herself.", "She paid for a training course."], ans: 1, ex: "Để lại mẩu báo quảng cáo việc làm khoanh đỏ, không nói gì." },
-        { n: 36, q: "What does the final paragraph suggest about Nell?", opts: ["She was secretly proud of their win.", "She was disappointed with the trophy.", "She wanted to stop playing bridge.", "She did not like having visitors."], ans: 0, ex: "Giả vờ không quan tâm nhưng đặt cúp ở nơi ai cũng thấy." }
+        { n: 31, q: "Why did the writer move in with his grandmother?", opts: ["He wanted to get to know her better.", "She needed someone to look after her.", "He had no money for his own home.", "His parents asked him to."], ans: 2, ex: "Mất việc, không trả nổi tiền thuê nhà." },
+        { n: 32, q: "What did the writer discover about Nell in the first week?", opts: ["She spent most of her time alone.", "She was in poor health.", "She was worried about money.", "She led a much more active life than he expected."], ans: 3, ex: "Yoga, câu lạc bộ sách, bài giảng thiên văn, biểu tình – trái hẳn suy nghĩ của anh." },
+        { n: 33, q: "How did the writer and Nell deal with their differences at first?", opts: ["They remained polite despite the tension.", "They argued loudly.", "They asked a relative for advice.", "They avoided each other."], ans: 0, ex: "\"tense conversations, conducted with great politeness on both sides\"." },
+        { n: 34, q: "What does the writer say about Nell's bridge partners?", opts: ["They disapproved of him.", "They taught him about the past.", "They let him win to encourage him.", "They were patient teachers."], ans: 1, ex: "\"I learned more about history from them than from any textbook\"." },
+        { n: 35, q: "How did Nell help the writer find work?", opts: ["She contacted employers herself.", "She paid for a training course.", "She quietly showed him possible jobs.", "She gave him direct advice."], ans: 2, ex: "Để lại mẩu báo quảng cáo việc làm khoanh đỏ, không nói gì." },
+        { n: 36, q: "What does the final paragraph suggest about Nell?", opts: ["She did not like having visitors.", "She wanted to stop playing bridge.", "She was disappointed with the trophy.", "She was secretly proud of their win."], ans: 3, ex: "Giả vờ không quan tâm nhưng đặt cúp ở nơi ai cũng thấy." }
       ]
     },
     {

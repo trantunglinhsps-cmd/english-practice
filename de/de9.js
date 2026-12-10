@@ -1,8 +1,8 @@
-/* Đề 9 – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
+/* Đề 1 (Luyện đề) – tự soạn theo định dạng B2 First Reading & Use of English (Part 1–7). */
 window.FCE_TESTS.push({
   id: "t9",
-  label: "Đề 9 (Full P1–7)",
-  title: "Đề 9 – Reading & Use of English (Part 1–7)",
+  label: "Đề 1 (Full P1–7)",
+  title: "Đề 1 – Reading & Use of English (Part 1–7)",
   examMinutes: 75,
   parts: [
     {
@@ -16,14 +16,14 @@ When coffee arrived in Europe, not everyone welcomed it. Some people [[3]] it wi
 
 Today coffee is one of the most widely traded products in the world, and millions of farmers [[6]] on it for their income. Yet many of them earn very little, as prices can [[7]] dramatically from one year to the next. This is one [[8]] why many consumers now choose to buy coffee that guarantees growers a fair price.`,
       questions: [
-        { n: 1, opts: ["spread", "extended", "stretched", "widened"], ans: 0, ex: "spread across = lan rộng khắp. Extend/stretch/widen không dùng cho sự lan truyền." },
-        { n: 2, opts: ["argue", "discuss", "talk", "speak"], ans: 1, ex: "discuss the news (ngoại động từ, không cần giới từ). Talk/speak cần 'about'; argue cần 'about'." },
-        { n: 3, opts: ["regarded", "considered", "thought", "believed"], ans: 0, ex: "regard sth with suspicion = nhìn nhận với sự nghi ngờ." },
-        { n: 4, opts: ["raise", "grow", "enlarge", "lift"], ans: 1, ex: "popularity continued to grow. Raise/lift là ngoại động từ." },
-        { n: 5, opts: ["developed", "changed", "converted", "built"], ans: 0, ex: "develop into = phát triển thành." },
-        { n: 6, opts: ["rely", "believe", "trust", "base"], ans: 0, ex: "rely on sth for sth = phụ thuộc vào. 'Believe in', 'trust' không mang nghĩa phụ thuộc thu nhập; 'base on' cần tân ngữ." },
-        { n: 7, opts: ["vary", "differ", "alter", "move"], ans: 0, ex: "prices vary from one year to the next = giá dao động." },
-        { n: 8, opts: ["cause", "reason", "purpose", "motive"], ans: 1, ex: "This is one reason why… = đây là một lý do." }
+        { n: 1, opts: ["stretched", "spread", "extended", "widened"], ans: 1, ex: "spread across = lan rộng khắp. Extend/stretch/widen không dùng cho sự lan truyền." },
+        { n: 2, opts: ["talk", "speak", "discuss", "argue"], ans: 2, ex: "discuss the news (ngoại động từ, không cần giới từ). Talk/speak cần 'about'; argue cần 'about'." },
+        { n: 3, opts: ["regarded", "believed", "considered", "thought"], ans: 0, ex: "regard sth with suspicion = nhìn nhận với sự nghi ngờ." },
+        { n: 4, opts: ["lift", "enlarge", "raise", "grow"], ans: 3, ex: "popularity continued to grow. Raise/lift là ngoại động từ." },
+        { n: 5, opts: ["converted", "built", "developed", "changed"], ans: 2, ex: "develop into = phát triển thành." },
+        { n: 6, opts: ["rely", "base", "trust", "believe"], ans: 0, ex: "rely on sth for sth = phụ thuộc vào. 'Believe in', 'trust' không mang nghĩa phụ thuộc thu nhập; 'base on' cần tân ngữ." },
+        { n: 7, opts: ["move", "vary", "alter", "differ"], ans: 1, ex: "prices vary from one year to the next = giá dao động." },
+        { n: 8, opts: ["motive", "cause", "purpose", "reason"], ans: 3, ex: "This is one reason why… = đây là một lý do." }
       ]
     },
     {
@@ -97,12 +97,12 @@ Since then, I have learned that a bookshop cannot survive just by selling books.
 
 Three years later, the shop is making a small profit. I earn far less than I did as an accountant, and I work longer hours. But I no longer spend Sunday evenings feeling sick about Monday morning. My bank manager, incidentally, is now one of my best customers. He buys a crime novel every Friday, and he has never once mentioned coffee shops again.`,
       questions: [
-        { n: 31, q: "What was the bank manager's reaction to the writer's plan?", opts: ["He refused to lend her any money.", "He suggested a different type of business.", "He told her she was too old to start again.", "He was enthusiastic about the idea."], ans: 1, ex: "\"asked whether I had considered opening a coffee shop instead\"." },
-        { n: 32, q: "What does the writer say about the shelves her father made?", opts: ["Customers like them although they are not perfect.", "They had to be replaced after a month.", "They were made from the previous owner's furniture.", "Her father was proud of his skill as a builder."], ans: 0, ex: "\"slightly crooked, but customers say that is part of the charm\"." },
-        { n: 33, q: "How did the writer feel during the first six months?", opts: ["confident that business would improve", "angry with the people who had warned her", "worried that she had made a mistake", "bored because there was little to do"], ans: 2, ex: "\"I wondered whether everyone had been right\" và sợ mở thư vì toàn hoá đơn." },
-        { n: 34, q: "What led to an increase in customers?", opts: ["a new advertising campaign", "a visit by a group of schoolchildren", "a talk by a famous writer", "a change in the shop's opening hours"], ans: 1, ex: "Lớp học đến thăm, các em về kể với bố mẹ → thứ Bảy sau cửa hàng kín khách." },
-        { n: 35, q: "According to the writer, why do people come to the shop?", opts: ["The books are cheaper than online.", "The coffee is excellent.", "They value advice from someone knowledgeable.", "It is the only bookshop in the area."], ans: 2, ex: "\"they want to talk to someone who has actually read the book\"." },
-        { n: 36, q: "What does the final paragraph suggest about the writer?", opts: ["She regrets leaving her old job.", "She is happier in spite of earning less.", "She plans to open a second shop.", "She is still annoyed with her bank manager."], ans: 1, ex: "Thu nhập ít hơn, làm nhiều hơn, nhưng không còn sợ sáng thứ Hai." }
+        { n: 31, q: "What was the bank manager's reaction to the writer's plan?", opts: ["He told her she was too old to start again.", "He was enthusiastic about the idea.", "He refused to lend her any money.", "He suggested a different type of business."], ans: 3, ex: "\"asked whether I had considered opening a coffee shop instead\"." },
+        { n: 32, q: "What does the writer say about the shelves her father made?", opts: ["They were made from the previous owner's furniture.", "Customers like them although they are not perfect.", "They had to be replaced after a month.", "Her father was proud of his skill as a builder."], ans: 1, ex: "\"slightly crooked, but customers say that is part of the charm\"." },
+        { n: 33, q: "How did the writer feel during the first six months?", opts: ["angry with the people who had warned her", "confident that business would improve", "worried that she had made a mistake", "bored because there was little to do"], ans: 2, ex: "\"I wondered whether everyone had been right\" và sợ mở thư vì toàn hoá đơn." },
+        { n: 34, q: "What led to an increase in customers?", opts: ["a visit by a group of schoolchildren", "a change in the shop's opening hours", "a talk by a famous writer", "a new advertising campaign"], ans: 0, ex: "Lớp học đến thăm, các em về kể với bố mẹ → thứ Bảy sau cửa hàng kín khách." },
+        { n: 35, q: "According to the writer, why do people come to the shop?", opts: ["They value advice from someone knowledgeable.", "The books are cheaper than online.", "It is the only bookshop in the area.", "The coffee is excellent."], ans: 0, ex: "\"they want to talk to someone who has actually read the book\"." },
+        { n: 36, q: "What does the final paragraph suggest about the writer?", opts: ["She regrets leaving her old job.", "She is still annoyed with her bank manager.", "She plans to open a second shop.", "She is happier in spite of earning less."], ans: 3, ex: "Thu nhập ít hơn, làm nhiều hơn, nhưng không còn sợ sáng thứ Hai." }
       ]
     },
     {

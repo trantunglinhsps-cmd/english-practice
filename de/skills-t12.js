@@ -1,4 +1,4 @@
-/* Đề 12 – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
+/* Đề 4 (Luyện đề) – Listening, Writing, Speaking (tự soạn theo định dạng Cambridge B2 First). */
 (window.FCE_SKILLS = window.FCE_SKILLS || {}).t12 = {
   listening: {
     parts: [
@@ -7,28 +7,28 @@
         title: "Part 1 – Multiple choice (Câu 1–8)",
         instructions: "You will hear people talking in eight different situations. For questions 1–8, choose the best answer (A, B or C).",
         questions: [
-          { n: 1, context: "You hear a woman talking about a gym class.", q: "Why did she stop going?", opts: ["The instructor left.", "The class was moved to a later time.", "It became too expensive."], ans: 1,
+          { n: 1, context: "You hear a woman talking about a gym class.", q: "Why did she stop going?", opts: ["It became too expensive.", "The instructor left.", "The class was moved to a later time."], ans: 2,
             script: [["F", "I loved that class. The instructor was brilliant and the price was fine. But they moved it from six o'clock to eight thirty, and by then I've had dinner and I'm half asleep on the sofa. I just couldn't make it any more."]],
             ex: "Lớp bị dời sang 8 giờ 30." },
-          { n: 2, context: "You hear a man talking about his neighbour.", q: "What does he say about her?", opts: ["She is very noisy.", "She is very helpful.", "She is rarely at home."], ans: 1,
+          { n: 2, context: "You hear a man talking about his neighbour.", q: "What does he say about her?", opts: ["She is very helpful.", "She is very noisy.", "She is rarely at home."], ans: 0,
             script: [["M", "I hardly knew her at first, but when I broke my leg last winter, she did my shopping every week, walked my dog and even brought me soup. I don't know what I'd have done without her."]],
             ex: "Đi chợ, dắt chó, mang súp – rất tốt bụng." },
-          { n: 3, context: "You hear two friends talking about a film.", q: "What does the man think of it?", opts: ["It was too violent.", "It was better than the book.", "It was too predictable."], ans: 2,
+          { n: 3, context: "You hear two friends talking about a film.", q: "What does the man think of it?", opts: ["It was better than the book.", "It was too predictable.", "It was too violent."], ans: 1,
             script: [["F", "Wasn't it great? I loved the twist at the end."], ["M", "Twist? I knew who'd done it after twenty minutes. Everything that happened, I could see it coming. It looked good, but there were no surprises at all."]],
             ex: "Đoán được hết – quá dễ đoán." },
           { n: 4, context: "You hear a woman talking about learning to swim.", q: "How does she feel now?", opts: ["proud", "frustrated", "nervous"], ans: 0,
             script: [["F", "For forty years, I was too scared to put my face in the water. Last week, I swam a whole length of the pool without stopping. My teacher clapped, my husband filmed it, and I just couldn't stop smiling. I never thought I'd be able to do it."]],
             ex: "Bơi được một vòng hồ – tự hào." },
-          { n: 5, context: "You hear a man talking about a festival.", q: "What was the problem?", opts: ["The music was too loud.", "The tickets sold out.", "There were not enough toilets."], ans: 2,
+          { n: 5, context: "You hear a man talking about a festival.", q: "What was the problem?", opts: ["The music was too loud.", "There were not enough toilets.", "The tickets sold out."], ans: 1,
             script: [["M", "The bands were great and the volume was just right. But there were about twenty toilets for ten thousand people. You'd queue for forty minutes and miss half a set. The organisers really need to sort that out next year."]],
             ex: "Thiếu nhà vệ sinh." },
-          { n: 6, context: "You hear a girl leaving a message for her mother.", q: "What does she want her mother to do?", opts: ["pick her up from school", "bring her sports bag", "phone her teacher"], ans: 1,
+          { n: 6, context: "You hear a girl leaving a message for her mother.", q: "What does she want her mother to do?", opts: ["phone her teacher", "pick her up from school", "bring her sports bag"], ans: 2,
             script: [["F", "Hi Mum, it's me. I've left my sports bag by the front door, and I've got netball after school. Could you possibly drop it at reception on your way to work? I'll walk home afterwards, so you don't need to collect me. Thanks!"]],
             ex: "Nhờ mẹ mang túi thể thao đến trường." },
-          { n: 7, context: "You hear a man talking about his job as a nurse.", q: "What does he find most rewarding?", opts: ["working with a good team", "seeing patients get better", "the regular working hours"], ans: 1,
+          { n: 7, context: "You hear a man talking about his job as a nurse.", q: "What does he find most rewarding?", opts: ["working with a good team", "the regular working hours", "seeing patients get better"], ans: 2,
             script: [["M", "The hours are awful, nights, weekends, holidays. My colleagues are great, which helps. But the best moment is when someone who came in really ill walks out of the hospital on their own two feet. That's why I do it."]],
             ex: "Thấy bệnh nhân khoẻ lại." },
-          { n: 8, context: "You hear a woman talking about a market.", q: "Why does she shop there?", opts: ["The prices are low.", "The food is fresh.", "It is near her home."], ans: 1,
+          { n: 8, context: "You hear a woman talking about a market.", q: "Why does she shop there?", opts: ["It is near her home.", "The food is fresh.", "The prices are low."], ans: 1,
             script: [["F", "It's not cheap, to be honest, and it's on the other side of town. But the vegetables were picked that morning, the fish was in the sea yesterday, and you can really taste the difference. Supermarket food just doesn't compare."]],
             ex: "Đồ ăn tươi." }
         ]
@@ -108,13 +108,13 @@
           ["F", "I want to help other young people get into sailing, especially girls from families who can't afford it. I'm setting up a programme with a sailing club near my home."]
         ],
         questions: [
-          { n: 24, q: "What first gave Laura the idea of sailing around the world?", opts: ["a book she read at school", "a story her father told her", "a sailing race she watched"], ans: 1, ex: "Bố kể chuyện về một phụ nữ đi thuyền vòng quanh thế giới." },
-          { n: 25, q: "What took up most of Laura's preparation time?", opts: ["learning to sail", "finding money for the trip", "repairing the boat"], ans: 1, ex: "\"most of the preparation was about raising money\"." },
-          { n: 26, q: "What was the worst moment of the voyage for Laura?", opts: ["being caught in a storm", "losing contact with people", "running out of food"], ans: 1, ex: "Điện thoại vệ tinh hỏng 10 ngày, không liên lạc được." },
+          { n: 24, q: "What first gave Laura the idea of sailing around the world?", opts: ["a story her father told her", "a sailing race she watched", "a book she read at school"], ans: 0, ex: "Bố kể chuyện về một phụ nữ đi thuyền vòng quanh thế giới." },
+          { n: 25, q: "What took up most of Laura's preparation time?", opts: ["learning to sail", "repairing the boat", "finding money for the trip"], ans: 2, ex: "\"most of the preparation was about raising money\"." },
+          { n: 26, q: "What was the worst moment of the voyage for Laura?", opts: ["losing contact with people", "being caught in a storm", "running out of food"], ans: 0, ex: "Điện thoại vệ tinh hỏng 10 ngày, không liên lạc được." },
           { n: 27, q: "How did Laura deal with loneliness?", opts: ["by listening to music", "by following a routine and keeping a video diary", "by reading books"], ans: 1, ex: "Giữ thói quen cố định và quay nhật ký video." },
-          { n: 28, q: "Why did Laura decide not to give up?", opts: ["Her family persuaded her.", "She succeeded in solving a problem herself.", "The weather improved."], ans: 1, ex: "Tự sửa cánh buồm – thêm tự tin." },
-          { n: 29, q: "What did Laura find difficult when she returned home?", opts: ["sleeping in a bed that did not move", "talking to journalists", "eating normal food"], ans: 0, ex: "Khó ngủ vì giường không chuyển động." },
-          { n: 30, q: "What does Laura plan to do next?", opts: ["sail around the world again", "write a book", "help young people start sailing"], ans: 2, ex: "Giúp người trẻ, đặc biệt các bạn gái, đến với môn thuyền buồm." }
+          { n: 28, q: "Why did Laura decide not to give up?", opts: ["The weather improved.", "Her family persuaded her.", "She succeeded in solving a problem herself."], ans: 2, ex: "Tự sửa cánh buồm – thêm tự tin." },
+          { n: 29, q: "What did Laura find difficult when she returned home?", opts: ["sleeping in a bed that did not move", "eating normal food", "talking to journalists"], ans: 0, ex: "Khó ngủ vì giường không chuyển động." },
+          { n: 30, q: "What does Laura plan to do next?", opts: ["write a book", "help young people start sailing", "sail around the world again"], ans: 1, ex: "Giúp người trẻ, đặc biệt các bạn gái, đến với môn thuyền buồm." }
         ]
       }
     ]
