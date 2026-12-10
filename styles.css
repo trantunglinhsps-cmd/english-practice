@@ -936,3 +936,23 @@ body.booting > * { visibility: hidden; }
 .vi-tr[open] summary { margin-bottom: 6px; }
 .vi-line { padding: 2px 0; }
 .w-answers .vi-tr strong { display: inline; }
+
+/* Tổng ôn kiến thức FCE (grammar.js) */
+.g-card .g-ic { font-size: 22px; line-height: 1; }
+.g-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 16px; }
+.g-tab { padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.g-tab.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.g-nav { margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+.g-theory { margin-bottom: 14px; }
+.g-theory h3 { margin: 0 0 8px; font-size: 17px; }
+.g-theory ul { margin: 0; padding-left: 20px; line-height: 1.7; }
+.g-theory li { margin: 4px 0; }
+.g-theory em { color: var(--text-2); }
+.g-ex { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--primary); background: var(--bg-soft); border-radius: 6px; }
+.g-q { margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; }
+.g-stem { margin: 6px 0 14px; font-size: 19px; line-height: 1.6; }
+.g-blank { display: inline-block; min-width: 60px; color: var(--primary); font-weight: 700; }
+.g-gap .input { flex: 1; min-width: 200px; font-size: 17px; }
+.g-gap .input.correct { border-color: var(--success); background: var(--success-soft); }
+.g-gap .input.wrong { border-color: var(--danger); background: var(--danger-soft); }
+.g-opts .opt { text-align: left; }

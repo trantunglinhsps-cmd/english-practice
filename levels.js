@@ -33,7 +33,7 @@
     perfect: ["🎯", "Bách phát bách trúng", "Làm đúng 100% một bài"]
   };
   const RULES = [
-    ["Mỗi câu làm đúng (Reading, Use of English, Listening, từ vựng, dictation, viết câu)", "+1 XP"],
+    ["Mỗi câu làm đúng (Reading, Use of English, Listening, tổng ôn kiến thức, từ vựng, dictation, viết câu)", "+1 XP"],
     ["Tả tranh đạt yêu cầu", "+2 XP"],
     ["Hoàn thành một bài / một Part", "+5 XP"],
     ["Viết một bài Writing hoặc làm xong Speaking", "+15 XP"],

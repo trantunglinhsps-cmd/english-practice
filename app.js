@@ -509,7 +509,7 @@
     const nm = mistakeCount("all");
     document.getElementById("sideNav").innerHTML =
       item("home", "🏠", "Tổng quan") + item("level", "🏅", "Cấp độ & danh hiệu") +
-      `<div class="nav-label">Học</div>` + item("vocab", "📚", "Từ vựng theo chủ đề") + item("dictation", "🎧", "Luyện Dictation") + item("sentence", "📝", "Luyện viết câu") +
+      `<div class="nav-label">Học</div>` + item("grammar", "📖", "Tổng ôn kiến thức FCE") + item("vocab", "📚", "Từ vựng theo chủ đề") + item("dictation", "🎧", "Luyện Dictation") + item("sentence", "📝", "Luyện viết câu") +
       `<div class="nav-label">Luyện tập</div>` +
       Object.entries(SKILLS).map(([k, S]) => item("drill:" + k, S.ic, S.name)).join("") +
       item("review", "🔁", "Ôn câu sai", nm ? `<span class="nav-count">${nm}</span>` : "") +
@@ -520,7 +520,7 @@
       `<div class="nav-label">Giáo viên</div>` + item("editor", "✏️", "Soạn đề");
   }
 
-  const VIEWS = ["home", "level", "vocab", "dictation", "sentence", "practice", "exam", "history", "editor", "drill", "review", "settings"];
+  const VIEWS = ["home", "level", "grammar", "vocab", "dictation", "sentence", "practice", "exam", "history", "editor", "drill", "review", "settings"];
   function render() {
     if (!VIEWS.includes(state.view)) state.view = "home";
     if (state.view === "drill" && !SKILLS[state.arg]) state.arg = "reading";
@@ -539,6 +539,7 @@
       case "editor": if (window.FCEEditor) window.FCEEditor.render(); break;
       case "home": renderHome(); break;
       case "exam": renderExamHome(); break;
+      case "grammar": if (window.FCEGrammar) window.FCEGrammar.render(); break;
       case "vocab": if (window.FCEVocab) window.FCEVocab.render(); break;
       case "dictation": if (window.FCEDictation) window.FCEDictation.render(); break;
       case "sentence": if (window.FCESentence) window.FCESentence.render(); break;
@@ -788,6 +789,7 @@
     const hello = hour < 11 ? "Chào buổi sáng" : hour < 18 ? "Chào buổi chiều" : "Chào buổi tối";
     const name = (window.FCE_USER && window.FCE_USER.name) || "bạn";
     const cards = [
+      ["grammar", "📖", "Tổng ôn kiến thức FCE", window.FCEGrammar ? `${window.FCEGrammar.stats().done}/${window.FCEGrammar.stats().total} chủ đề • lý thuyết + bài tập` : "Lý thuyết + bài tập"],
       ["vocab", "📚", "Học từ vựng theo chủ đề", `${vs.known}/${vs.total} từ đã thuộc`],
       ["dictation", "🎧", "Luyện Dictation", `${ds.done}/${ds.total} bài đã luyện`],
       ["sentence", "✍️", "Luyện viết câu", "Dịch câu • tả tranh bằng từ cho sẵn"],
