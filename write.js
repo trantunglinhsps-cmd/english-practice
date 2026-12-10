@@ -154,7 +154,7 @@
         <textarea class="input w-input ${r ? "w-" + r.verdict : ""}" id="wInput" rows="2" placeholder="Viết câu tiếng Anh…" spellcheck="false" ${r ? "disabled" : ""}>${esc(st.value || (!r && it.start ? it.start + " " : ""))}</textarea>
         ${r ? `<div class="feedback ${r.verdict === "bad" ? "bad" : r.verdict === "close" ? "half" : "ok"}"><strong>${vmsg}</strong> ${r.note ? esc(r.note) + " " : ""}${r.verdict !== "ok" ? `Giống đáp án gần nhất ${Math.round(r.sim * 100)}%.` : ""}
             ${r.verdict !== "ok" && st.value.trim() ? `<div class="diff w-diff">${diffHTML(r.parts)}</div><div class="muted sm">Xanh: đúng • Đỏ gạch: thừa/sai • Vàng: thiếu • Xanh đậm: từ đúng thay cho từ sai</div>` : ""}</div>
-          <div class="w-answers"><strong>Đáp án tham khảo</strong>${[r.ans].concat(it.en.filter(a => a !== r.ans)).slice(0, 4).map(a => `<div>• ${esc(a)} <button class="link" data-w="say" data-text="${esc(a)}" aria-label="Nghe">🔊</button></div>`).join("")}</div>
+          <div class="w-answers"><strong>Đáp án tham khảo</strong>${[r.ans].concat(it.en.filter(a => a !== r.ans)).slice(0, 4).map(a => `<div>• ${esc(a)} <button class="link" data-w="say" data-text="${esc(a)}" aria-label="Nghe">🔊</button></div>`).join("")}${it.q && window.FCEViet ? window.FCEViet.html(it.q) : ""}</div>
           <div class="part-nav"><span class="ed-row">${st.i > 0 ? `<button class="btn btn-ghost" data-w="trPrev">← Câu trước</button>` : ""}<button class="btn btn-ghost" data-w="trRetry">↺ Làm lại câu này</button></span><button class="btn btn-primary" data-w="trNext" id="wNext">${st.i + 1 < total ? "Câu tiếp theo →" : "Xem kết quả"}</button></div>`
         : `<div class="ed-row w-actions">${st.i > 0 ? `<button class="btn btn-ghost" data-w="trPrev">← Câu trước</button>` : ""}<button class="btn btn-primary" data-w="trCheck">Kiểm tra</button>
             <button class="btn btn-ghost" data-w="trHint" ${st.hint ? "disabled" : ""}>💡 Gợi ý ngữ pháp</button>
@@ -254,7 +254,7 @@
           ${r ? `<div class="feedback ${r.pass ? "ok" : "bad"}"><strong>${r.pass ? "✓ Đạt!" : "✗ Chưa đạt."}</strong> Dùng ${r.used.length}/5 từ phù hợp${r.bad.length ? `; dùng ${r.bad.length} từ không hợp với tranh (${r.bad.map(esc).join(", ")})` : ""}.
               <ul class="w-notes">${r.notes.map(n => `<li class="${n.ok ? "ok" : "bad"}">${n.ok ? "✓" : "•"} ${esc(n.t)}</li>`).join("")}</ul></div>
             <div class="w-answers"><strong>Câu mẫu</strong>${p.model.map(m => `<div>• ${esc(m)} <button class="link" data-w="say" data-text="${esc(m)}" aria-label="Nghe">🔊</button></div>`).join("")}
-              <div class="muted sm">Từ không hợp với tranh: ${p.extra.map(esc).join(", ")}</div></div>
+              <div class="muted sm">Từ không hợp với tranh: ${p.extra.map(esc).join(", ")}</div>${window.FCEViet ? window.FCEViet.html(p.model) : ""}</div>
             <div class="part-nav"><span class="ed-row">${z.i > 0 ? `<button class="btn btn-ghost" data-w="picPrev">← Tranh trước</button>` : ""}<button class="btn btn-ghost" data-w="picRetry">↺ Viết lại</button></span><button class="btn btn-primary" data-w="picNext" id="wNext">${z.i + 1 < z.order.length ? "Tranh tiếp →" : "Xem kết quả"}</button></div>`
           : `<div class="ed-row w-actions">${z.i > 0 ? `<button class="btn btn-ghost" data-w="picPrev">← Tranh trước</button>` : ""}<button class="btn btn-primary" data-w="picCheck">Kiểm tra</button><button class="btn btn-ghost" data-w="picSkip">Bỏ qua</button><span class="muted sm">Ctrl/⌘ + Enter để kiểm tra</span></div>`}
         </div>

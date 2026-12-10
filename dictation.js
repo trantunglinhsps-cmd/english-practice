@@ -100,7 +100,7 @@
         <div class="legend"><span><span class="kbd">Enter</span> ${st.checked ? "sang câu tiếp" : "kiểm tra"}</span><span><span class="kbd">Shift</span>+<span class="kbd">Enter</span> xuống dòng</span><span><span class="kbd">Ctrl</span>+<span class="kbd">Space</span> nghe lại</span></div>
         ${r ? `<div class="diff">${diffHTML(r.parts)}</div>
           <div class="legend"><span class="ok">■ đúng</span><span class="bad">■ sai / thừa</span><span class="miss">■ thiếu</span><span class="fix">■ từ đúng thay cho từ sai</span></div>
-          <div class="feedback ${r.acc === 100 ? "ok" : "bad"}"><span class="acc">${r.acc}%</span> chính xác<span class="ex">Câu gốc: <strong>${esc(set.sentences[st.i])}</strong> <button class="link" data-d="play">🔊</button></span></div>` : ""}
+          <div class="feedback ${r.acc === 100 ? "ok" : "bad"}"><span class="acc">${r.acc}%</span> chính xác<span class="ex">Câu gốc: <strong>${esc(set.sentences[st.i])}</strong> <button class="link" data-d="play">🔊</button></span></div>${window.FCEViet ? window.FCEViet.html(set.sentences[st.i]) : ""}` : ""}
         <div class="part-nav">
           <span class="ed-row"><button class="btn btn-ghost" data-d="prev" ${st.i > 0 ? "" : "disabled"}>← Câu trước</button>${st.checked ? `<button class="btn btn-ghost" data-d="retry">↺ Làm lại câu này</button>` : `<button class="btn btn-ghost" data-d="skip">Bỏ qua</button>`}</span>
           ${st.checked ? `<button class="btn btn-primary" data-d="next" id="nextBtn">${st.i + 1 < total ? "Câu tiếp theo →" : "Xem kết quả"}</button>`

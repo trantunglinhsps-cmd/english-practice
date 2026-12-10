@@ -60,6 +60,7 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `vocab-defs.js` | Định nghĩa tiếng Anh của 240 từ đầu (dùng cho tab Đoán từ) |
 | `dictation-data.js`, `dictation-data-2.js`, `dictation-data-3.js`, `dictation.js` | Luyện dictation (15 bài × 20 câu) |
 | `write-data.js`, `write-data-2.js`, `write.js` | Luyện viết câu: 100 câu dịch (5 bài × 20), 120 câu viết lại (6 bài × 20) và 21 tranh tả bằng từ cho sẵn |
+| `vi-data.js` | Bản dịch tiếng Việt cho nút "🇻🇳 Dịch câu" (hiện sau khi Kiểm tra) ở Dictation, Viết lại câu và Tả tranh. Câu mới: thêm dòng `"câu tiếng Anh": "bản dịch"` vào `FCE_VI`; câu chưa có bản dịch sẽ có liên kết Google Dịch |
 | `editor.js` | Công cụ nhập đề |
 | `sync.js` | Đồng bộ tiến độ lên Firebase (hoặc server PHP nếu có) |
 

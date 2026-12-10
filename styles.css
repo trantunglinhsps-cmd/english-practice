@@ -927,3 +927,12 @@ body.booting > * { visibility: hidden; }
 .auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 .google-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .g-logo { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0); color: #fff; font-weight: 800; font-size: 13px; }
+
+/* Nút "Dịch câu" (vi-data.js) – hiện sau khi làm bài */
+.vi-tr { margin-top: 10px; font-size: 15px; line-height: 1.6; }
+.vi-tr summary { display: inline-block; cursor: pointer; padding: 5px 12px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 14px; font-weight: 600; list-style: none; user-select: none; }
+.vi-tr summary::-webkit-details-marker { display: none; }
+.vi-tr summary:hover { background: var(--hover, rgba(127,127,127,.12)); }
+.vi-tr[open] summary { margin-bottom: 6px; }
+.vi-line { padding: 2px 0; }
+.w-answers .vi-tr strong { display: inline; }
