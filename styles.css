@@ -1005,11 +1005,25 @@ body.booting > * { visibility: hidden; }
 .jr-stamp.on { filter: none; opacity: 1; }
 .jr-map-wrap { border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
 .jr-map { width: 100%; height: auto; display: block; }
-.jr-sea { fill: #bfe3f7; }
-[data-theme="dark"] .jr-sea { fill: #16324a; }
-.jr-land path { fill: #cdeac0; stroke: #9cc98a; stroke-width: 1.2; stroke-linejoin: round; }
-[data-theme="dark"] .jr-land path { fill: #2f5a3a; stroke: #3f7a4e; }
-.jr-route { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 5 5; opacity: .55; }
+.jr-sea { fill: #5ec8cc; }
+.jr-waves path { fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: round; opacity: .55; }
+.jr-equator { stroke: #ffffff; stroke-width: 1.4; stroke-dasharray: 9 7; opacity: .6; }
+.jr-halo path { fill: #e9fbfb; stroke: #e9fbfb; stroke-width: 9; stroke-linejoin: round; }
+.jr-land path { stroke: rgba(0,0,0,.18); stroke-width: 1; stroke-linejoin: round; }
+.jr-c-na { fill: #4cb85a; } .jr-c-sa { fill: #f2913a; } .jr-c-eu { fill: #4a86d6; }
+.jr-c-af { fill: #f5d443; } .jr-c-as { fill: #e2506a; } .jr-c-oc { fill: #8a6bd1; } .jr-c-an { fill: #ffffff; }
+.jr-cont { font-family: "Chalkboard SE", "Comic Sans MS", "Segoe Print", cursive; font-size: 12px; font-weight: 700; fill: #3b2a1a;
+  paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.jr-ocean { font-family: "Chalkboard SE", "Comic Sans MS", "Segoe Print", cursive; font-size: 13px; fill: #ffffff; opacity: .95; letter-spacing: .5px; pointer-events: none; }
+.jr-deco { pointer-events: none; }
+.jr-deco .jr-bob { animation: jr-bob 3.4s ease-in-out infinite; transform-box: fill-box; }
+.jr-deco .jr-fly { animation: jr-fly 5s ease-in-out infinite; transform-box: fill-box; }
+@keyframes jr-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes jr-fly { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+[data-theme="dark"] .jr-sea { fill: #1d5d66; }
+[data-theme="dark"] .jr-halo path { fill: #a9d8da; stroke: #a9d8da; }
+[data-theme="dark"] .jr-land, [data-theme="dark"] .jr-deco { filter: brightness(.85) saturate(.9); }
+.jr-route { fill: none; stroke: #1f4e5a; stroke-width: 1.6; stroke-dasharray: 5 5; opacity: .55; }
 .jr-route.done { stroke: #f59e0b; opacity: .9; }
 .jr-pin { cursor: pointer; outline: none; }
 .jr-pin-ring { fill: #fff; stroke: var(--primary); stroke-width: 2.5; }
@@ -1021,7 +1035,7 @@ body.booting > * { visibility: hidden; }
 @keyframes jr-pulse { 50% { stroke-width: 6; stroke-opacity: .5; } }
 .jr-pin-stars { fill: #b45309; font-weight: 700; }
 .jr-map-buddy { animation: bd-bob 3s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .jr-pin.cur .jr-pin-ring, .jr-map-buddy { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .jr-pin.cur .jr-pin-ring, .jr-map-buddy, .jr-deco .jr-bob, .jr-deco .jr-fly { animation: none; } }
 .jr-hint { margin: 10px 2px 14px; font-size: 13.5px; }
 .jr-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .jr-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font: inherit; }
