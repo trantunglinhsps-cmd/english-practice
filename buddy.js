@@ -234,6 +234,6 @@
     const s = document.querySelector("#bdCard .bd-bubble strong"); if (s) s.textContent = nameOf(o) + ":";
   });
 
-  window.FCEBuddy = { card, svg, load, applyHeader };
+  window.FCEBuddy = { card, svg, load, applyHeader, name: () => nameOf(load()) };
   applyHeader();
 })();

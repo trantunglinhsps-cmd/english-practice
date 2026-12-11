@@ -508,7 +508,7 @@
     const item = (go, ic, label, extra) => `<button class="nav-item${go === active ? " active" : ""}" data-go="${go}"><span class="ni">${ic}</span><span class="nl">${label}</span>${extra || ""}</button>`;
     const nm = mistakeCount("all");
     document.getElementById("sideNav").innerHTML =
-      item("home", "🏠", "Tổng quan") + item("level", "🏅", "Cấp độ & danh hiệu") +
+      item("home", "🏠", "Tổng quan") + item("level", "🏅", "Cấp độ & danh hiệu") + item("journey", "🌍", "Hành trình khám phá thế giới") +
       `<div class="nav-label">Học</div>` + item("grammar", "📖", "Tổng ôn kiến thức FCE") + item("vocab", "📚", "Từ vựng theo chủ đề") + item("dictation", "🎧", "Luyện Dictation") + item("sentence", "📝", "Luyện viết câu") +
       `<div class="nav-label">Luyện tập</div>` +
       Object.entries(SKILLS).map(([k, S]) => item("drill:" + k, S.ic, S.name)).join("") +
@@ -520,7 +520,7 @@
       `<div class="nav-label">Giáo viên</div>` + item("editor", "✏️", "Soạn đề");
   }
 
-  const VIEWS = ["home", "level", "grammar", "vocab", "dictation", "sentence", "practice", "exam", "history", "editor", "drill", "review", "settings"];
+  const VIEWS = ["home", "level", "journey", "grammar", "vocab", "dictation", "sentence", "practice", "exam", "history", "editor", "drill", "review", "settings"];
   function render() {
     if (!VIEWS.includes(state.view)) state.view = "home";
     if (state.view === "drill" && !SKILLS[state.arg]) state.arg = "reading";
@@ -544,6 +544,7 @@
       case "dictation": if (window.FCEDictation) window.FCEDictation.render(); break;
       case "sentence": if (window.FCESentence) window.FCESentence.render(); break;
       case "level": if (window.FCELevel) window.FCELevel.render(); break;
+      case "journey": if (window.FCEJourney) window.FCEJourney.render(); break;
       case "drill": renderDrill(state.arg); break;
       case "review": renderReview(); break;
       case "settings": renderSettings(state.arg); break;
