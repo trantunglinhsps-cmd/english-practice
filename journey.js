@@ -1,5 +1,5 @@
 /* FCE Practice – "Hành trình khám phá thế giới": bản đồ nhiều nước, mỗi nước một tình huống đóng vai hội thoại.
-   Nhân vật của người chơi là "Bạn đồng hành" tạo ở trang Tổng quan (buddy.js). Dữ liệu: journey-data.js (window.FCE_JOURNEY).
+   Nhân vật của người chơi là "Bạn đồng hành" tạo ở trang Tổng quan (buddy.js). Dữ liệu: journey-data*.js (window.FCE_JOURNEY), hình minh hoạ: journey-scene.js.
    Tiến độ lưu ở localStorage: FCE_NS + "journey" = { [id]: { stars, best, plays, last } }. */
 (function () {
   "use strict";
@@ -9,14 +9,24 @@
   const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(NS() + k)); return v == null ? d : v; } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem(NS() + k, JSON.stringify(v)); } catch (e) { /* bỏ qua */ } };
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const DATA = () => window.FCE_JOURNEY || [];
+  /* Thứ tự hành trình (đi vòng quanh thế giới); nước nào không có trong danh sách sẽ xếp cuối */
+  const ORDER = ["vn", "th", "sg", "id", "au", "nz", "jp", "kr", "cn", "np", "in", "ae", "tr", "eg", "ke", "za", "ma", "es", "fr", "ie", "uk", "nl", "de", "ch", "it", "gr", "ca", "us", "mx", "pe", "br", "ar"];
+  let sorted = null;
+  const DATA = () => {
+    const src = window.FCE_JOURNEY || [];
+    if (!sorted || sorted.n !== src.length) {
+      const rank = c => { const i = ORDER.indexOf(c.id); return i < 0 ? 999 : i; };
+      sorted = src.slice().sort((a, b) => rank(a) - rank(b)); sorted.n = src.length;
+    }
+    return sorted;
+  };
   const root = () => document.getElementById("journeyView");
   const prog = () => get("journey", {});
   const buddy = () => (window.FCEBuddy ? window.FCEBuddy.load() : null);
   const buddyName = () => (window.FCEBuddy && window.FCEBuddy.name ? window.FCEBuddy.name() : "Bạn");
   function buddySvg(cls, attrs) {
     if (!window.FCEBuddy) return "";
-    let s = window.FCEBuddy.svg(window.FCEBuddy.load(), cls);
+    let s = window.FCEBuddy.svg(Object.assign({}, window.FCEBuddy.load(), { nobg: !!(attrs && /nobg/.test(cls || "")) }), cls);
     if (attrs) s = s.replace("<svg ", "<svg " + attrs + " ");
     return s;
   }
@@ -36,7 +46,7 @@
     [[-50,82],[-25,80],[-20,70],[-42,60],[-55,65],[-60,76]],
     [[-79,8],[-60,10],[-50,0],[-35,-6],[-40,-22],[-48,-28],[-58,-38],[-65,-42],[-68,-54],[-73,-50],[-72,-40],[-71,-30],[-70,-18],[-76,-14],[-81,-5],[-78,2]],
     [[-10,36],[-9,43],[-2,44],[-5,48],[2,51],[8,54],[10,58],[5,60],[10,64],[18,70],[30,71],[40,67],[45,55],[40,45],[28,41],[26,38],[22,37],[19,42],[13,45],[16,40],[12,38],[8,44],[3,43],[0,39],[-5,36]],
-    [[-5,50],[1,51],[2,53],[-1,55],[-2,58],[-5,58],[-4,54],[-5,52]],
+    [[-5,50],[1,51],[2,53],[-1,55],[-2,58],[-5,58],[-4,54],[-5,52]], [[-10,51.5],[-6,52],[-6,55],[-8,55.3],[-10,54]],
     [[-17,21],[-10,30],[-6,35],[10,37],[20,32],[32,31],[35,28],[43,12],[51,12],[42,-2],[40,-15],[35,-24],[27,-34],[19,-35],[15,-27],[12,-15],[13,-5],[9,4],[-5,5],[-13,8],[-17,14]],
     [[26,40],[36,36],[35,31],[44,13],[52,16],[57,25],[62,25],[67,24],[73,18],[77,8],[80,15],[88,22],[92,22],[98,16],[100,6],[103,1],[104,3],[101,8],[100,13],[103,9],[105,10],[109,12],[108,21],[117,24],[122,30],[121,37],[126,38],[129,35],[130,42],[141,47],[143,59],[160,61],[170,66],[180,68],[180,72],[140,73],[110,77],[80,73],[60,70],[45,68],[40,67],[45,55],[40,45],[30,42]],
     [[130,31],[135,34],[140,35],[141,39],[142,43],[145,44],[141,45],[139,40],[136,36],[131,34]],
@@ -57,13 +67,13 @@
       const cls = "jr-pin" + (done ? " done" : "") + (open ? "" : " locked") + (i === cur ? " cur" : "");
       return `<g class="${cls}" ${open ? `data-jr="open:${c.id}" tabindex="0" role="button"` : ""} aria-label="${esc(c.country)}${open ? "" : " (chưa mở)"}">
         <title>${esc(c.flag + " " + c.country + " – " + c.title)}</title>
-        <circle class="jr-pin-ring" cx="${x}" cy="${y}" r="14"/>
-        <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15">${open ? c.flag : "🔒"}</text>
-        ${done ? `<text class="jr-pin-stars" x="${x}" y="${y + 27}" text-anchor="middle" font-size="9">${stars(done.stars)}</text>` : ""}
+        <circle class="jr-pin-ring" cx="${x}" cy="${y}" r="11"/>
+        <text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="12">${open ? c.flag : "🔒"}</text>
+        ${done ? `<text class="jr-pin-stars" x="${x}" y="${y + 21}" text-anchor="middle" font-size="7.5">${stars(done.stars)}</text>` : ""}
       </g>`;
     }).join("");
     const [bx, by] = pts[cur] || [0, 0];
-    const me = buddySvg("jr-map-buddy", `x="${bx - 60}" y="${by - 34}" width="44" height="44"`);
+    const me = buddySvg("jr-map-buddy", `x="${bx - 18}" y="${by - 50}" width="36" height="36"`);
     return `<svg class="jr-map" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bản đồ hành trình">
       <rect class="jr-sea" x="0" y="0" width="${W}" height="${H}" rx="18"/>
       <g class="jr-land">${LAND}</g>${route}${pins}${me}
@@ -97,21 +107,14 @@
   let G = null; // { c, i, pts, tries, wrong:Set, picked, order, log:[] }
 
   function stage(c) {
-    return `<svg class="jr-stage" viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="0" y="0" width="600" height="170" rx="18" fill="${c.bg}"/>
-      <text x="300" y="112" text-anchor="middle" font-size="84" opacity=".9">${c.scene}</text>
-      <text x="300" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">${esc(c.city)}, ${esc(c.country)}</text>
-      ${buddySvg("", `x="40" y="18" width="130" height="130"`)}
-      <circle cx="497" cy="83" r="56" fill="#fff" opacity=".85"/>
-      <text x="497" y="106" text-anchor="middle" font-size="64">${c.npc.ic}</text>
-      <rect x="40" y="146" width="130" height="20" rx="10" fill="#fff" opacity=".9"/><text x="105" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#4338ca">${esc(buddyName())} (bạn)</text>
-      <rect x="442" y="146" width="110" height="20" rx="10" fill="#fff" opacity=".9"/><text x="497" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">${esc(c.npc.name)}</text>
-    </svg>`;
+    const SC = window.FCEJourneyScene; if (!SC) return "";
+    return SC.scene(c, { mood: G.mood, speaker: G.speaker, buddy: (x, y, w, h) => buddySvg("jr-sc-buddy nobg", `x="${x}" y="${y}" width="${w}" height="${h}"`) });
   }
+  const npcFace = () => (window.FCEJourneyScene ? window.FCEJourneyScene.face(G.c.npc.look, "jr-npc-face") : G.c.npc.ic);
 
   function start(id) {
     const c = DATA().find(x => x.id === id); if (!c) return;
-    G = { c, i: -1, pts: 0, tries: 0, wrong: new Set(), picked: null, order: [], log: [] };
+    G = { c, i: -1, pts: 0, tries: 0, wrong: new Set(), picked: null, order: [], log: [], mood: "neutral", speaker: null };
     render();
   }
   function nextTurn() {
@@ -120,16 +123,18 @@
     const t = c.turns[G.i];
     G.order = shuffle(t.opts.map((_, k) => k));
     G.log.push({ who: "npc", t: t.npc, vi: t.vi });
+    G.mood = "talk"; G.speaker = "npc";
     render();
     if (auto()) say(t.npc);
   }
   function choose(k) {
     const t = G.c.turns[G.i], o = t.opts[k];
-    if (G.picked || G.wrong.has(k)) return;
-    if (o.s === 0) { G.wrong.add(k); G.tries++; G.fb = { cls: "bad", o }; render(); return; }
+    if (G.picked != null || G.wrong.has(k)) return;
+    if (o.s === 0) { G.wrong.add(k); G.tries++; G.fb = { cls: "bad", o }; G.mood = "confused"; G.speaker = "npc"; render(); return; }
     G.pts += G.tries === 0 ? o.s : Math.max(0, o.s - 1);
     G.picked = k; G.fb = { cls: o.s === 2 ? "good" : "ok", o, best: o.s === 2 ? null : t.opts.find(x => x.s === 2).t };
     G.log.push({ who: "me", t: o.t });
+    G.mood = o.s === 2 ? "happy" : "neutral"; G.speaker = "me";
     render();
   }
   function finish() {
@@ -143,12 +148,13 @@
     if (window.FCELevel) xp = window.FCELevel.add(5 + st * 5, "journey:" + c.id) || 0;
     G.end = { st, xp, first };
     G.log.push({ who: "npc", t: c.end.npc, vi: c.end.vi });
+    G.mood = "happy"; G.speaker = "npc";
     render();
     if (auto()) say(c.end.npc);
   }
 
   function msg(m, idx) {
-    if (m.who === "npc") return `<div class="jr-msg npc"><span class="jr-ava jr-npc-ava">${G.c.npc.ic}</span>
+    if (m.who === "npc") return `<div class="jr-msg npc"><span class="jr-ava jr-npc-ava">${npcFace()}</span>
       <div class="jr-bub"><div class="jr-who">${esc(G.c.npc.name)}</div><div class="jr-en">${esc(m.t)}</div><div class="jr-vi">${esc(m.vi)}</div>
       <div class="jr-tools"><button class="jr-mini" data-jr="say:${idx}" title="Nghe lại">🔊</button><button class="jr-mini" data-jr="vi">Dịch</button></div></div></div>`;
     return `<div class="jr-msg me"><div class="jr-bub"><div class="jr-who">${esc(buddyName())}</div><div class="jr-en">${esc(m.t)}</div>
@@ -162,16 +168,19 @@
     const top = `<div class="jr-top"><button class="btn btn-ghost btn-sm" data-jr="map">← Bản đồ</button>
       <div class="jr-top-t">${c.flag} <strong>${esc(c.title)}</strong></div>
       <button class="btn btn-ghost btn-sm" data-jr="auto" aria-pressed="${auto()}">${auto() ? "🔊 Tự đọc: Bật" : "🔇 Tự đọc: Tắt"}</button></div>`;
+    const left = `<div class="jr-left"><div class="jr-scene-wrap">${stage(c)}</div>
+      <div class="jr-cap"><span>📍 ${esc(c.city)}, ${esc(c.country)}</span><span>🎭 ${esc(buddyName())}: ${esc(c.role)}</span><span>🗣️ ${esc(c.npc.name)}: ${esc(c.npc.role)}</span></div></div>`;
+    const wrap = right => `<div class="jr-game">${top}<div class="jr-play">${left}<div class="jr-right">${right}</div></div></div>`;
     if (G.i < 0) {
-      el.innerHTML = `<div class="jr-game">${top}${stage(c)}
-        <div class="jr-intro jr-box">
+      el.innerHTML = wrap(`
+        <div class="jr-intro jr-box"><h3>${c.flag} ${esc(c.title)}</h3>
           <p>${esc(c.intro)}</p>
           <ul class="jr-roles"><li>🎭 <strong>Vai của bạn:</strong> ${esc(c.role)} – ${esc(buddyName())}</li>
           <li>${c.npc.ic} <strong>Nói chuyện với:</strong> ${esc(c.npc.name)} (${esc(c.npc.role)})</li>
           <li>🎯 <strong>Kỹ năng:</strong> ${esc(c.skill)}</li></ul>
           <p class="muted">Có ${n} lượt hội thoại. Chọn câu tự nhiên và lịch sự nhất. Mẹo: sau khi chọn, bấm 🔊 và đọc to theo để luyện Speaking.</p>
           <button class="btn btn-primary" data-jr="go">Bắt đầu hội thoại ✈️</button>
-        </div></div>`;
+        </div>`);
       return;
     }
     const dots = `<div class="jr-dots">${c.turns.map((_, k) => `<span class="${k < G.i || (k === G.i && (G.picked != null || G.end)) ? "on" : k === G.i ? "cur" : ""}"></span>`).join("")}</div>`;
@@ -199,7 +208,7 @@
         <div class="jr-opts">${opts}</div>${fb}
         ${G.picked != null ? `<div class="jr-next"><button class="btn btn-primary" data-jr="next">${G.i + 1 < n ? "Tiếp tục →" : "Kết thúc hội thoại"}</button></div>` : ""}</div>`;
     }
-    el.innerHTML = `<div class="jr-game">${top}${stage(c)}${dots}${log}${bottom}</div>`;
+    el.innerHTML = wrap(`${dots}${log}${bottom}`);
     const ch = document.getElementById("jrChat"); if (ch) ch.scrollTop = ch.scrollHeight;
   }
   function nextId() {

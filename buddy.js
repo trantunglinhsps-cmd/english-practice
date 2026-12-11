@@ -134,7 +134,7 @@
     const stroke = (k === "bunny" || k === "panda") ? ` stroke="${C.d === "#2b2b2b" ? "#e5e7eb" : C.d}" stroke-width="1.5"` : "";
     const face = k === "penguin" ? `<path d="M34 64 Q34 42 50 46 Q60 50 70 46 Q86 42 86 64 Q86 90 60 90 Q34 90 34 64 Z" fill="#fff"/>` : "";
     return `<svg class="${cls || "bd-svg"}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="60" cy="60" r="60" fill="${BGS[o.bg]}"/>
+      ${o.nobg ? "" : `<circle cx="60" cy="60" r="60" fill="${BGS[o.bg]}"/>`}
       <ellipse cx="60" cy="112" rx="28" ry="18" fill="${C.c}"${stroke}/>${bodyExtra}
       <ellipse cx="45" cy="106" rx="6" ry="5" fill="${C.d}"/><ellipse cx="75" cy="106" rx="6" ry="5" fill="${C.d}"/>
       ${ears(k, C)}

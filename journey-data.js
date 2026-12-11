@@ -1,12 +1,14 @@
 /* Hành trình khám phá thế giới – dữ liệu 12 nước. Mỗi nước một tình huống đóng vai.
    turns: lời nhân vật (npc, vi = dịch) + 3 câu trả lời: s = 2 (tự nhiên, phù hợp nhất), 1 (hiểu được nhưng chưa hay), 0 (sai / không phù hợp – phải chọn lại).
-   Câu trả lời đúng viết đầu tiên; trò chơi tự xáo thứ tự. lon/lat dùng để đặt ghim trên bản đồ (đã xê dịch chút cho các ghim gần nhau không chồng lên nhau). */
+   Câu trả lời đúng viết đầu tiên; trò chơi tự xáo thứ tự.
+   set: khung cảnh minh hoạ (type: outdoor | market | counter | indoor | table; lm: biểu tượng địa danh; props: đồ vật), npc.look: ngoại hình nhân vật được vẽ. lon/lat dùng để đặt ghim trên bản đồ (đã xê dịch chút cho các ghim gần nhau không chồng lên nhau). */
 window.FCE_JOURNEY = [
   {
-    id: "vn", flag: "🇻🇳", country: "Việt Nam", city: "Hà Nội", lon: 107.5, lat: 25, scene: "🏮", bg: "#fde68a",
+    id: "vn", flag: "🇻🇳", country: "Việt Nam", city: "Hà Nội", lon: 107.5, lat: 25,
+    set: { type: "outdoor", ground: "#d9f99d", sky: "#fef9c3", lm: "🏯", props: ["🗺️"] },
     title: "Chỉ đường cho du khách", skill: "Chỉ đường • gợi ý món ăn",
     intro: "Bạn đang dạo quanh Hồ Hoàn Kiếm thì một du khách nước ngoài cầm bản đồ, trông có vẻ lạc đường.",
-    role: "Người dân địa phương thân thiện", npc: { name: "Emma", ic: "🧳", role: "Du khách từ Canada" },
+    role: "Người dân địa phương thân thiện", npc: { name: "Emma", ic: "🧳", role: "Du khách từ Canada", look: { skin: "#fbe3d0", hair: "long", hc: "#a16207", shirt: "#ef4444", hat: "none" } },
     turns: [
       { npc: "Excuse me, sorry to bother you. Do you speak English?", vi: "Xin lỗi đã làm phiền. Bạn có nói tiếng Anh không?",
         opts: [
@@ -42,10 +44,11 @@ window.FCE_JOURNEY = [
     end: { npc: "Thank you so much. Bye!", vi: "Cảm ơn bạn nhiều. Tạm biệt!" }
   },
   {
-    id: "th", flag: "🇹🇭", country: "Thái Lan", city: "Bangkok", lon: 99, lat: 11, scene: "🛶", bg: "#bbf7d0",
+    id: "th", flag: "🇹🇭", country: "Thái Lan", city: "Bangkok", lon: 99, lat: 11,
+    set: { type: "market", ground: "#7dd3fc", sky: "#fef3c7", lm: "🛕", props: ["🧣", "🥭"] },
     title: "Mặc cả ở chợ nổi", skill: "Hỏi giá • mặc cả lịch sự",
     intro: "Bạn đang ở chợ nổi Damnoen Saduak. Một chiếc thuyền chở đầy khăn lụa và trái cây ghé sát bên bạn.",
-    role: "Khách du lịch muốn mua quà", npc: { name: "Malee", ic: "👩🏽‍🌾", role: "Người bán hàng trên thuyền" },
+    role: "Khách du lịch muốn mua quà", npc: { name: "Malee", ic: "👩🏽‍🌾", role: "Người bán hàng trên thuyền", look: { skin: "#c68642", hair: "bun", hc: "#1a1a1a", shirt: "#16a34a", hat: "straw" } },
     turns: [
       { npc: "Hello! Beautiful silk scarves – very good quality. You want to look?", vi: "Xin chào! Khăn lụa đẹp lắm, chất lượng tốt. Bạn xem không?",
         opts: [
@@ -81,10 +84,11 @@ window.FCE_JOURNEY = [
     end: { npc: "Thank you! Have a lovely day at the market!", vi: "Cảm ơn bạn! Chúc một ngày vui ở chợ!" }
   },
   {
-    id: "jp", flag: "🇯🇵", country: "Nhật Bản", city: "Tokyo", lon: 139.7, lat: 35.7, scene: "🚄", bg: "#fecdd3",
+    id: "jp", flag: "🇯🇵", country: "Nhật Bản", city: "Tokyo", lon: 139.7, lat: 35.7,
+    set: { type: "counter", sign: "TICKETS", lm: "🗻", props: ["🎫"], wall: "#f1f5f9" },
     title: "Mua vé tàu Shinkansen", skill: "Yêu cầu dịch vụ • hỏi thông tin",
     intro: "Bạn ở ga Tokyo, muốn đi tàu cao tốc Shinkansen đến Kyoto. Bạn đến quầy bán vé.",
-    role: "Hành khách mua vé", npc: { name: "Mr Sato", ic: "👨🏻‍✈️", role: "Nhân viên bán vé" },
+    role: "Hành khách mua vé", npc: { name: "Mr Sato", ic: "👨🏻‍✈️", role: "Nhân viên bán vé", look: { skin: "#f8d5b8", hair: "short", hc: "#1a1a1a", shirt: "#1e3a8a", hat: "cap" } },
     turns: [
       { npc: "Good morning. How may I help you?", vi: "Chào buổi sáng. Tôi có thể giúp gì cho quý khách?",
         opts: [
@@ -120,10 +124,11 @@ window.FCE_JOURNEY = [
     end: { npc: "Platform 14. Have a pleasant journey!", vi: "Sân ga số 14. Chúc quý khách thượng lộ bình an!" }
   },
   {
-    id: "in", flag: "🇮🇳", country: "Ấn Độ", city: "Delhi", lon: 77.2, lat: 28.6, scene: "🍛", bg: "#fed7aa",
+    id: "in", flag: "🇮🇳", country: "Ấn Độ", city: "Delhi", lon: 75, lat: 24,
+    set: { type: "table", wall: "#ffedd5", lm: "🕌", props: ["🍛", "🫓"] },
     title: "Gọi món ở nhà hàng", skill: "Gọi món • hỏi về món ăn",
     intro: "Bạn bước vào một nhà hàng nhỏ ở Delhi, mùi gia vị thơm lừng. Bạn chưa ăn cay giỏi lắm.",
-    role: "Thực khách lần đầu ăn món Ấn", npc: { name: "Raj", ic: "🧑🏽‍🍳", role: "Phục vụ bàn" },
+    role: "Thực khách lần đầu ăn món Ấn", npc: { name: "Raj", ic: "🧑🏽‍🍳", role: "Phục vụ bàn", look: { skin: "#a86b3c", hair: "short", hc: "#1a1a1a", shirt: "#f8fafc", hat: "none", mo: true } },
     turns: [
       { npc: "Welcome! Here's the menu. Are you ready to order, or do you need a few minutes?", vi: "Chào mừng! Thực đơn đây. Bạn gọi món luôn hay cần vài phút?",
         opts: [
@@ -159,10 +164,11 @@ window.FCE_JOURNEY = [
     end: { npc: "I'm so glad you enjoyed it. Please come again!", vi: "Rất vui vì bạn thích. Hẹn gặp lại nhé!" }
   },
   {
-    id: "eg", flag: "🇪🇬", country: "Ai Cập", city: "Cairo", lon: 31.2, lat: 30, scene: "🐫", bg: "#fef3c7",
+    id: "eg", flag: "🇪🇬", country: "Ai Cập", city: "Cairo", lon: 32, lat: 29,
+    set: { type: "counter", sign: "TOURS", lm: "🐪", props: ["🗺️"], wall: "#fef3c7" },
     title: "Đặt tour thăm Kim tự tháp", skill: "Hỏi chi tiết • so sánh lựa chọn",
     intro: "Bạn ở một văn phòng du lịch gần Giza, muốn đặt tour tham quan Kim tự tháp vào ngày mai.",
-    role: "Du khách đặt tour", npc: { name: "Omar", ic: "🧔🏽", role: "Nhân viên văn phòng du lịch" },
+    role: "Du khách đặt tour", npc: { name: "Omar", ic: "🧔🏽", role: "Nhân viên văn phòng du lịch", look: { skin: "#b97a4f", hair: "short", hc: "#1a1a1a", shirt: "#0891b2", hat: "none", beard: true } },
     turns: [
       { npc: "Hello, my friend! Are you interested in a tour of the pyramids?", vi: "Chào bạn! Bạn muốn đi tour Kim tự tháp không?",
         opts: [
@@ -198,10 +204,11 @@ window.FCE_JOURNEY = [
     end: { npc: "Bring a hat, sunscreen and plenty of water. See you tomorrow!", vi: "Mang mũ, kem chống nắng và nhiều nước. Hẹn mai gặp!" }
   },
   {
-    id: "ke", flag: "🇰🇪", country: "Kenya", city: "Maasai Mara", lon: 36.8, lat: -1.3, scene: "🦁", bg: "#d9f99d",
+    id: "ke", flag: "🇰🇪", country: "Kenya", city: "Maasai Mara", lon: 36.8, lat: -1.3,
+    set: { type: "outdoor", ground: "#e9d8a6", sky: "#fed7aa", lm: "🦒", props: ["🦁"] },
     title: "Đi safari cùng hướng dẫn viên", skill: "Thể hiện cảm xúc • hỏi về quy định",
     intro: "Bạn ngồi trên xe jeep mui trần giữa thảo nguyên Maasai Mara. Phía xa có một đàn sư tử.",
-    role: "Khách tham gia safari", npc: { name: "Amani", ic: "🧑🏿‍🦱", role: "Hướng dẫn viên safari" },
+    role: "Khách tham gia safari", npc: { name: "Amani", ic: "🧑🏿‍🦱", role: "Hướng dẫn viên safari", look: { skin: "#6b3e26", hair: "short", hc: "#111111", shirt: "#65a30d", hat: "safari" } },
     turns: [
       { npc: "Look over there, near the tree. Can you see the lions?", vi: "Nhìn đằng kia, gần cái cây. Bạn thấy đàn sư tử không?",
         opts: [
@@ -237,10 +244,11 @@ window.FCE_JOURNEY = [
     end: { npc: "I'm happy to hear that. Let's head back before sunset.", vi: "Rất vui khi nghe vậy. Mình quay về trước khi mặt trời lặn nhé." }
   },
   {
-    id: "it", flag: "🇮🇹", country: "Ý", city: "Rome", lon: 12.5, lat: 41.9, scene: "🏛️", bg: "#e0e7ff",
+    id: "it", flag: "🇮🇹", country: "Ý", city: "Rome", lon: 14, lat: 38,
+    set: { type: "counter", sign: "BIGLIETTI", lm: "🏛️", props: ["🎟️"], wall: "#fef9c3" },
     title: "Mua vé vào Đấu trường La Mã", skill: "Hỏi giá vé • ưu đãi • thời gian",
     intro: "Bạn xếp hàng trước Đấu trường Colosseum dưới nắng. Đến lượt bạn ở quầy vé.",
-    role: "Sinh viên đi du lịch", npc: { name: "Giulia", ic: "👩🏻", role: "Nhân viên quầy vé" },
+    role: "Sinh viên đi du lịch", npc: { name: "Giulia", ic: "👩🏻", role: "Nhân viên quầy vé", look: { skin: "#f1c9a5", hair: "long", hc: "#3b2417", shirt: "#0f766e", hat: "none" } },
     turns: [
       { npc: "Buongiorno! How many tickets would you like?", vi: "Chào buổi sáng! Bạn muốn mua mấy vé?",
         opts: [
@@ -276,10 +284,11 @@ window.FCE_JOURNEY = [
     end: { npc: "Two p.m., gate B. Enjoy the Colosseum!", vi: "2 giờ chiều, cổng B. Chúc bạn tham quan vui vẻ!" }
   },
   {
-    id: "uk", flag: "🇬🇧", country: "Anh", city: "London", lon: -0.1, lat: 51.5, scene: "🏨", bg: "#dbeafe",
+    id: "uk", flag: "🇬🇧", country: "Anh", city: "London", lon: -2, lat: 53,
+    set: { type: "counter", sign: "RECEPTION", lm: "🎡", props: ["🛎️", "🔑"], wall: "#e0e7ff" },
     title: "Phàn nàn ở khách sạn", skill: "Phàn nàn lịch sự • đề nghị giải pháp",
     intro: "Bạn vừa nhận phòng khách sạn ở London nhưng máy sưởi không hoạt động và phòng rất lạnh. Bạn xuống quầy lễ tân.",
-    role: "Khách nghỉ ở phòng 305", npc: { name: "Oliver", ic: "🤵🏼", role: "Lễ tân khách sạn" },
+    role: "Khách nghỉ ở phòng 305", npc: { name: "Oliver", ic: "🤵🏼", role: "Lễ tân khách sạn", look: { skin: "#fbe3d0", hair: "short", hc: "#d4a017", shirt: "#111827", hat: "none" } },
     turns: [
       { npc: "Good evening. Is everything all right with your room?", vi: "Chào buổi tối. Phòng của quý khách ổn chứ ạ?",
         opts: [
@@ -315,10 +324,11 @@ window.FCE_JOURNEY = [
     end: { npc: "You're very welcome. Have a good night's sleep!", vi: "Không có gì ạ. Chúc quý khách ngủ ngon!" }
   },
   {
-    id: "us", flag: "🇺🇸", country: "Mỹ", city: "New York", lon: -74, lat: 40.7, scene: "🗽", bg: "#e9d5ff",
+    id: "us", flag: "🇺🇸", country: "Mỹ", city: "New York", lon: -74, lat: 40.7,
+    set: { type: "table", wall: "#ede9fe", lm: "🗽", props: ["📄", "☕"] },
     title: "Phỏng vấn việc làm mùa hè", skill: "Giới thiệu bản thân • nói về điểm mạnh",
     intro: "Bạn được mời phỏng vấn cho công việc hè ở một trại hè gần New York. Người phỏng vấn mỉm cười và bắt tay bạn.",
-    role: "Ứng viên trợ giảng trại hè", npc: { name: "Ms Rivera", ic: "👩🏽‍💼", role: "Quản lý trại hè" },
+    role: "Ứng viên trợ giảng trại hè", npc: { name: "Ms Rivera", ic: "👩🏽‍💼", role: "Quản lý trại hè", look: { skin: "#d39a6a", hair: "long", hc: "#1a1a1a", shirt: "#4338ca", hat: "none", glasses: true } },
     turns: [
       { npc: "Thanks for coming in today. Could you tell me a little about yourself?", vi: "Cảm ơn bạn đã đến. Bạn giới thiệu đôi chút về mình nhé?",
         opts: [
@@ -354,10 +364,11 @@ window.FCE_JOURNEY = [
     end: { npc: "Every day is different! We'll be in touch by Friday. It was nice meeting you.", vi: "Mỗi ngày một khác! Chúng tôi sẽ liên lạc trước thứ Sáu. Rất vui được gặp bạn." }
   },
   {
-    id: "mx", flag: "🇲🇽", country: "Mexico", city: "Mexico City", lon: -99.1, lat: 19.4, scene: "🌮", bg: "#fecaca",
+    id: "mx", flag: "🇲🇽", country: "Mexico", city: "Mexico City", lon: -99.1, lat: 19.4,
+    set: { type: "table", wall: "#fecaca", lm: "🌵", props: ["🌮", "🫓"] },
     title: "Lớp học nấu ăn", skill: "Hỏi hướng dẫn • xin nhắc lại • khen ngợi",
     intro: "Bạn tham gia lớp học làm bánh taco ở Mexico City. Đầu bếp đang hướng dẫn cả lớp.",
-    role: "Học viên lớp nấu ăn", npc: { name: "Chef Diego", ic: "👨🏽‍🍳", role: "Đầu bếp hướng dẫn" },
+    role: "Học viên lớp nấu ăn", npc: { name: "Chef Diego", ic: "👨🏽‍🍳", role: "Đầu bếp hướng dẫn", look: { skin: "#c68642", hair: "short", hc: "#1a1a1a", shirt: "#f8fafc", hat: "chef", mo: true } },
     turns: [
       { npc: "First, mix the corn flour with warm water. Not too much water!", vi: "Đầu tiên, trộn bột ngô với nước ấm. Đừng cho nhiều nước quá!",
         opts: [
@@ -393,10 +404,11 @@ window.FCE_JOURNEY = [
     end: { npc: "¡Muy bien! You're a natural chef!", vi: "Tuyệt lắm! Bạn có năng khiếu làm đầu bếp đấy!" }
   },
   {
-    id: "br", flag: "🇧🇷", country: "Brazil", city: "Rio de Janeiro", lon: -43.2, lat: -22.9, scene: "🎭", bg: "#bbf7d0",
+    id: "br", flag: "🇧🇷", country: "Brazil", city: "Rio de Janeiro", lon: -43.2, lat: -22.9,
+    set: { type: "outdoor", sea: true, ground: "#fde7b0", sky: "#bae6fd", lm: "🎭", props: ["🏖️"] },
     title: "Lên kế hoạch đi lễ hội Carnival", skill: "Đề xuất • đồng ý / không đồng ý",
     intro: "Bạn và người bạn mới quen ở hostel đang bàn kế hoạch cho ngày lễ hội Carnival ở Rio.",
-    role: "Bạn đồng hành của Lucas", npc: { name: "Lucas", ic: "🧑🏽", role: "Bạn cùng hostel" },
+    role: "Bạn đồng hành của Lucas", npc: { name: "Lucas", ic: "🧑🏽", role: "Bạn cùng hostel", look: { skin: "#b97a4f", hair: "curly", hc: "#1a1a1a", shirt: "#facc15", hat: "none" } },
     turns: [
       { npc: "So, what do you want to do tomorrow? The parade starts at 9 p.m.", vi: "Vậy mai bạn muốn làm gì? Cuộc diễu hành bắt đầu lúc 9 giờ tối.",
         opts: [
@@ -432,10 +444,11 @@ window.FCE_JOURNEY = [
     end: { npc: "Great! It's going to be an unforgettable night!", vi: "Tuyệt! Sẽ là một đêm khó quên!" }
   },
   {
-    id: "au", flag: "🇦🇺", country: "Úc", city: "Sydney", lon: 151.2, lat: -33.9, scene: "🏄", bg: "#a5f3fc",
+    id: "au", flag: "🇦🇺", country: "Úc", city: "Sydney", lon: 151.2, lat: -33.9,
+    set: { type: "counter", sign: "PHARMACY", lm: "🏄", props: ["💊", "🧴"], wall: "#ecfeff" },
     title: "Ở hiệu thuốc sau ngày đi biển", skill: "Mô tả vấn đề sức khoẻ • xin lời khuyên",
     intro: "Sau cả ngày lướt sóng ở bãi Bondi, vai bạn đỏ rát vì cháy nắng. Bạn ghé hiệu thuốc gần đó.",
-    role: "Khách bị cháy nắng", npc: { name: "Chloe", ic: "👩🏼‍⚕️", role: "Dược sĩ" },
+    role: "Khách bị cháy nắng", npc: { name: "Chloe", ic: "👩🏼‍⚕️", role: "Dược sĩ", look: { skin: "#fbe3d0", hair: "long", hc: "#eab308", shirt: "#f8fafc", hat: "none" } },
     turns: [
       { npc: "G'day! What can I do for you?", vi: "Chào bạn! Tôi giúp gì được cho bạn?",
         opts: [
