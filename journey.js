@@ -30,7 +30,20 @@
     if (attrs) s = s.replace("<svg ", "<svg " + attrs + " ");
     return s;
   }
-  const say = t => { if (window.FCESpeak && window.FCESpeak.available) window.FCESpeak.speak(t, { rate: 0.92 }); };
+/* Giọng đọc: nhân vật bản địa đọc giọng nam/nữ theo npc.g; câu của bạn đọc bằng giọng bạn chọn (journeyVoice: f/m).
+   Bạn dùng vai giọng thứ hai (F2/M2) để khác giọng nhân vật khi hai bên cùng giới. */
+const myVoice = () => (get("journeyVoice", "f") === "m" ? "m" : "f");
+const npcRole = () => (G && G.c.npc.g === "f" ? "F" : "M");
+const myRole = () => (myVoice() === "m" ? "M2" : "F2");
+function say(t, who) {
+  if (!(window.FCESpeak && window.FCESpeak.available)) return;
+  const role = who === "me" ? myRole() : who === "npc" ? npcRole() : null;
+  let pitch = 1;
+  const V = window.FCESkills && window.FCESkills.voice;
+  if (who === "me" && V && V(myRole()) && V(myRole()) === V(npcRole())) pitch = myVoice() === "m" ? 0.88 : 1.15; // buộc dùng chung giọng thì đổi cao độ
+  window.FCESpeak.speak(t, { rate: 0.92, role, pitch });
+}
+const voiceBtn = () => `<button class="btn btn-ghost btn-sm" data-jr="myvoice" title="Giọng đọc câu trả lời của bạn">${myVoice() === "m" ? "👨 Giọng của bạn: Nam" : "👩 Giọng của bạn: Nữ"}</button>`;
   const auto = () => get("journeyAuto", true);
   const stars = n => "★".repeat(n) + "☆".repeat(3 - n);
 
@@ -162,7 +175,7 @@
     G.log.push({ who: "npc", t: t.npc, vi: t.vi });
     G.mood = "talk"; G.speaker = "npc";
     render();
-    if (auto()) say(t.npc);
+    if (auto()) say(t.npc, "npc");
   }
   function choose(k) {
     const t = G.c.turns[G.i], o = t.opts[k];
@@ -173,6 +186,7 @@
     G.log.push({ who: "me", t: o.t });
     G.mood = o.s === 2 ? "happy" : "neutral"; G.speaker = "me";
     render();
+    if (auto()) say(o.t, "me"); // đọc câu trả lời bạn đã chọn (câu sai không đọc để tránh nghe nhầm mẫu sai)
   }
   function finish() {
     const c = G.c, max = c.turns.length * 2;
@@ -187,7 +201,7 @@
     G.log.push({ who: "npc", t: c.end.npc, vi: c.end.vi });
     G.mood = "happy"; G.speaker = "npc";
     render();
-    if (auto()) say(c.end.npc);
+    if (auto()) say(c.end.npc, "npc");
   }
 
   function msg(m, idx) {
@@ -204,7 +218,7 @@
     const c = G.c, n = c.turns.length;
     const top = `<div class="jr-top"><button class="btn btn-ghost btn-sm" data-jr="map">← Bản đồ</button>
       <div class="jr-top-t">${c.flag} <strong>${esc(c.title)}</strong></div>
-      <button class="btn btn-ghost btn-sm" data-jr="auto" aria-pressed="${auto()}">${auto() ? "🔊 Tự đọc: Bật" : "🔇 Tự đọc: Tắt"}</button></div>`;
+      <span class="jr-top-btns">${voiceBtn()}<button class="btn btn-ghost btn-sm" data-jr="auto" aria-pressed="${auto()}">${auto() ? "🔊 Tự đọc: Bật" : "🔇 Tự đọc: Tắt"}</button></span></div>`;
     const left = `<div class="jr-left"><div class="jr-scene-wrap">${stage(c)}</div>
       <div class="jr-cap"><span>📍 ${esc(c.city)}, ${esc(c.country)}</span><span>🎭 ${esc(buddyName())}: ${esc(c.role)}</span><span>🗣️ ${esc(c.npc.name)}: ${esc(c.npc.role)}</span></div></div>`;
     const wrap = right => `<div class="jr-game">${top}<div class="jr-play">${left}<div class="jr-right">${right}</div></div></div>`;
@@ -263,7 +277,8 @@
     else if (act === "next") { G.fb = null; nextTurn(); }
     else if (act === "again") start(G.c.id);
     else if (act === "auto") { set("journeyAuto", !auto()); if (!auto() && window.FCESpeak) window.FCESpeak.stop(); render(); }
-    else if (act === "say") { const m = G && G.log[Number(arg)]; if (m) say(m.t); }
+    else if (act === "say") { const m = G && G.log[Number(arg)]; if (m) say(m.t, m.who); }
+    else if (act === "myvoice") { set("journeyVoice", myVoice() === "m" ? "f" : "m"); render(); say("Hi! This is my voice.", "me"); }
     else if (act === "vi") b.closest(".jr-msg").classList.toggle("show-vi");
     if (act === "open" || act === "map" || act === "go" || act === "again") { const m = document.querySelector(".content"); if (m) m.scrollTop = 0; window.scrollTo(0, 0); }
   });

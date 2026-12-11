@@ -39,9 +39,11 @@
       opts = opts || {};
       synth.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      const v = currentVoice();
+      // opts.role: vai giọng (M, F, M2, F2) chọn ở Cài đặt → Giọng đọc; không có thì dùng giọng Người dẫn
+      const v = (opts.role && window.FCESkills && window.FCESkills.voice && window.FCESkills.voice(opts.role)) || currentVoice();
       if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
       u.rate = opts.rate || 0.95;
+      u.pitch = opts.pitch || 1;
       if (opts.onend) { u.onend = opts.onend; u.onerror = opts.onend; }
       synth.speak(u);
     },

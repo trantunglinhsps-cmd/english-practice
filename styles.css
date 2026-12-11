@@ -1117,3 +1117,5 @@ body.booting > * { visibility: hidden; }
   .jr-cap { justify-content: center; }
   .jr-right .jr-chat { max-height: 380px; }
 }
+
+.jr-top-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }

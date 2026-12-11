@@ -6,7 +6,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "counter", sign: "CHECK-IN", lm: "✈️", props: ["🧳"], wall: "#e0f2fe" },
     title: "Làm thủ tục lên máy bay", skill: "Thủ tục sân bay • xử lý sự cố",
     intro: "Bạn đến sân bay Changi để bay về nhà. Bạn kéo vali đến quầy làm thủ tục.",
-    role: "Hành khách đi máy bay", npc: { name: "Mei Ling", ic: "👩🏻‍✈️", role: "Nhân viên quầy thủ tục", look: { skin: "#f8d5b8", hair: "bun", hc: "#1f1f1f", shirt: "#0e7490", hat: "cap" } },
+    role: "Hành khách đi máy bay", npc: { name: "Mei Ling", g: "f", ic: "👩🏻‍✈️", role: "Nhân viên quầy thủ tục", look: { skin: "#f8d5b8", hair: "bun", hc: "#1f1f1f", shirt: "#0e7490", hat: "cap" } },
     turns: [
       { npc: "Good afternoon. May I see your passport and booking reference, please?", vi: "Chào buổi chiều. Cho tôi xem hộ chiếu và mã đặt chỗ được không?",
         opts: [
@@ -46,7 +46,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "outdoor", sea: true, ground: "#fde7b0", sky: "#bae6fd", lm: "🌴", props: ["🏄"] },
     title: "Lớp học lướt sóng", skill: "Hiểu hướng dẫn • hỏi về an toàn",
     intro: "Bãi biển Kuta đầy nắng. Bạn đăng ký buổi học lướt sóng đầu tiên trong đời.",
-    role: "Học viên lướt sóng", npc: { name: "Wayan", ic: "🏄🏽‍♂️", role: "Huấn luyện viên lướt sóng", look: { skin: "#c68642", hair: "long", hc: "#2b1d14", shirt: "#f97316", hat: "none" } },
+    role: "Học viên lướt sóng", npc: { name: "Wayan", g: "m", ic: "🏄🏽‍♂️", role: "Huấn luyện viên lướt sóng", look: { skin: "#c68642", hair: "long", hc: "#2b1d14", shirt: "#f97316", hat: "none" } },
     turns: [
       { npc: "Hi! Is this your first time surfing?", vi: "Chào! Đây là lần đầu bạn lướt sóng à?",
         opts: [
@@ -86,7 +86,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "counter", sign: "ARRIVALS", lm: "🏔️", props: ["🛂"], wall: "#e2e8f0" },
     title: "Nhập cảnh ở sân bay", skill: "Trả lời câu hỏi chính thức",
     intro: "Bạn vừa hạ cánh ở Auckland sau chuyến bay dài. Bạn xếp hàng ở quầy kiểm tra nhập cảnh.",
-    role: "Du khách nhập cảnh", npc: { name: "Officer Ngata", ic: "👮🏽", role: "Nhân viên biên phòng", look: { skin: "#a86b3c", hair: "short", hc: "#1f1f1f", shirt: "#1e3a8a", hat: "cap", beard: true } },
+    role: "Du khách nhập cảnh", npc: { name: "Officer Ngata", g: "m", ic: "👮🏽", role: "Nhân viên biên phòng", look: { skin: "#a86b3c", hair: "short", hc: "#1f1f1f", shirt: "#1e3a8a", hat: "cap", beard: true } },
     turns: [
       { npc: "Kia ora. What's the purpose of your visit to New Zealand?", vi: "Xin chào. Mục đích chuyến thăm New Zealand của bạn là gì?",
         opts: [
@@ -126,7 +126,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "counter", sign: "FASHION", lm: "🗼", props: ["👕", "🛍️"], wall: "#fce7f3" },
     title: "Đổi hàng ở cửa hàng quần áo", skill: "Đổi trả hàng • mô tả vấn đề",
     intro: "Hôm qua bạn mua một chiếc áo khoác ở Myeongdong, về nhà mới thấy hơi chật. Bạn quay lại cửa hàng.",
-    role: "Khách muốn đổi hàng", npc: { name: "Ji-woo", ic: "👩🏻", role: "Nhân viên bán hàng", look: { skin: "#fbe0c8", hair: "long", hc: "#3b2417", shirt: "#ec4899", hat: "none" } },
+    role: "Khách muốn đổi hàng", npc: { name: "Ji-woo", g: "f", ic: "👩🏻", role: "Nhân viên bán hàng", look: { skin: "#fbe0c8", hair: "long", hc: "#3b2417", shirt: "#ec4899", hat: "none" } },
     turns: [
       { npc: "Hello! Can I help you with anything?", vi: "Xin chào! Tôi giúp gì được cho bạn?",
         opts: [
@@ -166,7 +166,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "outdoor", ground: "#d6d3d1", sky: "#fde68a", lm: "🏯", props: ["🚕"] },
     title: "Đi taxi trong thành phố", skill: "Nói điểm đến • hỏi giá • trò chuyện",
     intro: "Bạn vẫy một chiếc taxi trước khách sạn ở Bắc Kinh. Tài xế hạ cửa kính và mỉm cười.",
-    role: "Hành khách đi taxi", npc: { name: "Mr Wang", ic: "👨🏻", role: "Tài xế taxi", look: { skin: "#f3d2b3", hair: "short", hc: "#2b2b2b", shirt: "#facc15", hat: "cap", glasses: true } },
+    role: "Hành khách đi taxi", npc: { name: "Mr Wang", g: "m", ic: "👨🏻", role: "Tài xế taxi", look: { skin: "#f3d2b3", hair: "short", hc: "#2b2b2b", shirt: "#facc15", hat: "cap", glasses: true } },
     turns: [
       { npc: "Hello! Where to?", vi: "Chào! Đi đâu đây?",
         opts: [
@@ -206,7 +206,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "outdoor", ground: "#bbf7d0", sky: "#dbeafe", lm: "🏔️", props: ["🎒"] },
     title: "Chuẩn bị leo núi", skill: "Hỏi thông tin • xin lời khuyên",
     intro: "Ngày mai bạn bắt đầu chuyến trekking ở dãy Annapurna. Hướng dẫn viên đến gặp bạn ở nhà nghỉ.",
-    role: "Người đi trekking", npc: { name: "Pemba", ic: "🧗🏽‍♂️", role: "Hướng dẫn viên leo núi", look: { skin: "#b97a4f", hair: "short", hc: "#1f1f1f", shirt: "#dc2626", hat: "beanie" } },
+    role: "Người đi trekking", npc: { name: "Pemba", g: "m", ic: "🧗🏽‍♂️", role: "Hướng dẫn viên leo núi", look: { skin: "#b97a4f", hair: "short", hc: "#1f1f1f", shirt: "#dc2626", hat: "beanie" } },
     turns: [
       { npc: "Namaste! Are you ready for tomorrow's trek?", vi: "Namaste! Bạn sẵn sàng cho chuyến trekking ngày mai chưa?",
         opts: [
@@ -246,7 +246,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "counter", sign: "LOST & FOUND", lm: "🏙️", props: ["🎒"], wall: "#fef3c7" },
     title: "Báo mất đồ ở trung tâm thương mại", skill: "Mô tả đồ vật • kể lại sự việc",
     intro: "Bạn đang dạo trung tâm thương mại lớn nhất Dubai thì phát hiện chiếc ba lô đã biến mất!",
-    role: "Người bị mất đồ", npc: { name: "Mr Hassan", ic: "👳🏽‍♂️", role: "Nhân viên quầy đồ thất lạc", look: { skin: "#c68642", hair: "short", hc: "#1f1f1f", shirt: "#f8fafc", hat: "none", beard: true } },
+    role: "Người bị mất đồ", npc: { name: "Mr Hassan", g: "m", ic: "👳🏽‍♂️", role: "Nhân viên quầy đồ thất lạc", look: { skin: "#c68642", hair: "short", hc: "#1f1f1f", shirt: "#f8fafc", hat: "none", beard: true } },
     turns: [
       { npc: "Good evening. How can I help you?", vi: "Chào buổi tối. Tôi giúp gì được cho bạn?",
         opts: [
@@ -286,7 +286,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "outdoor", ground: "#f5d0a9", sky: "#fed7aa", lm: "🎈", props: ["🎈"] },
     title: "Chuyến khinh khí cầu bị hoãn", skill: "Đối phó với thay đổi • sắp xếp lại",
     intro: "4 giờ sáng ở Cappadocia, bạn háo hức chờ bay khinh khí cầu. Nhân viên công ty tour đi về phía bạn với vẻ mặt tiếc nuối.",
-    role: "Khách đi khinh khí cầu", npc: { name: "Elif", ic: "🧕🏻", role: "Nhân viên công ty tour", look: { skin: "#f1c9a5", hair: "long", hc: "#4a2c1a", shirt: "#7c3aed", hat: "scarf" } },
+    role: "Khách đi khinh khí cầu", npc: { name: "Elif", g: "f", ic: "🧕🏻", role: "Nhân viên công ty tour", look: { skin: "#f1c9a5", hair: "long", hc: "#4a2c1a", shirt: "#7c3aed", hat: "scarf" } },
     turns: [
       { npc: "Good morning. I'm afraid I have some bad news. The balloon flight has been cancelled because of strong wind.", vi: "Chào buổi sáng. Tiếc là có tin không vui. Chuyến bay khinh khí cầu bị huỷ vì gió mạnh.",
         opts: [
@@ -326,7 +326,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "outdoor", sea: true, ground: "#fde7b0", sky: "#bfdbfe", lm: "🐧", props: ["🐧"] },
     title: "Họp nhóm dự án bảo tồn", skill: "Đưa ý kiến • đồng ý / phản biện (giống Speaking Part 3)",
     intro: "Bạn làm tình nguyện viên ở bãi biển Boulders – nơi có đàn chim cánh cụt châu Phi. Trưởng nhóm muốn nghe ý kiến của bạn.",
-    role: "Tình nguyện viên bảo tồn", npc: { name: "Thabo", ic: "🧑🏿", role: "Điều phối viên tình nguyện", look: { skin: "#6b3e26", hair: "curly", hc: "#111111", shirt: "#16a34a", hat: "safari" } },
+    role: "Tình nguyện viên bảo tồn", npc: { name: "Thabo", g: "m", ic: "🧑🏿", role: "Điều phối viên tình nguyện", look: { skin: "#6b3e26", hair: "curly", hc: "#111111", shirt: "#16a34a", hat: "safari" } },
     turns: [
       { npc: "Thanks for joining our penguin project! We need ideas to protect the beach. What do you think we should do first?", vi: "Cảm ơn bạn tham gia dự án chim cánh cụt! Chúng ta cần ý tưởng bảo vệ bãi biển. Theo bạn nên làm gì trước?",
         opts: [
@@ -366,7 +366,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "table", wall: "#fed7aa", lm: "🕌", props: ["🫖", "🍵"] },
     title: "Được mời dùng trà ở nhà người dân", skill: "Nhận / từ chối lời mời • phép lịch sự",
     intro: "Sau khi giúp bạn tìm đường trong khu chợ, một người phụ nữ tốt bụng mời bạn về nhà uống trà bạc hà.",
-    role: "Khách được mời", npc: { name: "Fatima", ic: "🧕🏽", role: "Chủ nhà", look: { skin: "#d39a6a", hair: "long", hc: "#2b1d14", shirt: "#0d9488", hat: "scarf" } },
+    role: "Khách được mời", npc: { name: "Fatima", g: "f", ic: "🧕🏽", role: "Chủ nhà", look: { skin: "#d39a6a", hair: "long", hc: "#2b1d14", shirt: "#0d9488", hat: "scarf" } },
     turns: [
       { npc: "Welcome to our home! Please, sit down. Would you like some mint tea?", vi: "Chào mừng đến nhà chúng tôi! Mời ngồi. Bạn dùng chút trà bạc hà nhé?",
         opts: [

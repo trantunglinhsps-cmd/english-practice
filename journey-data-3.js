@@ -5,7 +5,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "table", wall: "#fde68a", lm: "⛪", props: ["🥤", "🗺️"] },
     title: "Làm quen bạn mới ở hostel", skill: "Small talk • hỏi đáp về bản thân (Speaking Part 1)",
     intro: "Buổi tối ở phòng sinh hoạt chung của hostel. Một cô gái cầm cốc nước đi tới bàn bạn đang ngồi.",
-    role: "Du khách ở hostel", npc: { name: "Lucía", ic: "👩🏽", role: "Du khách người Tây Ban Nha", look: { skin: "#e0ac7e", hair: "curly", hc: "#3b2417", shirt: "#e11d48", hat: "none" } },
+    role: "Du khách ở hostel", npc: { name: "Lucía", g: "f", ic: "👩🏽", role: "Du khách người Tây Ban Nha", look: { skin: "#e0ac7e", hair: "curly", hc: "#3b2417", shirt: "#e11d48", hat: "none" } },
     turns: [
       { npc: "Hi! Do you mind if I sit here?", vi: "Chào! Mình ngồi đây có phiền bạn không?",
         opts: [
@@ -45,7 +45,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "indoor", wall: "#fef9c3", lm: "🗼", props: ["🖼️"] },
     title: "Bàn luận về tranh ở bảo tàng Louvre", skill: "Nêu ý kiến • so sánh • đưa lý do",
     intro: "Bạn đứng trước bức Mona Lisa trong bảo tàng Louvre. Một hướng dẫn viên thân thiện bắt chuyện với bạn.",
-    role: "Khách tham quan bảo tàng", npc: { name: "Camille", ic: "👩🏼‍🎨", role: "Hướng dẫn viên bảo tàng", look: { skin: "#f8d5b8", hair: "bun", hc: "#8b5a2b", shirt: "#1e293b", hat: "none", glasses: true } },
+    role: "Khách tham quan bảo tàng", npc: { name: "Camille", g: "f", ic: "👩🏼‍🎨", role: "Hướng dẫn viên bảo tàng", look: { skin: "#f8d5b8", hair: "bun", hc: "#8b5a2b", shirt: "#1e293b", hat: "none", glasses: true } },
     turns: [
       { npc: "This is one of the most famous paintings in the world. What's your first impression?", vi: "Đây là một trong những bức tranh nổi tiếng nhất thế giới. Ấn tượng đầu tiên của bạn là gì?",
         opts: [
@@ -85,7 +85,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "counter", sign: "RESTAURANT", lm: "☘️", props: ["☎️", "📒"], wall: "#dcfce7" },
     title: "Gọi điện đặt bàn", skill: "Ngôn ngữ điện thoại • đánh vần tên",
     intro: "Bạn muốn đặt bàn cho 4 người ở một quán pub có nhạc truyền thống Ireland. Bạn gọi điện cho quán.",
-    role: "Người gọi điện đặt bàn", npc: { name: "Seán", ic: "👨🏻‍🦰", role: "Nhân viên nhà hàng", look: { skin: "#fbe3d0", hair: "short", hc: "#c2410c", shirt: "#15803d", hat: "none", beard: true } },
+    role: "Người gọi điện đặt bàn", npc: { name: "Seán", g: "m", ic: "👨🏻‍🦰", role: "Nhân viên nhà hàng", look: { skin: "#fbe3d0", hair: "short", hc: "#c2410c", shirt: "#15803d", hat: "none", beard: true } },
     turns: [
       { npc: "Good afternoon, The Brazen Head. Seán speaking.", vi: "Chào buổi chiều, quán The Brazen Head. Seán nghe đây.",
         opts: [
@@ -125,7 +125,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "counter", sign: "BIKE RENTAL", lm: "🌷", props: ["🚲"], wall: "#ffedd5" },
     title: "Thuê xe đạp", skill: "Hỏi giá • hỏi về quy định",
     intro: "Amsterdam là thành phố của xe đạp. Bạn ghé một cửa hàng cho thuê xe gần ga trung tâm.",
-    role: "Khách thuê xe đạp", npc: { name: "Daan", ic: "🧑🏼", role: "Nhân viên cho thuê xe", look: { skin: "#fbe3d0", hair: "short", hc: "#facc15", shirt: "#ea580c", hat: "none" } },
+    role: "Khách thuê xe đạp", npc: { name: "Daan", g: "m", ic: "🧑🏼", role: "Nhân viên cho thuê xe", look: { skin: "#fbe3d0", hair: "short", hc: "#facc15", shirt: "#ea580c", hat: "none" } },
     turns: [
       { npc: "Hi there! Looking to rent a bike?", vi: "Chào bạn! Muốn thuê xe đạp à?",
         opts: [
@@ -165,7 +165,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "table", wall: "#e0e7ff", lm: "🏰", props: ["🥨", "🔑"] },
     title: "Nhận phòng ở nhà host", skill: "Hỏi xin phép • quy tắc trong nhà",
     intro: "Bạn đến Berlin học trao đổi và ở cùng một gia đình người Đức. Bà chủ nhà mở cửa chào bạn.",
-    role: "Sinh viên ở homestay", npc: { name: "Mrs Becker", ic: "👵🏼", role: "Chủ nhà", look: { skin: "#fbe3d0", hair: "bun", hc: "#cbd5e1", shirt: "#7c3aed", hat: "none", glasses: true } },
+    role: "Sinh viên ở homestay", npc: { name: "Mrs Becker", g: "f", ic: "👵🏼", role: "Chủ nhà", look: { skin: "#fbe3d0", hair: "bun", hc: "#cbd5e1", shirt: "#7c3aed", hat: "none", glasses: true } },
     turns: [
       { npc: "Welcome! You must be tired after your journey. Come in!", vi: "Chào mừng! Đi đường chắc cháu mệt lắm. Vào đi!",
         opts: [
@@ -205,7 +205,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "counter", sign: "SKI RENTAL", lm: "🏔️", props: ["🎿", "⛷️"], wall: "#e0f2fe" },
     title: "Thuê đồ trượt tuyết", skill: "Kích cỡ • thử đồ • yêu cầu thay đổi",
     intro: "Zermatt phủ đầy tuyết trắng dưới chân núi Matterhorn. Bạn vào cửa hàng thuê đồ trượt tuyết.",
-    role: "Người mới tập trượt tuyết", npc: { name: "Luca", ic: "🧑🏻", role: "Nhân viên cho thuê đồ", look: { skin: "#f8d5b8", hair: "short", hc: "#6b4423", shirt: "#dc2626", hat: "beanie" } },
+    role: "Người mới tập trượt tuyết", npc: { name: "Luca", g: "m", ic: "🧑🏻", role: "Nhân viên cho thuê đồ", look: { skin: "#f8d5b8", hair: "short", hc: "#6b4423", shirt: "#dc2626", hat: "beanie" } },
     turns: [
       { npc: "Grüezi! What can I do for you?", vi: "Xin chào! Tôi giúp gì được cho bạn?",
         opts: [
@@ -245,7 +245,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "outdoor", sea: true, ground: "#f1f5f9", sky: "#bfdbfe", lm: "⛴️", props: ["🎫"] },
     title: "Lỡ chuyến phà", skill: "Giải quyết sự cố • đổi vé",
     intro: "Bạn chạy hết tốc lực xuống cảng Santorini nhưng chiếc phà đi Athens vừa rời bến!",
-    role: "Du khách bị lỡ phà", npc: { name: "Nikos", ic: "👨🏻‍✈️", role: "Nhân viên bán vé ở cảng", look: { skin: "#e8b98f", hair: "curly", hc: "#2b2b2b", shirt: "#2563eb", hat: "cap", mo: true } },
+    role: "Du khách bị lỡ phà", npc: { name: "Nikos", g: "m", ic: "👨🏻‍✈️", role: "Nhân viên bán vé ở cảng", look: { skin: "#e8b98f", hair: "curly", hc: "#2b2b2b", shirt: "#2563eb", hat: "cap", mo: true } },
     turns: [
       { npc: "Can I help you? You look worried.", vi: "Tôi giúp gì được không? Trông bạn lo lắng quá.",
         opts: [
@@ -285,7 +285,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "counter", sign: "LANGUAGE SCHOOL", lm: "🍁", props: ["📚"], wall: "#fee2e2" },
     title: "Đăng ký khoá học tiếng Anh", skill: "Hỏi thông tin khoá học • đăng ký",
     intro: "Bạn muốn luyện thi B2 ở Vancouver. Bạn đến văn phòng tư vấn của một trường ngôn ngữ.",
-    role: "Học viên muốn đăng ký", npc: { name: "Ms Taylor", ic: "👩🏾‍🏫", role: "Nhân viên tư vấn", look: { skin: "#8d5524", hair: "curly", hc: "#1a1a1a", shirt: "#b91c1c", hat: "none", glasses: true } },
+    role: "Học viên muốn đăng ký", npc: { name: "Ms Taylor", g: "f", ic: "👩🏾‍🏫", role: "Nhân viên tư vấn", look: { skin: "#8d5524", hair: "curly", hc: "#1a1a1a", shirt: "#b91c1c", hat: "none", glasses: true } },
     turns: [
       { npc: "Hi, welcome to Maple Language School. How can I help?", vi: "Chào bạn, chào mừng đến trường Maple. Tôi giúp gì được cho bạn?",
         opts: [
@@ -325,7 +325,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "table", wall: "#fef3c7", lm: "🦙", props: ["☕", "📷"] },
     title: "Kể chuyến đi Machu Picchu", skill: "Kể chuyện bằng các thì quá khứ",
     intro: "Bạn tình cờ gặp lại một người bạn cũ trong quán cà phê ở Cusco. Cô ấy rất muốn nghe về chuyến đi của bạn.",
-    role: "Người kể chuyện", npc: { name: "Sofía", ic: "👩🏽", role: "Bạn cũ", look: { skin: "#c68642", hair: "long", hc: "#1a1a1a", shirt: "#f59e0b", hat: "none" } },
+    role: "Người kể chuyện", npc: { name: "Sofía", g: "f", ic: "👩🏽", role: "Bạn cũ", look: { skin: "#c68642", hair: "long", hc: "#1a1a1a", shirt: "#f59e0b", hat: "none" } },
     turns: [
       { npc: "I can't believe we've bumped into each other here! What have you been up to?", vi: "Không thể tin mình lại tình cờ gặp nhau ở đây! Dạo này bạn làm gì?",
         opts: [
@@ -365,7 +365,7 @@ window.FCE_JOURNEY = (window.FCE_JOURNEY || []).concat([
     set: { type: "indoor", wall: "#fce7f3", lm: "💃", props: ["🎶"] },
     title: "Học nhảy tango", skill: "Xin lỗi • khen ngợi • nhờ làm lại",
     intro: "Bạn tham gia lớp học nhảy tango ở khu San Telmo. Thầy giáo mời bạn làm bạn nhảy để làm mẫu!",
-    role: "Học viên lớp tango", npc: { name: "Martín", ic: "🕺🏻", role: "Thầy dạy tango", look: { skin: "#e8b98f", hair: "short", hc: "#1a1a1a", shirt: "#111827", hat: "none", mo: true } },
+    role: "Học viên lớp tango", npc: { name: "Martín", g: "m", ic: "🕺🏻", role: "Thầy dạy tango", look: { skin: "#e8b98f", hair: "short", hc: "#1a1a1a", shirt: "#111827", hat: "none", mo: true } },
     turns: [
       { npc: "Welcome to the class! Have you ever danced tango before?", vi: "Chào mừng đến lớp! Bạn từng nhảy tango chưa?",
         opts: [
