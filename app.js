@@ -799,6 +799,7 @@
     ];
     document.getElementById("homeView").innerHTML = `<div class="page">
       <div class="page-head"><div><h1>${hello}, ${esc(name)}!</h1><p class="muted">Hôm nay bạn muốn luyện gì?</p></div></div>
+      ${window.FCEBuddy ? window.FCEBuddy.card() : ""}
       ${window.FCELevel ? window.FCELevel.homeCard() : ""}
       <div class="stats">
         <div class="stat"><div class="v">${h.length}</div><div class="l">Lần nộp đề</div></div>

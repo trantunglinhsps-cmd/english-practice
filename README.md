@@ -62,6 +62,7 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `write-data.js`, `write-data-2.js`, `write.js` | Luyện viết câu: 100 câu dịch (5 bài × 20), 120 câu viết lại (6 bài × 20) và 21 tranh tả bằng từ cho sẵn |
 | `vi-data.js` | Bản dịch tiếng Việt cho nút "🇻🇳 Dịch câu" (hiện sau khi Kiểm tra) ở Dictation, Viết lại câu và Tả tranh. Câu mới: thêm dòng `"câu tiếng Anh": "bản dịch"` vào `FCE_VI`; câu chưa có bản dịch sẽ có liên kết Google Dịch |
 | `grammar-data.js`, `grammar-data-2.js`, `grammar.js` | Tổng ôn kiến thức FCE (mục Học): 18 chủ đề ngữ pháp & từ vựng, mỗi chủ đề có lý thuyết và 15 bài tập (trắc nghiệm `o`/`a` hoặc điền từ `a: [đáp án]`). Thêm chủ đề: chép một mục trong `FCE_GRAMMAR` |
+| `buddy.js` | Bạn đồng hành ở trang Tổng quan: 8 nhân vật vẽ bằng SVG + phụ kiện (mũ, kính, đồ quàng cổ, đồ cầm tay, màu nền), một số món mở khoá theo cấp. Lưu ở khoá `buddy`. Thêm phụ kiện: thêm mục vào `HATS`/`EYES`/`NECK`/`HOLD` và hình vẽ tương ứng |
 | `editor.js` | Công cụ nhập đề |
 | `sync.js` | Đồng bộ tiến độ lên Firebase (hoặc server PHP nếu có) |
 

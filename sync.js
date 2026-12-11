@@ -8,7 +8,7 @@
   const API = (window.FCE_API_BASE || "../api/") + "fce_progress.php";
   /* Có BACKEND (Firebase – xem cloud.js): đồng bộ mọi mục của tài khoản. Không có: API PHP, chỉ các mục trong KEYS. */
   const BACKEND = window.FCE_SYNC_BACKEND || null;
-  const KEYS = ["sessions", "history", "customTests", "vocab", "dictation", "dictRate", "voice", "skills"];
+  const KEYS = ["sessions", "history", "customTests", "vocab", "dictation", "dictRate", "voice", "skills", "buddy"];
   const NS = window.FCE_NS;
   const SKIP = ["_sync", "view", "viewArg"];
   const syncable = name => BACKEND ? !SKIP.includes(name) : KEYS.includes(name);
