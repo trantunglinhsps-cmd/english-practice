@@ -273,7 +273,8 @@
     if (t === "a" || t === "an") return word === "a" || word === "an";
     return formsOf(t).has(word);
   }
-  function blankIn(w) {
+  // Trả về { text: câu có các chỗ trống, fills: từ thật trong câu ứng với từng chỗ trống (đúng dạng đã chia) }
+  function gapOf(w) {
     const toks = w.w.toLowerCase().split(/\s+/);
     const re = /[A-Za-z][A-Za-z'’-]*/g, words = [];
     let m; while ((m = re.exec(w.ex))) words.push({ s: m.index, e: m.index + m[0].length, t: m[0].toLowerCase().replace(/’/g, "'") });
@@ -290,10 +291,11 @@
       if (!ok) continue;
       let out = "", last = 0;
       hit.forEach(h => { out += w.ex.slice(last, words[h].s) + "_____"; last = words[h].e; });
-      return out + w.ex.slice(last);
+      return { text: out + w.ex.slice(last), fills: hit.map(h => w.ex.slice(words[h].s, words[h].e)) };
     }
     return null;
   }
+  const blankIn = w => { const g = gapOf(w); return g ? g.text : null; };
   function newGap(t) {
     const pool = shuffle(t.words.filter(w => blankIn(w))).slice(0, 10);
     st.gap = { qs: pool.map(w => {
@@ -310,7 +312,10 @@
         <div class="flash-actions"><button class="btn btn-ghost" data-v="tab" data-tab="list">Xem danh sách từ</button><button class="btn btn-primary" data-v="gapNew">Làm lại</button></div></div>`;
     }
     const q = z.qs[z.i], answered = q.picked !== null;
-    const sentence = esc(q.text).replace(/_____/g, `<span class="vgap ${answered ? (q.picked === q.w ? "ok" : "bad") : ""}">${answered ? esc(q.w.w) : "______"}</span>`);
+    // Mỗi chỗ trống chỉ hiện một từ của đáp án (cụm "cost of living" → cost | of | living)
+    const g = gapOf(q.w), fills = g && g.text === q.text ? g.fills : q.w.w.split(/\s+/);
+    let n = 0;
+    const sentence = esc(q.text).replace(/_____/g, () => `<span class="vgap ${answered ? (q.picked === q.w ? "ok" : "bad") : ""}">${answered ? esc(fills[n++] || "") : "______"}</span>`);
     return `<div class="panel">
       <div class="quiz-progress"><span>Câu ${z.i + 1}/${z.qs.length} • Chọn từ phù hợp điền vào chỗ trống</span><span>Điểm: ${z.score} • ${newRunBtn}</span></div>
       ${runBar(z.qs.map(qStatus), z.i)}

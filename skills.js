@@ -137,8 +137,19 @@
       parts.forEach(p => { p = p.trim(); if (!p) return; if (out.length && out[out.length - 1].length < 40) out[out.length - 1] += " " + p; else out.push(p); });
       return out;
     }
+    /* Giọng thu sẵn (tools/tts-gen.rb: Google → audio/<mã>.mp3; tools/tts-say.rb: giọng Mac → audio/<mã>.m4a), danh sách trong audio/manifest.js.
+       Mã = băm FNV-1a của "vai|câu" – phải giống hàm key() trong tools/tts-plan.js. Câu chưa có file thì đọc bằng giọng trình duyệt. */
+    function audioKey(role, text) {
+      const s = role + "|" + text; let h = 0x811c9dc5;
+      for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+      return h.toString(36);
+    }
+    const recorded = (role, text) => { const k = audioKey(role || "N", text); const v = window.FCE_AUDIO && window.FCE_AUDIO[k]; return v ? "audio/" + k + "." + (v === "m4a" ? "m4a" : "mp3") : null; };
+    const hasRecorded = () => !!(window.FCE_AUDIO && Object.keys(window.FCE_AUDIO).length);
+    let player = null;   // dùng lại một thẻ <audio> để iPhone/iPad cho phát liên tiếp sau lần bấm đầu tiên
+    const audioEl = () => player || (player = new Audio());
     let token = 0;
-    function stop() { token++; if (ok) speechSynthesis.cancel(); }
+    function stop() { token++; if (ok) speechSynthesis.cancel(); if (player) { player.onended = player.onerror = null; player.pause(); } }
     // segs: [{role, text}] hoặc {pause: ms} → danh sách câu (chunk) để phát và tua theo từng câu
     function chunkify(segs) {
       const chunks = [];
@@ -151,7 +162,8 @@
     function playChunks(chunks, opts) {
       opts = opts || {};
       stop();
-      if (!ok) { toast("Trình duyệt không hỗ trợ đọc văn bản. Hãy dùng Chrome, Edge hoặc Safari."); if (opts.onEnd) opts.onEnd(); return; }
+      const anyRecorded = chunks.some(c => !c.pause && recorded(c.role, c.text));
+      if (!ok && !anyRecorded) { toast("Trình duyệt không hỗ trợ đọc văn bản. Hãy dùng Chrome, Edge hoặc Safari."); if (opts.onEnd) opts.onEnd(); return; }
       const my = ++token;
       let i = opts.start || 0;
       const next = () => {
@@ -160,17 +172,36 @@
         if (opts.onChunk) opts.onChunk(i);
         const c = chunks[i++];
         if (c.pause) { setTimeout(next, c.pause); return; }
+        const src = recorded(c.role, c.text);
+        if (src) {
+          const a = audioEl();
+          let failed = false;
+          const fallback = () => { if (failed || my !== token) return; failed = true; speakTTS(c, () => setTimeout(next, 250)); };
+          a.onended = () => { if (my === token) setTimeout(next, 300); };
+          a.onerror = fallback;
+          a.src = src;
+          a.playbackRate = opts.rate || 1;
+          const pr = a.play();
+          if (pr && pr.catch) pr.catch(fallback);
+          return;
+        }
+        speakTTS(c, () => setTimeout(next, 250));
+      };
+      // Đọc một câu bằng giọng của trình duyệt (khi chưa có file thu sẵn hoặc file lỗi)
+      function speakTTS(c, done) {
+        if (!ok || my !== token) { done(); return; }
         const u = new SpeechSynthesisUtterance(c.text);
         const v = pick(c.role);
         if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
         u.rate = opts.rate || 1; u.pitch = pitch(c.role);
-        u.onend = () => setTimeout(next, 250);
-        u.onerror = () => setTimeout(next, 250);
+        u.onend = () => { if (my === token) done(); };
+        u.onerror = () => { if (my === token) done(); };
         speechSynthesis.speak(u);
-      };
+      }
       next();
     }
-    return { play, playChunks, chunkify, dur, stop, ok, voices: voiceApi, playing: () => ok && speechSynthesis.speaking };
+    return { play, playChunks, chunkify, dur, stop, ok, voices: voiceApi, hasRecorded,
+      playing: () => (ok && speechSynthesis.speaking) || !!(player && !player.paused) };
   })();
 
   /* ---------- Bảng chọn giọng đọc (dùng chung cho Listening và Speaking) ---------- */
@@ -185,6 +216,7 @@
   function stars(v) { const sc = TTS.voices.score(v); return sc >= 70 ? " ★★ tự nhiên" : sc >= 50 ? " ★ khá" : sc < 0 ? " (giọng máy cũ)" : ""; }
   // Trong bài làm chỉ hiện một dòng; chọn giọng ở Cài đặt → Giọng đọc (dùng cho cả web)
   function voiceLine(role) {
+    if (TTS.hasRecorded() && (!role || role === "N")) return `<div class="sk-vline">🎧 Giọng đọc: <strong>giọng AI thu sẵn</strong> (nhiều người nói, nhiều giọng vùng). Câu chưa thu sẽ đọc bằng giọng của trình duyệt.</div>`;
     if (!TTS.ok) return "";
     const v = TTS.voices.current(role || "N");
     return `<div class="sk-vline">🔊 Giọng đọc: <strong>${v ? esc(v.name) : "mặc định"}</strong>${v ? esc(stars(v)) : ""} <button class="link" data-go="settings:voice">Đổi giọng trong Cài đặt</button></div>`;
@@ -316,7 +348,7 @@
         return `<button class="part-tab ${i === s.part ? "active" : ""} ${n === x.questions.length ? "done" : ""}" data-sk-part="${i}"><span class="badge lis">LISTENING</span><span>Part ${x.n}</span><span class="count">${n}/${x.questions.length}</span>${sc}</button>`;
       }).join("");
       let body = `<div class="sk-card"><h2 class="rp-title">${esc(p.title)}</h2><p class="instructions">${esc(p.instructions)}</p>
-        <p class="muted sk-note">🔈 Âm thanh do giọng máy của trình duyệt đọc. ${exam ? "Thi thử: mỗi đoạn được phát <strong>hai lần liên tiếp</strong> như thi thật, chỉ một lượt; được tạm dừng nhưng không tua." : "Mỗi lượt nghe phát <strong>hai lần</strong> như thi thật. Luyện tập: kéo thanh tiến độ để tua, bấm ⏸ để tạm dừng, nghe lại bao nhiêu lượt tùy ý."}${dr && dr.only ? " <strong>Ôn câu sai:</strong> chỉ hiện các câu cần ôn, bài nghe vẫn phát đầy đủ." : ""}</p>${voiceLine("N")}`;
+        <p class="muted sk-note">${TTS.hasRecorded() ? "" : "🔈 Âm thanh do giọng máy của trình duyệt đọc. "}${exam ? "Thi thử: mỗi đoạn được phát <strong>hai lần liên tiếp</strong> như thi thật, chỉ một lượt; được tạm dừng nhưng không tua." : "Mỗi lượt nghe phát <strong>hai lần</strong> như thi thật. Luyện tập: kéo thanh tiến độ để tua, bấm ⏸ để tạm dừng, nghe lại bao nhiêu lượt tùy ý."}${dr && dr.only ? " <strong>Ôn câu sai:</strong> chỉ hiện các câu cần ôn, bài nghe vẫn phát đầy đủ." : ""}</p>${voiceLine("N")}`;
       if (!(p.type === "mc" && !p.script)) body += L.player(p, null);
       if (p.type === "match") {
         body += `<div class="sentence-bank"><h3>Các lựa chọn</h3>${Object.entries(p.options).map(([k, v]) => `<div class="sb-item"><span class="letter">${k}</span><span>${esc(v)}</span></div>`).join("")}</div>`;

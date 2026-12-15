@@ -1,1 +1,10 @@
 .DS_Store
+# Khoá API không bao giờ đưa lên GitHub
+*.key
+.fce-tts-key
+
+# Giọng Mac thu sẵn: chỉ dùng trên máy này, giấy phép macOS không cho đăng công khai
+audio/*.m4a
+audio/manifest-mac.js
+audio/cast-mac.json
+audio/*.part.*
