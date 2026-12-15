@@ -46,7 +46,7 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `firestore.rules` | Quyền truy cập dữ liệu, dán vào Firebase Console |
 | `FIREBASE.md` | Hướng dẫn bật Firebase từng bước |
 | `GOOGLE-TTS.md` | Hướng dẫn tạo giọng đọc AI thu sẵn cho Listening (Google Cloud TTS) |
-| `tools/tts-kokoro.rb`, `tools/tts-kokoro.html`, `tools/tts-manifest.rb` | Tạo giọng Listening bằng Kokoro (miễn phí, Apache 2.0, được đăng công khai): chạy `ruby tools/tts-kokoro.rb` rồi mở `http://localhost:8004`. Kết quả: `audio/kokoro/`, `audio/manifest.js`, `audio/cast-kokoro.json` |
+| `tools/tts-kokoro.rb`, `tools/tts-kokoro.html`, `tools/tts-manifest.rb` | Tạo giọng Listening và Dictation bằng Kokoro (miễn phí, Apache 2.0, được đăng công khai): chạy `ruby tools/tts-kokoro.rb` rồi mở `http://localhost:8004`. Kết quả: `audio/kokoro/`, `audio/manifest.js`, `audio/cast-kokoro.json` |
 | `tools/tts-gen.rb`, `tools/tts-plan.js` | Công cụ tạo file âm thanh bằng Google (trả phí sau phần miễn phí): `audio/<mã>.mp3`, `audio/manifest.js`, `audio/cast.json` |
 | `tools/tts-say.rb` | Giọng Mac miễn phí, **chỉ để tự học trên máy này** (giấy phép macOS không cho đăng công khai; đã có trong `.gitignore`): tạo `audio/<mã>.m4a` (`ruby tools/tts-say.rb --voices` để xem giọng) |
 | `steps.js` | Thanh tiến độ dạng ô số (bấm để xem lại câu đã làm) và khoá phím Enter sau khi chấm, dùng chung cho Dictation, Luyện viết câu, Từ vựng |
@@ -62,7 +62,7 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `de/skills-x1.js` … `de/skills-x10.js` | Listening/Writing/Speaking của Đề thi 1–10 |
 | `vocab-data.js`, `vocab-data-2.js`, `vocab-data-3.js`, `vocab.js` | Từ vựng theo chủ đề (20 chủ đề × 30 từ = 600 từ; `vocab-data-3.js` chứa 360 từ bổ sung kèm định nghĩa tiếng Anh) |
 | `vocab-defs.js` | Định nghĩa tiếng Anh của 240 từ đầu (dùng cho tab Đoán từ) |
-| `dictation-data.js`, `dictation-data-2.js`, `dictation-data-3.js`, `dictation.js` | Luyện dictation (15 bài × 20 câu) |
+| `dictation-data.js`, `dictation-data-2.js`, `dictation-data-3.js`, `dictation.js` | Luyện dictation (15 bài × 20 câu). Thêm hoặc sửa câu thì chạy lại `ruby tools/tts-kokoro.rb` để thu giọng |
 | `write-data.js`, `write-data-2.js`, `write.js` | Luyện viết câu: 100 câu dịch (5 bài × 20), 120 câu viết lại (6 bài × 20) và 21 tranh tả bằng từ cho sẵn |
 | `vi-data.js` | Bản dịch tiếng Việt cho nút "🇻🇳 Dịch câu" (hiện sau khi Kiểm tra) ở Dictation, Viết lại câu và Tả tranh. Câu mới: thêm dòng `"câu tiếng Anh": "bản dịch"` vào `FCE_VI`; câu chưa có bản dịch sẽ có liên kết Google Dịch |
 | `grammar-data.js`, `grammar-data-2.js`, `grammar.js` | Tổng ôn kiến thức FCE (mục Học): 18 chủ đề ngữ pháp & từ vựng, mỗi chủ đề có lý thuyết và 15 bài tập (trắc nghiệm `o`/`a` hoặc điền từ `a: [đáp án]`). Thêm chủ đề: chép một mục trong `FCE_GRAMMAR` |

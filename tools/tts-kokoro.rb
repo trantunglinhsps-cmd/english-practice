@@ -1,10 +1,10 @@
 # encoding: utf-8
-# Tạo giọng đọc Listening bằng Kokoro-82M: miễn phí, mã nguồn mở (Apache 2.0), được phép đăng công khai.
+# Tạo giọng đọc Listening và Dictation bằng Kokoro-82M: miễn phí, mã nguồn mở (Apache 2.0), được phép đăng công khai.
 # Kokoro chạy ngay trong trình duyệt trên máy này; file này là máy chủ nhỏ giao việc và lưu kết quả.
 #
 #   1. ruby tools/tts-kokoro.rb
 #   2. Mở http://localhost:8004 bằng Chrome/Edge, bấm "Bắt đầu". Dừng lúc nào cũng được, lần sau chạy tiếp câu còn thiếu.
-#      (?only=t3 chỉ làm đề 3; ?limit=10 làm thử 10 câu)
+#      (?only=t3 chỉ làm đề 3; ?only=dict chỉ làm Dictation; ?limit=10 làm thử 10 câu)
 #
 # Lần đầu trình duyệt tải mô hình từ huggingface.co và thư viện kokoro-js từ cdn.jsdelivr.net (cần mạng).
 # Kết quả: audio/kokoro/<mã>.m4a, audio/manifest.js, audio/cast-kokoro.json (giọng của từng đoạn; sửa được).
@@ -28,7 +28,7 @@ NARRATOR = "bf_emma"
 VOICES = { "F" => %w[bf_isabella af_heart af_bella af_sarah af_aoede af_kore],
            "M" => %w[bm_george bm_fable bm_lewis am_michael am_fenrir am_puck] }
 
-plan = IO.popen([JSC, "-e", "var window=this;", *Dir["de/skills-*.js"].sort, "tools/tts-plan.js"], &:read)
+plan = IO.popen([JSC, "-e", "var window=this;", *Dir["de/skills-*.js"].sort, "dictation-data.js", "dictation-data-2.js", "dictation-data-3.js", "tools/tts-plan.js"], &:read)
 abort "Không đọc được dữ liệu đề (jsc lỗi)." unless $?.success? && plan.start_with?("{")
 EXTRACTS = JSON.parse(plan)["extracts"]
 
@@ -43,7 +43,9 @@ EXTRACTS.each do |e|
   e["lines"].map { |l| l["role"] }.uniq.each do |r|
     next if c[r]
     next c[r] = NARRATOR if r == "N"
-    v = (VOICES[r[0] == "M" ? "M" : "F"] - c.values).min_by { |n| [in_part[part][n], total[n] / (n[0] == "b" ? 2.0 : 1.0), n] }
+    # Dictation (vai D): các câu trong bài xen kẽ nữ, nam
+    sex = r == "D" ? (e["id"][/\d+\z/].to_i.odd? ? "F" : "M") : (r[0] == "M" ? "M" : "F")
+    v = (VOICES[sex] - c.values).min_by { |n| [in_part[part][n], total[n] / (n[0] == "b" ? 2.0 : 1.0), n] }
     c[r] = v; total[v] += 1; in_part[part][v] += 1
   end
 end

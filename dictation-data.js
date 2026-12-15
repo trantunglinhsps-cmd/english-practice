@@ -1,4 +1,4 @@
-/* Bài luyện dictation (tự soạn). Mỗi bài gồm các câu được đọc bằng giọng đọc của trình duyệt. */
+/* Bài luyện dictation (tự soạn). Mỗi bài gồm các câu có giọng thu sẵn (tools/tts-kokoro.rb); câu mới chưa thu sẽ đọc bằng giọng của trình duyệt. */
 window.FCE_DICTATION = [
   {
     id: "daily", level: "B1", title: "Daily life", vi: "Cuộc sống hằng ngày",

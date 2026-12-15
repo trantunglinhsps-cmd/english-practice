@@ -766,7 +766,7 @@
       <div class="page-head"><div><h1>⚙️ Cài đặt</h1><p class="muted">Áp dụng cho toàn bộ web trên trình duyệt này.</p></div></div>
       <section class="set-card" id="setVoice">
         <h2>🔊 Giọng đọc</h2>
-        <p class="muted">Dùng cho bài nghe Listening, giám khảo Speaking, phát âm từ vựng và Dictation. <strong>Người dẫn</strong> là giọng chính (cũng dùng cho Từ vựng và Dictation); các giọng nam/nữ dùng cho nhân vật trong bài nghe.</p>
+        <p class="muted">Listening và Dictation đã có giọng AI thu sẵn. Giọng chọn ở đây dùng cho từ vựng, giám khảo Speaking, hành trình và đoạn Dictation bạn tự nhập. <strong>Người dẫn</strong> là giọng chính; các giọng nam/nữ dùng cho từng nhân vật.</p>
         <div id="voiceMount"></div>
       </section>
       <section class="set-card" id="setTheme">

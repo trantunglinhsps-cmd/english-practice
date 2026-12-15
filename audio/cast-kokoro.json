@@ -1413,5 +1413,905 @@
   "x9/p4": {
     "F": "bf_isabella",
     "M": "bm_lewis"
+  },
+  "dict/daily/1": {
+    "D": "af_heart"
+  },
+  "dict/daily/2": {
+    "D": "am_puck"
+  },
+  "dict/daily/3": {
+    "D": "af_kore"
+  },
+  "dict/daily/4": {
+    "D": "bm_fable"
+  },
+  "dict/daily/5": {
+    "D": "af_sarah"
+  },
+  "dict/daily/6": {
+    "D": "bm_george"
+  },
+  "dict/daily/7": {
+    "D": "bf_isabella"
+  },
+  "dict/daily/8": {
+    "D": "bm_lewis"
+  },
+  "dict/daily/9": {
+    "D": "af_aoede"
+  },
+  "dict/daily/10": {
+    "D": "am_fenrir"
+  },
+  "dict/daily/11": {
+    "D": "af_bella"
+  },
+  "dict/daily/12": {
+    "D": "am_michael"
+  },
+  "dict/daily/13": {
+    "D": "bf_isabella"
+  },
+  "dict/daily/14": {
+    "D": "bm_fable"
+  },
+  "dict/daily/15": {
+    "D": "af_heart"
+  },
+  "dict/daily/16": {
+    "D": "bm_george"
+  },
+  "dict/daily/17": {
+    "D": "af_kore"
+  },
+  "dict/daily/18": {
+    "D": "bm_lewis"
+  },
+  "dict/daily/19": {
+    "D": "af_sarah"
+  },
+  "dict/daily/20": {
+    "D": "am_puck"
+  },
+  "dict/travel/1": {
+    "D": "bf_isabella"
+  },
+  "dict/travel/2": {
+    "D": "bm_fable"
+  },
+  "dict/travel/3": {
+    "D": "af_aoede"
+  },
+  "dict/travel/4": {
+    "D": "bm_george"
+  },
+  "dict/travel/5": {
+    "D": "af_bella"
+  },
+  "dict/travel/6": {
+    "D": "bm_lewis"
+  },
+  "dict/travel/7": {
+    "D": "af_heart"
+  },
+  "dict/travel/8": {
+    "D": "am_fenrir"
+  },
+  "dict/travel/9": {
+    "D": "af_kore"
+  },
+  "dict/travel/10": {
+    "D": "am_michael"
+  },
+  "dict/travel/11": {
+    "D": "af_sarah"
+  },
+  "dict/travel/12": {
+    "D": "am_puck"
+  },
+  "dict/travel/13": {
+    "D": "bf_isabella"
+  },
+  "dict/travel/14": {
+    "D": "bm_fable"
+  },
+  "dict/travel/15": {
+    "D": "af_aoede"
+  },
+  "dict/travel/16": {
+    "D": "bm_george"
+  },
+  "dict/travel/17": {
+    "D": "af_bella"
+  },
+  "dict/travel/18": {
+    "D": "bm_lewis"
+  },
+  "dict/travel/19": {
+    "D": "af_heart"
+  },
+  "dict/travel/20": {
+    "D": "am_fenrir"
+  },
+  "dict/work/1": {
+    "D": "bf_isabella"
+  },
+  "dict/work/2": {
+    "D": "bm_fable"
+  },
+  "dict/work/3": {
+    "D": "af_kore"
+  },
+  "dict/work/4": {
+    "D": "bm_george"
+  },
+  "dict/work/5": {
+    "D": "af_sarah"
+  },
+  "dict/work/6": {
+    "D": "bm_lewis"
+  },
+  "dict/work/7": {
+    "D": "af_aoede"
+  },
+  "dict/work/8": {
+    "D": "am_michael"
+  },
+  "dict/work/9": {
+    "D": "af_bella"
+  },
+  "dict/work/10": {
+    "D": "am_puck"
+  },
+  "dict/work/11": {
+    "D": "af_heart"
+  },
+  "dict/work/12": {
+    "D": "am_fenrir"
+  },
+  "dict/work/13": {
+    "D": "bf_isabella"
+  },
+  "dict/work/14": {
+    "D": "bm_fable"
+  },
+  "dict/work/15": {
+    "D": "af_kore"
+  },
+  "dict/work/16": {
+    "D": "bm_george"
+  },
+  "dict/work/17": {
+    "D": "af_sarah"
+  },
+  "dict/work/18": {
+    "D": "bm_lewis"
+  },
+  "dict/work/19": {
+    "D": "af_aoede"
+  },
+  "dict/work/20": {
+    "D": "am_michael"
+  },
+  "dict/environment/1": {
+    "D": "bf_isabella"
+  },
+  "dict/environment/2": {
+    "D": "bm_fable"
+  },
+  "dict/environment/3": {
+    "D": "af_bella"
+  },
+  "dict/environment/4": {
+    "D": "bm_george"
+  },
+  "dict/environment/5": {
+    "D": "af_heart"
+  },
+  "dict/environment/6": {
+    "D": "bm_lewis"
+  },
+  "dict/environment/7": {
+    "D": "af_kore"
+  },
+  "dict/environment/8": {
+    "D": "am_puck"
+  },
+  "dict/environment/9": {
+    "D": "af_sarah"
+  },
+  "dict/environment/10": {
+    "D": "am_fenrir"
+  },
+  "dict/environment/11": {
+    "D": "af_aoede"
+  },
+  "dict/environment/12": {
+    "D": "am_michael"
+  },
+  "dict/environment/13": {
+    "D": "bf_isabella"
+  },
+  "dict/environment/14": {
+    "D": "bm_fable"
+  },
+  "dict/environment/15": {
+    "D": "af_bella"
+  },
+  "dict/environment/16": {
+    "D": "bm_george"
+  },
+  "dict/environment/17": {
+    "D": "af_heart"
+  },
+  "dict/environment/18": {
+    "D": "bm_lewis"
+  },
+  "dict/environment/19": {
+    "D": "af_kore"
+  },
+  "dict/environment/20": {
+    "D": "am_puck"
+  },
+  "dict/media/1": {
+    "D": "bf_isabella"
+  },
+  "dict/media/2": {
+    "D": "bm_fable"
+  },
+  "dict/media/3": {
+    "D": "af_sarah"
+  },
+  "dict/media/4": {
+    "D": "bm_george"
+  },
+  "dict/media/5": {
+    "D": "af_aoede"
+  },
+  "dict/media/6": {
+    "D": "bm_lewis"
+  },
+  "dict/media/7": {
+    "D": "af_bella"
+  },
+  "dict/media/8": {
+    "D": "am_fenrir"
+  },
+  "dict/media/9": {
+    "D": "af_heart"
+  },
+  "dict/media/10": {
+    "D": "am_michael"
+  },
+  "dict/media/11": {
+    "D": "af_kore"
+  },
+  "dict/media/12": {
+    "D": "am_puck"
+  },
+  "dict/media/13": {
+    "D": "bf_isabella"
+  },
+  "dict/media/14": {
+    "D": "bm_fable"
+  },
+  "dict/media/15": {
+    "D": "af_sarah"
+  },
+  "dict/media/16": {
+    "D": "bm_george"
+  },
+  "dict/media/17": {
+    "D": "af_aoede"
+  },
+  "dict/media/18": {
+    "D": "bm_lewis"
+  },
+  "dict/media/19": {
+    "D": "af_bella"
+  },
+  "dict/media/20": {
+    "D": "am_fenrir"
+  },
+  "dict/food/1": {
+    "D": "bf_isabella"
+  },
+  "dict/food/2": {
+    "D": "bm_fable"
+  },
+  "dict/food/3": {
+    "D": "af_heart"
+  },
+  "dict/food/4": {
+    "D": "bm_george"
+  },
+  "dict/food/5": {
+    "D": "af_kore"
+  },
+  "dict/food/6": {
+    "D": "bm_lewis"
+  },
+  "dict/food/7": {
+    "D": "af_sarah"
+  },
+  "dict/food/8": {
+    "D": "am_michael"
+  },
+  "dict/food/9": {
+    "D": "af_aoede"
+  },
+  "dict/food/10": {
+    "D": "am_puck"
+  },
+  "dict/food/11": {
+    "D": "af_bella"
+  },
+  "dict/food/12": {
+    "D": "am_fenrir"
+  },
+  "dict/food/13": {
+    "D": "bf_isabella"
+  },
+  "dict/food/14": {
+    "D": "bm_fable"
+  },
+  "dict/food/15": {
+    "D": "af_heart"
+  },
+  "dict/food/16": {
+    "D": "bm_george"
+  },
+  "dict/food/17": {
+    "D": "af_kore"
+  },
+  "dict/food/18": {
+    "D": "bm_lewis"
+  },
+  "dict/food/19": {
+    "D": "af_sarah"
+  },
+  "dict/food/20": {
+    "D": "am_michael"
+  },
+  "dict/shopping/1": {
+    "D": "bf_isabella"
+  },
+  "dict/shopping/2": {
+    "D": "bm_fable"
+  },
+  "dict/shopping/3": {
+    "D": "af_aoede"
+  },
+  "dict/shopping/4": {
+    "D": "bm_george"
+  },
+  "dict/shopping/5": {
+    "D": "af_bella"
+  },
+  "dict/shopping/6": {
+    "D": "bm_lewis"
+  },
+  "dict/shopping/7": {
+    "D": "af_heart"
+  },
+  "dict/shopping/8": {
+    "D": "am_puck"
+  },
+  "dict/shopping/9": {
+    "D": "af_kore"
+  },
+  "dict/shopping/10": {
+    "D": "am_fenrir"
+  },
+  "dict/shopping/11": {
+    "D": "af_sarah"
+  },
+  "dict/shopping/12": {
+    "D": "am_michael"
+  },
+  "dict/shopping/13": {
+    "D": "bf_isabella"
+  },
+  "dict/shopping/14": {
+    "D": "bm_fable"
+  },
+  "dict/shopping/15": {
+    "D": "af_aoede"
+  },
+  "dict/shopping/16": {
+    "D": "bm_george"
+  },
+  "dict/shopping/17": {
+    "D": "af_bella"
+  },
+  "dict/shopping/18": {
+    "D": "bm_lewis"
+  },
+  "dict/shopping/19": {
+    "D": "af_heart"
+  },
+  "dict/shopping/20": {
+    "D": "am_puck"
+  },
+  "dict/health/1": {
+    "D": "bf_isabella"
+  },
+  "dict/health/2": {
+    "D": "bm_fable"
+  },
+  "dict/health/3": {
+    "D": "af_kore"
+  },
+  "dict/health/4": {
+    "D": "bm_george"
+  },
+  "dict/health/5": {
+    "D": "af_sarah"
+  },
+  "dict/health/6": {
+    "D": "bm_lewis"
+  },
+  "dict/health/7": {
+    "D": "af_aoede"
+  },
+  "dict/health/8": {
+    "D": "am_fenrir"
+  },
+  "dict/health/9": {
+    "D": "af_bella"
+  },
+  "dict/health/10": {
+    "D": "am_michael"
+  },
+  "dict/health/11": {
+    "D": "af_heart"
+  },
+  "dict/health/12": {
+    "D": "am_puck"
+  },
+  "dict/health/13": {
+    "D": "bf_isabella"
+  },
+  "dict/health/14": {
+    "D": "bm_fable"
+  },
+  "dict/health/15": {
+    "D": "af_kore"
+  },
+  "dict/health/16": {
+    "D": "bm_george"
+  },
+  "dict/health/17": {
+    "D": "af_sarah"
+  },
+  "dict/health/18": {
+    "D": "bm_lewis"
+  },
+  "dict/health/19": {
+    "D": "af_aoede"
+  },
+  "dict/health/20": {
+    "D": "am_fenrir"
+  },
+  "dict/sport/1": {
+    "D": "bf_isabella"
+  },
+  "dict/sport/2": {
+    "D": "bm_fable"
+  },
+  "dict/sport/3": {
+    "D": "af_bella"
+  },
+  "dict/sport/4": {
+    "D": "bm_george"
+  },
+  "dict/sport/5": {
+    "D": "af_heart"
+  },
+  "dict/sport/6": {
+    "D": "bm_lewis"
+  },
+  "dict/sport/7": {
+    "D": "af_kore"
+  },
+  "dict/sport/8": {
+    "D": "am_michael"
+  },
+  "dict/sport/9": {
+    "D": "af_sarah"
+  },
+  "dict/sport/10": {
+    "D": "am_puck"
+  },
+  "dict/sport/11": {
+    "D": "af_aoede"
+  },
+  "dict/sport/12": {
+    "D": "am_fenrir"
+  },
+  "dict/sport/13": {
+    "D": "bf_isabella"
+  },
+  "dict/sport/14": {
+    "D": "bm_fable"
+  },
+  "dict/sport/15": {
+    "D": "af_bella"
+  },
+  "dict/sport/16": {
+    "D": "bm_george"
+  },
+  "dict/sport/17": {
+    "D": "af_heart"
+  },
+  "dict/sport/18": {
+    "D": "bm_lewis"
+  },
+  "dict/sport/19": {
+    "D": "af_kore"
+  },
+  "dict/sport/20": {
+    "D": "am_michael"
+  },
+  "dict/relationships/1": {
+    "D": "bf_isabella"
+  },
+  "dict/relationships/2": {
+    "D": "bm_fable"
+  },
+  "dict/relationships/3": {
+    "D": "af_sarah"
+  },
+  "dict/relationships/4": {
+    "D": "bm_george"
+  },
+  "dict/relationships/5": {
+    "D": "af_aoede"
+  },
+  "dict/relationships/6": {
+    "D": "bm_lewis"
+  },
+  "dict/relationships/7": {
+    "D": "af_bella"
+  },
+  "dict/relationships/8": {
+    "D": "am_puck"
+  },
+  "dict/relationships/9": {
+    "D": "af_heart"
+  },
+  "dict/relationships/10": {
+    "D": "am_fenrir"
+  },
+  "dict/relationships/11": {
+    "D": "af_kore"
+  },
+  "dict/relationships/12": {
+    "D": "am_michael"
+  },
+  "dict/relationships/13": {
+    "D": "bf_isabella"
+  },
+  "dict/relationships/14": {
+    "D": "bm_fable"
+  },
+  "dict/relationships/15": {
+    "D": "af_sarah"
+  },
+  "dict/relationships/16": {
+    "D": "bm_george"
+  },
+  "dict/relationships/17": {
+    "D": "af_aoede"
+  },
+  "dict/relationships/18": {
+    "D": "bm_lewis"
+  },
+  "dict/relationships/19": {
+    "D": "af_bella"
+  },
+  "dict/relationships/20": {
+    "D": "am_puck"
+  },
+  "dict/education/1": {
+    "D": "bf_isabella"
+  },
+  "dict/education/2": {
+    "D": "bm_fable"
+  },
+  "dict/education/3": {
+    "D": "af_heart"
+  },
+  "dict/education/4": {
+    "D": "bm_george"
+  },
+  "dict/education/5": {
+    "D": "af_kore"
+  },
+  "dict/education/6": {
+    "D": "bm_lewis"
+  },
+  "dict/education/7": {
+    "D": "af_sarah"
+  },
+  "dict/education/8": {
+    "D": "am_fenrir"
+  },
+  "dict/education/9": {
+    "D": "af_aoede"
+  },
+  "dict/education/10": {
+    "D": "am_michael"
+  },
+  "dict/education/11": {
+    "D": "af_bella"
+  },
+  "dict/education/12": {
+    "D": "am_puck"
+  },
+  "dict/education/13": {
+    "D": "bf_isabella"
+  },
+  "dict/education/14": {
+    "D": "bm_fable"
+  },
+  "dict/education/15": {
+    "D": "af_heart"
+  },
+  "dict/education/16": {
+    "D": "bm_george"
+  },
+  "dict/education/17": {
+    "D": "af_kore"
+  },
+  "dict/education/18": {
+    "D": "bm_lewis"
+  },
+  "dict/education/19": {
+    "D": "af_sarah"
+  },
+  "dict/education/20": {
+    "D": "am_fenrir"
+  },
+  "dict/science/1": {
+    "D": "bf_isabella"
+  },
+  "dict/science/2": {
+    "D": "bm_fable"
+  },
+  "dict/science/3": {
+    "D": "af_aoede"
+  },
+  "dict/science/4": {
+    "D": "bm_george"
+  },
+  "dict/science/5": {
+    "D": "af_bella"
+  },
+  "dict/science/6": {
+    "D": "bm_lewis"
+  },
+  "dict/science/7": {
+    "D": "af_heart"
+  },
+  "dict/science/8": {
+    "D": "am_michael"
+  },
+  "dict/science/9": {
+    "D": "af_kore"
+  },
+  "dict/science/10": {
+    "D": "am_puck"
+  },
+  "dict/science/11": {
+    "D": "af_sarah"
+  },
+  "dict/science/12": {
+    "D": "am_fenrir"
+  },
+  "dict/science/13": {
+    "D": "bf_isabella"
+  },
+  "dict/science/14": {
+    "D": "bm_fable"
+  },
+  "dict/science/15": {
+    "D": "af_aoede"
+  },
+  "dict/science/16": {
+    "D": "bm_george"
+  },
+  "dict/science/17": {
+    "D": "af_bella"
+  },
+  "dict/science/18": {
+    "D": "bm_lewis"
+  },
+  "dict/science/19": {
+    "D": "af_heart"
+  },
+  "dict/science/20": {
+    "D": "am_michael"
+  },
+  "dict/city/1": {
+    "D": "bf_isabella"
+  },
+  "dict/city/2": {
+    "D": "bm_fable"
+  },
+  "dict/city/3": {
+    "D": "af_kore"
+  },
+  "dict/city/4": {
+    "D": "bm_george"
+  },
+  "dict/city/5": {
+    "D": "af_sarah"
+  },
+  "dict/city/6": {
+    "D": "bm_lewis"
+  },
+  "dict/city/7": {
+    "D": "af_aoede"
+  },
+  "dict/city/8": {
+    "D": "am_puck"
+  },
+  "dict/city/9": {
+    "D": "af_bella"
+  },
+  "dict/city/10": {
+    "D": "am_fenrir"
+  },
+  "dict/city/11": {
+    "D": "af_heart"
+  },
+  "dict/city/12": {
+    "D": "am_michael"
+  },
+  "dict/city/13": {
+    "D": "bf_isabella"
+  },
+  "dict/city/14": {
+    "D": "bm_fable"
+  },
+  "dict/city/15": {
+    "D": "af_kore"
+  },
+  "dict/city/16": {
+    "D": "bm_george"
+  },
+  "dict/city/17": {
+    "D": "af_sarah"
+  },
+  "dict/city/18": {
+    "D": "bm_lewis"
+  },
+  "dict/city/19": {
+    "D": "af_aoede"
+  },
+  "dict/city/20": {
+    "D": "am_puck"
+  },
+  "dict/culture/1": {
+    "D": "bf_isabella"
+  },
+  "dict/culture/2": {
+    "D": "bm_fable"
+  },
+  "dict/culture/3": {
+    "D": "af_bella"
+  },
+  "dict/culture/4": {
+    "D": "bm_george"
+  },
+  "dict/culture/5": {
+    "D": "af_heart"
+  },
+  "dict/culture/6": {
+    "D": "bm_lewis"
+  },
+  "dict/culture/7": {
+    "D": "af_kore"
+  },
+  "dict/culture/8": {
+    "D": "am_fenrir"
+  },
+  "dict/culture/9": {
+    "D": "af_sarah"
+  },
+  "dict/culture/10": {
+    "D": "am_michael"
+  },
+  "dict/culture/11": {
+    "D": "af_aoede"
+  },
+  "dict/culture/12": {
+    "D": "am_puck"
+  },
+  "dict/culture/13": {
+    "D": "bf_isabella"
+  },
+  "dict/culture/14": {
+    "D": "bm_fable"
+  },
+  "dict/culture/15": {
+    "D": "af_bella"
+  },
+  "dict/culture/16": {
+    "D": "bm_george"
+  },
+  "dict/culture/17": {
+    "D": "af_heart"
+  },
+  "dict/culture/18": {
+    "D": "bm_lewis"
+  },
+  "dict/culture/19": {
+    "D": "af_kore"
+  },
+  "dict/culture/20": {
+    "D": "am_fenrir"
+  },
+  "dict/grammar/1": {
+    "D": "bf_isabella"
+  },
+  "dict/grammar/2": {
+    "D": "bm_fable"
+  },
+  "dict/grammar/3": {
+    "D": "af_sarah"
+  },
+  "dict/grammar/4": {
+    "D": "bm_george"
+  },
+  "dict/grammar/5": {
+    "D": "af_aoede"
+  },
+  "dict/grammar/6": {
+    "D": "bm_lewis"
+  },
+  "dict/grammar/7": {
+    "D": "af_bella"
+  },
+  "dict/grammar/8": {
+    "D": "am_michael"
+  },
+  "dict/grammar/9": {
+    "D": "af_heart"
+  },
+  "dict/grammar/10": {
+    "D": "am_puck"
+  },
+  "dict/grammar/11": {
+    "D": "af_kore"
+  },
+  "dict/grammar/12": {
+    "D": "am_fenrir"
+  },
+  "dict/grammar/13": {
+    "D": "bf_isabella"
+  },
+  "dict/grammar/14": {
+    "D": "bm_fable"
+  },
+  "dict/grammar/15": {
+    "D": "af_sarah"
+  },
+  "dict/grammar/16": {
+    "D": "bm_george"
+  },
+  "dict/grammar/17": {
+    "D": "af_aoede"
+  },
+  "dict/grammar/18": {
+    "D": "bm_lewis"
+  },
+  "dict/grammar/19": {
+    "D": "af_bella"
+  },
+  "dict/grammar/20": {
+    "D": "am_michael"
   }
 }

@@ -46,5 +46,9 @@ Object.keys(window.FCE_SKILLS || {}).sort().forEach(function (tid) {
     }
   });
 });
+/* Dictation: mỗi câu là một file riêng, không chia nhỏ, vai "D" (khớp với dictation.js). Chỉ có khi nạp dictation-data*.js. */
+(window.FCE_DICTATION || []).forEach(function (s) {
+  s.sentences.forEach(function (t, i) { add("dict/" + s.id + "/" + (i + 1), [{ role: "D", text: t, key: key("D", t) }]); });
+});
 extracts.unshift({ id: "narrator", lines: narr });
 print(JSON.stringify({ extracts: extracts }));

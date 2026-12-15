@@ -1,4 +1,4 @@
-/* FCE Practice AI – luyện nghe chép chính tả (dictation) bằng giọng đọc của trình duyệt.
+/* FCE Practice AI – luyện nghe chép chính tả (dictation). Câu có sẵn dùng giọng thu trước (audio/kokoro, vai "D"); đoạn tự nhập dùng giọng trình duyệt.
    So sánh từng từ với câu gốc, hiện từ đúng / sai / thiếu và độ chính xác. */
 (function () {
   "use strict";
@@ -32,7 +32,7 @@
   }
   const resumeOf = id => { const c = cur[id]; return c && (c.i > 0 || (c.results || []).some(Boolean) || (c.values || []).some(v => v && v.trim())) ? c : null; };
   function loadItem(i) {
-    st.i = i; st.value = st.values[i] || ""; st.plays = 0;
+    st.i = i; st.value = st.values[i] || ""; st.plays = 0; st.playing = false;
     st.checked = !!(st.results[i] && !st.results[i].skip);
   }
   const statusOf = r => !r ? "" : r.skip ? "skip" : r.acc === 100 ? "ok" : r.acc >= 80 ? "half" : "bad";
@@ -68,7 +68,7 @@
   function play(rate) {
     const set = curSet(); if (!set) return;
     st.plays++; st.playing = true; updatePlayer();
-    S().speak(set.sentences[st.i], { rate: rate || st.rate, onend: () => { st.playing = false; updatePlayer(); } });
+    S().speak(set.sentences[st.i], { rec: "D", rate: rate || st.rate, onend: () => { st.playing = false; updatePlayer(); } });
   }
   function updatePlayer() {
     const b = root.querySelector("#playBtn"); if (b) { b.classList.toggle("playing", st.playing); b.textContent = st.playing ? "■" : "▶"; }
@@ -81,11 +81,11 @@
     const set = curSet();
     if (st.i >= set.sentences.length) return renderSummary(set);
     const total = set.sentences.length, r = st.checked ? st.results[st.i] : null;
-    const voices = S().voices(), cv = S().current();
+    const voices = S().voices(), cv = S().current(), rec = S().recorded("D", set.sentences[st.i]);
     root.innerHTML = `<div class="page">
       <button class="back" data-d="back">← Chọn bài khác</button>
       <div class="page-head"><div><h1>🎧 ${esc(set.title)}</h1><p class="muted">${esc(set.vi || "")}${set.level ? " • Trình độ " + esc(set.level) : ""} • Câu ${st.i + 1}/${total}</p></div></div>
-      ${S().available ? "" : `<div class="ed-errors">Trình duyệt này không hỗ trợ giọng đọc. Hãy dùng Chrome, Edge hoặc Safari bản mới.</div>`}
+      ${S().available || rec ? "" : `<div class="ed-errors">Trình duyệt này không hỗ trợ giọng đọc. Hãy dùng Chrome, Edge hoặc Safari bản mới.</div>`}
       <div class="panel">
         ${Steps().html(set.sentences.map((_, k) => statusOf(st.results[k])), st.i, "data-d")}
         <div class="player" data-css="margin-top:16px">
@@ -94,7 +94,7 @@
           <button class="btn btn-ghost sm" data-d="slow">🐢 Nghe chậm</button>
           <label class="ed-field inline"><span>Tốc độ</span>
             <select class="input sel" data-d-change="rate">${[[0.7, "Chậm"], [0.85, "Vừa"], [1, "Bình thường"]].map(([v, l]) => `<option value="${v}" ${Number(st.rate) === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
-          ${voices.length ? `<span class="ed-field inline d-voice"><span>Giọng</span><strong>${cv ? esc(cv.name) : "mặc định"}</strong><button class="link" data-go="settings:voice">Đổi trong Cài đặt</button></span>` : ""}
+          ${rec ? `<span class="ed-field inline d-voice"><span>Giọng</span><strong>AI thu sẵn</strong></span>` : voices.length ? `<span class="ed-field inline d-voice"><span>Giọng</span><strong>${cv ? esc(cv.name) : "mặc định"}</strong><button class="link" data-go="settings:voice">Đổi trong Cài đặt</button></span>` : ""}
         </div>
         <textarea class="input dict-input ${r ? (r.acc === 100 ? "correct" : "wrong") : ""}" id="dictInput" placeholder="Gõ câu bạn nghe được…" spellcheck="false" autocapitalize="off" ${st.checked ? "disabled" : ""}>${esc(st.value)}</textarea>
         <div class="legend"><span><span class="kbd">Enter</span> ${st.checked ? "sang câu tiếp" : "kiểm tra"}</span><span><span class="kbd">Shift</span>+<span class="kbd">Enter</span> xuống dòng</span><span><span class="kbd">Ctrl</span>+<span class="kbd">Space</span> nghe lại</span></div>
@@ -117,7 +117,7 @@
   function renderSets() {
     root.innerHTML = `<div class="page">
       <div class="page-head"><div><h1>Luyện Dictation</h1><p class="muted">Nghe câu tiếng Anh và chép lại chính xác. Hệ thống so từng từ và chỉ ra từ sai, từ thiếu. Nên đeo tai nghe để nghe rõ hơn.</p></div></div>
-      ${S().available ? "" : `<div class="ed-errors">Trình duyệt này không hỗ trợ giọng đọc. Hãy dùng Chrome, Edge hoặc Safari bản mới.</div>`}
+      ${S().available || S().recorded("D", SETS[0].sentences[0]) ? "" : `<div class="ed-errors">Trình duyệt này không hỗ trợ giọng đọc. Hãy dùng Chrome, Edge hoặc Safari bản mới.</div>`}
       <div class="set-grid">${SETS.map(s => {
         const p = progress[s.id];
         return `<div class="exam-card"><div class="ed-row"><span class="badge read">${esc(s.level)}</span><span class="t">${esc(s.title)}</span></div>

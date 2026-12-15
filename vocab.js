@@ -25,6 +25,20 @@
     const saved = store.get("voice", "");
     return voices.find(v => v.voiceURI === saved) || voices.find(v => /en-GB/i.test(v.lang)) || voices.find(v => /en-US/i.test(v.lang)) || voices[0] || null;
   }
+  // Phát file thu sẵn; dùng lại một thẻ <audio> để iPhone/iPad cho phát tiếp sau lần bấm đầu tiên
+  let player = null;
+  function stopPlayer() { if (player) { player.onended = player.onerror = null; player.pause(); } }
+  function playFile(src, rate, onend, fallback) {
+    const a = player || (player = new Audio());
+    let over = false;
+    const once = fn => () => { if (over) return; over = true; a.onended = a.onerror = null; if (fn) fn(); };
+    const failed = once(fallback);
+    a.onended = once(onend); a.onerror = failed;
+    a.src = src; a.defaultPlaybackRate = a.playbackRate = rate;
+    const mine = a.onerror, pr = a.play();
+    // Bị dừng hoặc chuyển câu giữa chừng (AbortError) thì không đọc lại bằng giọng trình duyệt
+    if (pr && pr.catch) pr.catch(() => { if (a.onerror === mine) failed(); });
+  }
   window.FCESpeak = {
     available: !!synth,
     voices: () => voices,
@@ -35,9 +49,12 @@
       if (v && window.FCESkills && window.FCESkills.setVoice) window.FCESkills.setVoice("N", v.name);
     },
     speak(text, opts) {
-      if (!synth) { toast("Trình duyệt không hỗ trợ đọc văn bản."); return; }
       opts = opts || {};
-      synth.cancel();
+      this.stop();
+      // opts.rec: vai của file thu sẵn (D = Dictation); câu chưa thu hoặc file lỗi thì đọc bằng giọng trình duyệt
+      const src = opts.rec && this.recorded(opts.rec, text);
+      if (src) { playFile(src, opts.rate || 1, opts.onend, () => this.speak(text, Object.assign({}, opts, { rec: "" }))); return; }
+      if (!synth) { toast("Trình duyệt không hỗ trợ đọc văn bản."); if (opts.onend) opts.onend(); return; }
       const u = new SpeechSynthesisUtterance(text);
       // opts.role: vai giọng (M, F, M2, F2) chọn ở Cài đặt → Giọng đọc; không có thì dùng giọng Người dẫn
       const v = (opts.role && window.FCESkills && window.FCESkills.voice && window.FCESkills.voice(opts.role)) || currentVoice();
@@ -47,7 +64,8 @@
       if (opts.onend) { u.onend = opts.onend; u.onerror = opts.onend; }
       synth.speak(u);
     },
-    stop() { if (synth) synth.cancel(); }
+    recorded: (role, text) => window.FCESkills && window.FCESkills.recorded ? window.FCESkills.recorded(role, text) : null,
+    stop() { stopPlayer(); if (synth) synth.cancel(); }
   };
   const speak = t => window.FCESpeak.speak(t, { rate: 0.9 });
 

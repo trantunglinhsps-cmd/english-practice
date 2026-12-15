@@ -200,7 +200,7 @@
       }
       next();
     }
-    return { play, playChunks, chunkify, dur, stop, ok, voices: voiceApi, hasRecorded,
+    return { play, playChunks, chunkify, dur, stop, ok, voices: voiceApi, hasRecorded, recorded,
       playing: () => (ok && speechSynthesis.speaking) || !!(player && !player.paused) };
   })();
 
@@ -1049,6 +1049,7 @@
       return s.answers.done ? { cls: "done", sub: "Đã luyện" } : { cls: "todo", sub: "Chưa làm" };
     },
     mountVoices,
+    recorded: TTS.recorded,   // (vai, câu) → đường dẫn file thu sẵn hoặc null
     voice: role => TTS.voices.current(role || "N"),
     setVoice: (role, name) => TTS.voices.setPref(role, name),
     startExam(testId, paper) {
