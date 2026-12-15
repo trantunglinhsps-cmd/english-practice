@@ -31,17 +31,21 @@
     return s;
   }
 /* Giọng đọc: nhân vật bản địa đọc giọng nam/nữ theo npc.g; câu của bạn đọc bằng giọng bạn chọn (journeyVoice: f/m).
-   Bạn dùng vai giọng thứ hai (F2/M2) để khác giọng nhân vật khi hai bên cùng giới. */
+   Có file thu sẵn (tools/tts-kokoro.rb) thì phát file: vai "J:<mã nước>" cho nhân vật, "JF"/"JM" cho bạn.
+   Chưa có thì đọc bằng giọng trình duyệt; bạn dùng vai giọng thứ hai (F2/M2) để khác giọng nhân vật khi hai bên cùng giới. */
 const myVoice = () => (get("journeyVoice", "f") === "m" ? "m" : "f");
 const npcRole = () => (G && G.c.npc.g === "f" ? "F" : "M");
 const myRole = () => (myVoice() === "m" ? "M2" : "F2");
 function say(t, who) {
-  if (!(window.FCESpeak && window.FCESpeak.available)) return;
+  if (!window.FCESpeak) return;
+  const rec = who === "me" ? (myVoice() === "m" ? "JM" : "JF") : G ? "J:" + G.c.id : "";
+  const has = !!(rec && window.FCESpeak.recorded(rec, t));
+  if (!has && !window.FCESpeak.available) return;
   const role = who === "me" ? myRole() : who === "npc" ? npcRole() : null;
   let pitch = 1;
   const V = window.FCESkills && window.FCESkills.voice;
   if (who === "me" && V && V(myRole()) && V(myRole()) === V(npcRole())) pitch = myVoice() === "m" ? 0.88 : 1.15; // buộc dùng chung giọng thì đổi cao độ
-  window.FCESpeak.speak(t, { rate: 0.92, role, pitch });
+  window.FCESpeak.speak(t, { rec, rate: has ? 1 : 0.92, role, pitch });
 }
 const voiceBtn = () => `<button class="btn btn-ghost btn-sm" data-jr="myvoice" title="Giọng đọc câu trả lời của bạn">${myVoice() === "m" ? "👨 Giọng của bạn: Nam" : "👩 Giọng của bạn: Nữ"}</button>`;
   const auto = () => get("journeyAuto", true);

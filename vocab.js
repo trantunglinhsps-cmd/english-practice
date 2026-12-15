@@ -51,7 +51,7 @@
     speak(text, opts) {
       opts = opts || {};
       this.stop();
-      // opts.rec: vai của file thu sẵn (D = Dictation); câu chưa thu hoặc file lỗi thì đọc bằng giọng trình duyệt
+      // opts.rec: vai của file thu sẵn (D = Dictation, J… = Hành trình); câu chưa thu hoặc file lỗi thì đọc bằng giọng trình duyệt
       const src = opts.rec && this.recorded(opts.rec, text);
       if (src) { playFile(src, opts.rate || 1, opts.onend, () => this.speak(text, Object.assign({}, opts, { rec: "" }))); return; }
       if (!synth) { toast("Trình duyệt không hỗ trợ đọc văn bản."); if (opts.onend) opts.onend(); return; }

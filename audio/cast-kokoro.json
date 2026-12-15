@@ -2313,5 +2313,105 @@
   },
   "dict/grammar/20": {
     "D": "am_michael"
+  },
+  "journey/vn": {
+    "J:vn": "af_heart"
+  },
+  "journey/th": {
+    "J:th": "bf_isabella"
+  },
+  "journey/jp": {
+    "J:jp": "bm_fable"
+  },
+  "journey/in": {
+    "J:in": "bm_lewis"
+  },
+  "journey/eg": {
+    "J:eg": "am_puck"
+  },
+  "journey/ke": {
+    "J:ke": "am_fenrir"
+  },
+  "journey/it": {
+    "J:it": "af_kore"
+  },
+  "journey/uk": {
+    "J:uk": "bm_fable"
+  },
+  "journey/us": {
+    "J:us": "af_sarah"
+  },
+  "journey/mx": {
+    "J:mx": "am_michael"
+  },
+  "journey/br": {
+    "J:br": "am_puck"
+  },
+  "journey/au": {
+    "J:au": "bf_isabella"
+  },
+  "journey/sg": {
+    "J:sg": "af_aoede"
+  },
+  "journey/id": {
+    "J:id": "bm_lewis"
+  },
+  "journey/nz": {
+    "J:nz": "bm_fable"
+  },
+  "journey/kr": {
+    "J:kr": "af_bella"
+  },
+  "journey/cn": {
+    "J:cn": "am_fenrir"
+  },
+  "journey/np": {
+    "J:np": "am_michael"
+  },
+  "journey/ae": {
+    "J:ae": "bm_lewis"
+  },
+  "journey/tr": {
+    "J:tr": "af_heart"
+  },
+  "journey/za": {
+    "J:za": "bm_fable"
+  },
+  "journey/ma": {
+    "J:ma": "af_kore"
+  },
+  "journey/es": {
+    "J:es": "af_sarah"
+  },
+  "journey/fr": {
+    "J:fr": "af_aoede"
+  },
+  "journey/ie": {
+    "J:ie": "bm_lewis"
+  },
+  "journey/nl": {
+    "J:nl": "am_puck"
+  },
+  "journey/de": {
+    "J:de": "af_bella"
+  },
+  "journey/ch": {
+    "J:ch": "am_fenrir"
+  },
+  "journey/gr": {
+    "J:gr": "am_michael"
+  },
+  "journey/ca": {
+    "J:ca": "af_heart"
+  },
+  "journey/pe": {
+    "J:pe": "af_kore"
+  },
+  "journey/ar": {
+    "J:ar": "am_puck"
+  },
+  "journey/me": {
+    "JF": "bf_emma",
+    "JM": "bm_george"
   }
 }

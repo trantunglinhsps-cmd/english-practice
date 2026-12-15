@@ -1,4 +1,4 @@
-/* Liệt kê mọi câu cần thu âm cho phần Listening (chạy bằng jsc, do tools/tts-gen.rb gọi).
+/* Liệt kê mọi câu cần thu âm cho Listening, Dictation và Hành trình (chạy bằng jsc, do các tools/tts-*.rb gọi).
    Cách chia câu và câu dẫn phải khớp với skills.js (L.unitSegs, L.segsTwice, TTS.split) để trang tìm đúng file.
    In ra JSON: { extracts: [{ id, lines: [{ role, text, key }] }] } – mỗi "extract" là một đoạn có một nhóm người nói riêng. */
 var window = this;
@@ -50,5 +50,18 @@ Object.keys(window.FCE_SKILLS || {}).sort().forEach(function (tid) {
 (window.FCE_DICTATION || []).forEach(function (s) {
   s.sentences.forEach(function (t, i) { add("dict/" + s.id + "/" + (i + 1), [{ role: "D", text: t, key: key("D", t) }]); });
 });
+/* Hành trình khám phá thế giới (khớp với say() trong journey.js): nhân vật vai "J:<mã nước>"; câu của người học (trừ câu sai, trang không đọc)
+   có hai bản: vai "JF" (giọng nữ) và "JM" (giọng nam). Chỉ có khi nạp journey-data*.js. */
+if (window.FCE_JOURNEY) {
+  var mine = {}, me = [];
+  var mineAdd = function (t) { if (!mine[t]) { mine[t] = 1; ["JF", "JM"].forEach(function (r) { me.push({ role: r, text: t, key: key(r, t) }); }); } };
+  mineAdd("Hi! This is my voice.");
+  window.FCE_JOURNEY.forEach(function (c) {
+    var r = "J:" + c.id, said = c.turns.map(function (t) { return t.npc; }).concat([c.end.npc]);
+    add("journey/" + c.id, said.map(function (t) { return { role: r, sex: c.npc.g === "f" ? "F" : "M", text: t, key: key(r, t) }; }));
+    c.turns.forEach(function (t) { t.opts.forEach(function (o) { if (o.s > 0) mineAdd(o.t); }); });
+  });
+  add("journey/me", me);
+}
 extracts.unshift({ id: "narrator", lines: narr });
 print(JSON.stringify({ extracts: extracts }));
