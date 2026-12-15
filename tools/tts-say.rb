@@ -3,7 +3,7 @@
 #
 # CHỈ ĐỂ TỰ HỌC TRÊN MÁY NÀY. Giấy phép macOS (mục 2.F) cho dùng giọng hệ thống cho mục đích cá nhân, không cho thu rồi
 # đăng/chia sẻ công khai. Vì vậy các file này nằm trong .gitignore và trang chỉ nạp chúng khi mở ở localhost.
-# Muốn người khác cũng nghe được thì dùng tools/tts-gen.rb (Google).
+# Muốn người khác cũng nghe được thì dùng tools/tts-kokoro.rb (miễn phí) hoặc tools/tts-gen.rb (Google).
 #
 # Nên tải trước các giọng chất lượng cao (miễn phí) của Apple:
 #   Cài đặt hệ thống → Trợ năng → Nội dung được đọc → Giọng hệ thống → Quản lý giọng… → English
@@ -18,7 +18,7 @@
 #   ruby tools/tts-say.rb --compact      # cho phép dùng giọng thường nếu máy chưa có giọng Premium/Enhanced
 #
 # Kết quả: audio/<mã>.m4a (mỗi câu một file), audio/manifest-mac.js (danh sách), audio/cast-mac.json (giọng của từng đoạn).
-# Nếu một câu đã có file .mp3 (tạo bằng Google, tools/tts-gen.rb) thì trang ưu tiên file .mp3.
+# Câu đã có bản Kokoro hoặc Google thì trang ưu tiên các bản đó.
 require "json"
 require "fileutils"
 

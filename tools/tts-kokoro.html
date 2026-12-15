@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><title>Tạo giọng Listening bằng Kokoro</title>
+<style>body{font:16px/1.5 system-ui;max-width:640px;margin:40px auto;padding:0 16px}button{font:inherit;padding:8px 16px}progress{width:100%;height:18px}#log{white-space:pre-wrap;color:#555;font-size:14px}</style>
+<h1>Tạo giọng Listening bằng Kokoro</h1>
+<p>Giữ tab này mở trong lúc chạy. Dừng lúc nào cũng được, lần sau sẽ làm tiếp câu còn thiếu.</p>
+<button id="go">Bắt đầu</button> <button id="stop" disabled>Dừng</button>
+<p id="st">Chưa chạy.</p><progress id="bar" max="1" value="0"></progress><div id="log"></div>
+<script type="module">
+const $ = id => document.getElementById(id), log = t => { $("log").textContent = t + "\n" + $("log").textContent.slice(0, 2000); };
+const q = new URLSearchParams(location.search);
+let stop = false, tts = null;
+const S = window.K = { done: 0, fail: 0, total: 0, audio: 0, ms: 0, state: "idle", device: "" };
+
+async function load() {
+  if (tts) return;
+  S.state = "loading"; $("st").textContent = "Đang tải mô hình (lần đầu mất vài phút)…";
+  const { KokoroTTS } = await import("https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js");
+  const gpu = q.get("device") !== "wasm" && navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null);
+  S.device = gpu ? "webgpu" : "wasm";
+  tts = window.T = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", {
+    device: S.device, dtype: gpu ? "fp32" : "q8",   // WebGPU cần fp32 để tiếng không bị rè
+    progress_callback: p => { if (p.status === "progress") { $("bar").value = p.loaded / p.total; } }
+  });
+}
+// Bỏ khoảng lặng đầu/cuối và kiểm tra câu không bị câm, rè (NaN) hay ngắn bất thường
+function check(a, text) {
+  let peak = 0; for (const v of a) { if (!(Math.abs(v) < 4)) return "dữ liệu lỗi"; peak = Math.max(peak, Math.abs(v)); }
+  const sec = a.length / 24000, words = text.split(/\s+/).length;
+  if (peak < 0.05) return "câm";
+  if (sec < words * 0.14 || sec > words * 1.2 + 3) return "độ dài lạ " + sec.toFixed(1) + "s/" + words + " từ";
+  return "";
+}
+async function run() {
+  stop = false; $("go").disabled = true; $("stop").disabled = false;
+  try {
+    await load();
+    const { todo, total } = await (await fetch("/jobs?" + q)).json();
+    Object.assign(S, { state: "running", done: 0, fail: 0, total: todo.length, audio: 0, ms: 0 });
+    for (const j of todo) {
+      if (stop) break;
+      const t0 = performance.now();
+      try {
+        const out = await tts.generate(j.text, { voice: j.voice, speed: 1 });
+        const bad = check(out.audio, j.text);
+        if (bad) throw new Error(bad);
+        const r = await fetch("/save?key=" + j.key, { method: "POST", body: out.toBlob() });
+        if (!r.ok) throw new Error("không lưu được");
+        S.done++; S.audio += out.audio.length / 24000; S.ms += performance.now() - t0;
+      } catch (e) { S.fail++; log(j.key + " (" + j.ex + ", " + j.voice + "): " + e.message); }
+      const left = (S.total - S.done - S.fail) * S.ms / Math.max(1, S.done) / 60000;
+      $("bar").value = (S.done + S.fail) / S.total;
+      $("st").textContent = `${S.done}/${S.total} câu (${total} câu tất cả), lỗi ${S.fail}, còn khoảng ${Math.ceil(left)} phút. Chạy bằng ${S.device}.`;
+      if ((S.done + S.fail) % 50 === 0) await fetch("/manifest", { method: "POST" });
+    }
+    await fetch("/manifest", { method: "POST" });
+    S.state = stop ? "stopped" : "finished";
+    if (!stop) $("st").textContent = `Xong: ${S.done} câu mới, lỗi ${S.fail}.`;
+  } catch (e) { S.state = "error: " + e.message; $("st").textContent = "Lỗi: " + e.message; }
+  $("go").disabled = false; $("stop").disabled = true;
+}
+$("go").onclick = run; $("stop").onclick = () => { stop = true; };
+</script></html>

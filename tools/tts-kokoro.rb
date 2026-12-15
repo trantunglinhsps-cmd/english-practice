@@ -1,0 +1,99 @@
+# encoding: utf-8
+# Tạo giọng đọc Listening bằng Kokoro-82M: miễn phí, mã nguồn mở (Apache 2.0), được phép đăng công khai.
+# Kokoro chạy ngay trong trình duyệt trên máy này; file này là máy chủ nhỏ giao việc và lưu kết quả.
+#
+#   1. ruby tools/tts-kokoro.rb
+#   2. Mở http://localhost:8004 bằng Chrome/Edge, bấm "Bắt đầu". Dừng lúc nào cũng được, lần sau chạy tiếp câu còn thiếu.
+#      (?only=t3 chỉ làm đề 3; ?limit=10 làm thử 10 câu)
+#
+# Lần đầu trình duyệt tải mô hình từ huggingface.co và thư viện kokoro-js từ cdn.jsdelivr.net (cần mạng).
+# Kết quả: audio/kokoro/<mã>.m4a, audio/manifest.js, audio/cast-kokoro.json (giọng của từng đoạn; sửa được).
+require "json"
+require "fileutils"
+require "webrick"
+require "tmpdir"
+require_relative "tts-manifest"
+
+ROOT = File.expand_path("..", __dir__)
+Dir.chdir(ROOT)
+PORT = 8004
+JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc"
+AUDIO = File.join(ROOT, "audio")
+OUT = File.join(AUDIO, "kokoro")
+CAST_FILE = File.join(AUDIO, "cast-kokoro.json")
+FileUtils.mkdir_p(OUT)
+
+# Chỉ lấy các giọng được tác giả chấm từ C trở lên (thêm bm_lewis cho đủ giọng nam Anh). b = Anh, a = Mỹ; f = nữ, m = nam.
+NARRATOR = "bf_emma"
+VOICES = { "F" => %w[bf_isabella af_heart af_bella af_sarah af_aoede af_kore],
+           "M" => %w[bm_george bm_fable bm_lewis am_michael am_fenrir am_puck] }
+
+plan = IO.popen([JSC, "-e", "var window=this;", *Dir["de/skills-*.js"].sort, "tools/tts-plan.js"], &:read)
+abort "Không đọc được dữ liệu đề (jsc lỗi)." unless $?.success? && plan.start_with?("{")
+EXTRACTS = JSON.parse(plan)["extracts"]
+
+# Chia giọng: trong một phần ưu tiên người chưa xuất hiện, rồi tới giọng đang ít dùng; giọng Anh dùng nhiều gấp đôi giọng Mỹ
+cast = File.exist?(CAST_FILE) ? JSON.parse(File.read(CAST_FILE, encoding: "utf-8")) : {}
+total = Hash.new(0); in_part = Hash.new { |h, k| h[k] = Hash.new(0) }
+part_of = ->(id) { id.split("/").first(2).join("/") }
+cast.each { |id, c| c.each_value { |v| total[v] += 1; in_part[part_of.(id)][v] += 1 } }
+EXTRACTS.each do |e|
+  next if e["id"] == "narrator"
+  c = (cast[e["id"]] ||= {}); part = part_of.(e["id"])
+  e["lines"].map { |l| l["role"] }.uniq.each do |r|
+    next if c[r]
+    next c[r] = NARRATOR if r == "N"
+    v = (VOICES[r[0] == "M" ? "M" : "F"] - c.values).min_by { |n| [in_part[part][n], total[n] / (n[0] == "b" ? 2.0 : 1.0), n] }
+    c[r] = v; total[v] += 1; in_part[part][v] += 1
+  end
+end
+File.write(CAST_FILE, JSON.pretty_generate(cast))
+
+JOBS = {}
+EXTRACTS.each do |e|
+  e["lines"].each do |l|
+    JOBS[l["key"]] ||= { key: l["key"], text: l["text"], ex: e["id"], voice: e["id"] == "narrator" ? NARRATOR : cast[e["id"]][l["role"]] }
+  end
+end
+done = ->(k) { File.size?(File.join(OUT, "#{k}.m4a")) }
+
+srv = WEBrick::HTTPServer.new(BindAddress: "127.0.0.1", Port: PORT, AccessLog: [], Logger: WEBrick::Log.new($stderr, WEBrick::Log::WARN))
+srv.mount_proc("/") do |req, res|
+  # Hai header này cho phép trình duyệt chạy đa luồng
+  res["Cross-Origin-Opener-Policy"] = "same-origin"
+  res["Cross-Origin-Embedder-Policy"] = "credentialless"
+  res["Cache-Control"] = "no-store"
+  case [req.request_method, req.path]
+  when ["GET", "/"]
+    res["Content-Type"] = "text/html; charset=utf-8"
+    res.body = File.read(File.join(ROOT, "tools/tts-kokoro.html"), encoding: "utf-8")
+  when ["GET", "/jobs"]
+    only = req.query["only"].to_s; limit = req.query["limit"].to_i
+    todo = JOBS.values.reject { |j| done.(j[:key]) }
+    todo = todo.select { |j| j[:ex] == only || j[:ex].start_with?(only + "/") } unless only.empty?
+    todo = todo.first(limit) if limit > 0
+    res["Content-Type"] = "application/json; charset=utf-8"
+    res.body = JSON.generate(total: JOBS.size, todo: todo)
+  when ["POST", "/save"]
+    key = req.query_string.to_s[/\Akey=([0-9a-z]+)\z/, 1]
+    ok = req["Origin"] == "http://localhost:#{PORT}" && JOBS[key] && req.body.to_s.b.start_with?("RIFF")
+    if ok
+      Dir.mktmpdir do |d|
+        wav, m4a = File.join(d, "a.wav"), File.join(d, "a.m4a")
+        File.binwrite(wav, req.body)
+        ok = system("afconvert", "-f", "m4af", "-d", "aac", "-b", "40000", wav, m4a) && File.size?(m4a)
+        FileUtils.mv(m4a, File.join(OUT, "#{key}.m4a")) if ok
+      end
+    end
+    res.status = ok ? 200 : 400
+  when ["POST", "/manifest"]
+    res.body = write_public_manifest(AUDIO).to_s
+  else
+    res.status = 404
+  end
+end
+trap("INT") { srv.shutdown }
+trap("TERM") { srv.shutdown }
+puts "Còn #{JOBS.keys.count { |k| !done.(k) }}/#{JOBS.size} câu. Mở http://localhost:#{PORT}"
+srv.start
+write_public_manifest(AUDIO)

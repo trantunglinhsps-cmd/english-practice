@@ -137,14 +137,14 @@
       parts.forEach(p => { p = p.trim(); if (!p) return; if (out.length && out[out.length - 1].length < 40) out[out.length - 1] += " " + p; else out.push(p); });
       return out;
     }
-    /* Giọng thu sẵn (tools/tts-gen.rb: Google → audio/<mã>.mp3; tools/tts-say.rb: giọng Mac → audio/<mã>.m4a), danh sách trong audio/manifest.js.
+    /* Giọng thu sẵn (tts-kokoro: audio/kokoro/<mã>.m4a; tts-gen: Google, audio/<mã>.mp3; tts-say: giọng Mac, audio/<mã>.m4a, chỉ ở localhost), danh sách trong audio/manifest.js.
        Mã = băm FNV-1a của "vai|câu" – phải giống hàm key() trong tools/tts-plan.js. Câu chưa có file thì đọc bằng giọng trình duyệt. */
     function audioKey(role, text) {
       const s = role + "|" + text; let h = 0x811c9dc5;
       for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
       return h.toString(36);
     }
-    const recorded = (role, text) => { const k = audioKey(role || "N", text); const v = window.FCE_AUDIO && window.FCE_AUDIO[k]; return v ? "audio/" + k + "." + (v === "m4a" ? "m4a" : "mp3") : null; };
+    const recorded = (role, text) => { const k = audioKey(role || "N", text); const v = window.FCE_AUDIO && window.FCE_AUDIO[k]; return v ? "audio/" + (v === "k" ? "kokoro/" + k + ".m4a" : k + (v === "m4a" ? ".m4a" : ".mp3")) : null; };
     const hasRecorded = () => !!(window.FCE_AUDIO && Object.keys(window.FCE_AUDIO).length);
     let player = null;   // dùng lại một thẻ <audio> để iPhone/iPad cho phát liên tiếp sau lần bấm đầu tiên
     const audioEl = () => player || (player = new Audio());

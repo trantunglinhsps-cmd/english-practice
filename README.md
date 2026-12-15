@@ -46,6 +46,7 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `firestore.rules` | Quyền truy cập dữ liệu, dán vào Firebase Console |
 | `FIREBASE.md` | Hướng dẫn bật Firebase từng bước |
 | `GOOGLE-TTS.md` | Hướng dẫn tạo giọng đọc AI thu sẵn cho Listening (Google Cloud TTS) |
+| `tools/tts-kokoro.rb`, `tools/tts-kokoro.html`, `tools/tts-manifest.rb` | Tạo giọng Listening bằng Kokoro (miễn phí, Apache 2.0, được đăng công khai): chạy `ruby tools/tts-kokoro.rb` rồi mở `http://localhost:8004`. Kết quả: `audio/kokoro/`, `audio/manifest.js`, `audio/cast-kokoro.json` |
 | `tools/tts-gen.rb`, `tools/tts-plan.js` | Công cụ tạo file âm thanh bằng Google (trả phí sau phần miễn phí): `audio/<mã>.mp3`, `audio/manifest.js`, `audio/cast.json` |
 | `tools/tts-say.rb` | Giọng Mac miễn phí, **chỉ để tự học trên máy này** (giấy phép macOS không cho đăng công khai; đã có trong `.gitignore`): tạo `audio/<mã>.m4a` (`ruby tools/tts-say.rb --voices` để xem giọng) |
 | `steps.js` | Thanh tiến độ dạng ô số (bấm để xem lại câu đã làm) và khoá phím Enter sau khi chấm, dùng chung cho Dictation, Luyện viết câu, Từ vựng |
@@ -82,7 +83,7 @@ Thêm một đề mới thành file riêng: tạo `de/de21.js` (chép cấu trú
 - Speaking: 5 tiêu chí (Global Achievement tính ×4, các tiêu chí khác ×2), tối đa 60. Khi bật ghi âm, trình duyệt chuyển lời nói thành chữ (Chrome/Edge/Safari) để web chấm sơ bộ; học viên tự chỉnh điểm cuối.
 - Điểm tổng = trung bình điểm Cambridge của 5 kỹ năng; Grade A ≥ 180, B 173–179, C 160–172.
 
-Thêm Listening/Writing/Speaking cho đề khác: tạo `de/skills-t16.js` (chép cấu trúc từ `de/skills-t15.js`, đổi `.t15` thành `.t16`), rồi thêm vào `MODULES` trong `auth.js` trước `"skills.js"`. Sau đó chạy `ruby tools/tts-gen.rb` (xem GOOGLE-TTS.md) để thu giọng cho đề mới; `ruby tools/tts-say.rb` nếu chỉ nghe trên máy này.
+Thêm Listening/Writing/Speaking cho đề khác: tạo `de/skills-t16.js` (chép cấu trúc từ `de/skills-t15.js`, đổi `.t15` thành `.t16`), rồi thêm vào `MODULES` trong `auth.js` trước `"skills.js"`. Sau đó chạy `ruby tools/tts-kokoro.rb` (miễn phí) hoặc `ruby tools/tts-gen.rb` (Google, xem GOOGLE-TTS.md) để thu giọng cho đề mới; `ruby tools/tts-say.rb` nếu chỉ nghe trên máy này.
 
 Ảnh Speaking Part 2 và tab Tả tranh: ảnh miễn phí từ [Unsplash](https://unsplash.com) (Unsplash License, dùng tự do, không cần xin phép), nhúng trực tiếp qua `img: "https://images.unsplash.com/photo-…"` trong `part2.photos`. Nếu ảnh không tải được (mất mạng), web tự hiện emoji `icon` thay thế. Đổi ảnh: tìm ảnh trên Unsplash (tránh ảnh "Unsplash+"), mở ảnh, chép mã sau `photo-` vào đường dẫn.
 

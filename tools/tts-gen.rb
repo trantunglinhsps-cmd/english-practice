@@ -58,13 +58,8 @@ over = [chars - FREE_CHARS, 0].max
 puts over.zero? ? "Ước tính: nằm trong phần miễn phí 1 triệu ký tự/tháng (nếu tháng này chưa dùng)." :
                   format("Ước tính phí phần vượt: khoảng %.2f USD.", over / 1e6 * PRICE_PER_M)
 
-def write_manifest   # chỉ ghi file .mp3 của Google; giọng Mac có danh sách riêng (tools/tts-say.rb)
-  keys = Dir[File.join(AUDIO, "*.mp3")].map { |f| File.basename(f, ".mp3") }.sort
-  File.write(File.join(AUDIO, "manifest.js"),
-             "/* Tạo tự động bởi tools/tts-gen.rb – danh sách câu Listening đã có giọng thu sẵn (audio/<mã>.mp3). */\n" \
-             "window.FCE_AUDIO = Object.assign(window.FCE_AUDIO || {}, {#{keys.map { |k| "\"#{k}\":1" }.join(",")}});\n")
-  keys.size
-end
+require_relative "tts-manifest"
+def write_manifest; write_public_manifest(AUDIO); end
 
 if dry || todo.empty?
   n = write_manifest
