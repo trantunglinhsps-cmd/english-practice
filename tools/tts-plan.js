@@ -63,5 +63,34 @@ if (window.FCE_JOURNEY) {
   });
   add("journey/me", me);
 }
+/* Từ vựng (vai "V"): từ, câu ví dụ, định nghĩa – mỗi loại của mỗi chủ đề một giọng. Không chia nhỏ câu (khớp với speak() trong vocab.js). */
+(window.FCE_VOCAB || []).forEach(function (t, i) {
+  var D = window.FCE_VOCAB_DEFS || {}, sx = i % 2 ? ["F", "M"] : ["M", "F"];
+  var ln = function (s, sex) { return { role: "V", sex: sex, text: s, key: key("V", s) }; };
+  add("vocab/" + t.id + "/w", t.words.map(function (w) { return ln(w.w, "F"); }));
+  add("vocab/" + t.id + "/x", t.words.map(function (w) { return ln(w.ex, sx[0]); }));
+  add("vocab/" + t.id + "/d", t.words.filter(function (w) { return D[w.w]; }).map(function (w) { return ln(D[w.w], sx[1]); }));
+});
+/* Giám khảo Speaking (vai "E"): câu phải khớp với Speak.build trong skills.js. Chỉ làm khi nạp vocab-data*.js cùng lúc (tts-kokoro.rb). */
+if (window.FCE_VOCAB) Object.keys(window.FCE_SKILLS || {}).sort().forEach(function (tid) {
+  var d = window.FCE_SKILLS[tid].speaking, arr = [];
+  if (!d) return;
+  var E = function (s) { arr = arr.concat(lines("E", s)); };
+  var ask = function (who, q) { return "Candidate " + who + ", " + (/^I\b/.test(q) ? q : q.charAt(0).toLowerCase() + q.slice(1)); };
+  E("Good morning. In this first part of the test, I'd like to ask you some questions about yourself.");
+  d.part1.forEach(E);
+  d.part2.slice(0, 2).forEach(function (t, i) {
+    E((i === 0
+      ? "In this part of the test, I'm going to give each of you two photographs. I'd like you to talk about your photographs on your own for about a minute, and also to answer a question about your partner's photographs. Candidate A, it's your turn first. Here are your photographs. "
+      : "Thank you. Now, Candidate B, here are your photographs. ") + t.task);
+    E("Thank you. " + ask(i === 0 ? "B" : "A", t.followup));
+  });
+  E("Now, I'd like you to talk about something together for about two minutes. Here are some ideas and a question for you to discuss. First, you have some time to look at the task.");
+  E("Now, talk to each other about this question. " + d.part3.question);
+  E("Thank you. Now you have about a minute to decide " + d.part3.decide);
+  d.part4.forEach(E);
+  E("Thank you. That is the end of the test.");
+  add("speaking/" + tid, arr);
+});
 extracts.unshift({ id: "narrator", lines: narr });
 print(JSON.stringify({ extracts: extracts }));

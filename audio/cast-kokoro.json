@@ -2413,5 +2413,275 @@
   "journey/me": {
     "JF": "bf_emma",
     "JM": "bm_george"
+  },
+  "vocab/environment/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/environment/x": {
+    "V": "bm_george"
+  },
+  "vocab/environment/d": {
+    "V": "bf_isabella"
+  },
+  "vocab/technology/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/technology/x": {
+    "V": "af_sarah"
+  },
+  "vocab/technology/d": {
+    "V": "bm_fable"
+  },
+  "vocab/work/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/work/x": {
+    "V": "bm_lewis"
+  },
+  "vocab/work/d": {
+    "V": "af_aoede"
+  },
+  "vocab/health/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/health/x": {
+    "V": "af_bella"
+  },
+  "vocab/health/d": {
+    "V": "am_fenrir"
+  },
+  "vocab/travel/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/travel/x": {
+    "V": "am_michael"
+  },
+  "vocab/travel/d": {
+    "V": "af_heart"
+  },
+  "vocab/education/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/education/x": {
+    "V": "af_kore"
+  },
+  "vocab/education/d": {
+    "V": "am_puck"
+  },
+  "vocab/media/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/media/x": {
+    "V": "bm_george"
+  },
+  "vocab/media/d": {
+    "V": "bf_isabella"
+  },
+  "vocab/relationships/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/relationships/x": {
+    "V": "af_sarah"
+  },
+  "vocab/relationships/d": {
+    "V": "bm_fable"
+  },
+  "vocab/food/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/food/x": {
+    "V": "bm_lewis"
+  },
+  "vocab/food/d": {
+    "V": "af_aoede"
+  },
+  "vocab/shopping/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/shopping/x": {
+    "V": "af_bella"
+  },
+  "vocab/shopping/d": {
+    "V": "am_fenrir"
+  },
+  "vocab/home/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/home/x": {
+    "V": "am_michael"
+  },
+  "vocab/home/d": {
+    "V": "af_heart"
+  },
+  "vocab/sport/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/sport/x": {
+    "V": "af_kore"
+  },
+  "vocab/sport/d": {
+    "V": "am_puck"
+  },
+  "vocab/crime/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/crime/x": {
+    "V": "bm_george"
+  },
+  "vocab/crime/d": {
+    "V": "bf_isabella"
+  },
+  "vocab/science/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/science/x": {
+    "V": "af_sarah"
+  },
+  "vocab/science/d": {
+    "V": "bm_fable"
+  },
+  "vocab/arts/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/arts/x": {
+    "V": "bm_lewis"
+  },
+  "vocab/arts/d": {
+    "V": "af_aoede"
+  },
+  "vocab/city/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/city/x": {
+    "V": "af_bella"
+  },
+  "vocab/city/d": {
+    "V": "am_fenrir"
+  },
+  "vocab/personality/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/personality/x": {
+    "V": "am_michael"
+  },
+  "vocab/personality/d": {
+    "V": "af_heart"
+  },
+  "vocab/transport/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/transport/x": {
+    "V": "af_kore"
+  },
+  "vocab/transport/d": {
+    "V": "am_puck"
+  },
+  "vocab/phrasal/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/phrasal/x": {
+    "V": "bm_george"
+  },
+  "vocab/phrasal/d": {
+    "V": "bf_isabella"
+  },
+  "vocab/collocations/w": {
+    "V": "bm_lewis"
+  },
+  "vocab/collocations/x": {
+    "V": "af_sarah"
+  },
+  "vocab/collocations/d": {
+    "V": "bm_fable"
+  },
+  "speaking/t1": {
+    "E": "bf_emma"
+  },
+  "speaking/t10": {
+    "E": "bf_emma"
+  },
+  "speaking/t11": {
+    "E": "bf_emma"
+  },
+  "speaking/t12": {
+    "E": "bf_emma"
+  },
+  "speaking/t13": {
+    "E": "bf_emma"
+  },
+  "speaking/t14": {
+    "E": "bf_emma"
+  },
+  "speaking/t15": {
+    "E": "bf_emma"
+  },
+  "speaking/t16": {
+    "E": "bf_emma"
+  },
+  "speaking/t17": {
+    "E": "bf_emma"
+  },
+  "speaking/t18": {
+    "E": "bf_emma"
+  },
+  "speaking/t19": {
+    "E": "bf_emma"
+  },
+  "speaking/t2": {
+    "E": "bf_emma"
+  },
+  "speaking/t20": {
+    "E": "bf_emma"
+  },
+  "speaking/t3": {
+    "E": "bf_emma"
+  },
+  "speaking/t4": {
+    "E": "bf_emma"
+  },
+  "speaking/t5": {
+    "E": "bf_emma"
+  },
+  "speaking/t6": {
+    "E": "bf_emma"
+  },
+  "speaking/t7": {
+    "E": "bf_emma"
+  },
+  "speaking/t8": {
+    "E": "bf_emma"
+  },
+  "speaking/t9": {
+    "E": "bf_emma"
+  },
+  "speaking/x1": {
+    "E": "bf_emma"
+  },
+  "speaking/x10": {
+    "E": "bf_emma"
+  },
+  "speaking/x2": {
+    "E": "bf_emma"
+  },
+  "speaking/x3": {
+    "E": "bf_emma"
+  },
+  "speaking/x4": {
+    "E": "bf_emma"
+  },
+  "speaking/x5": {
+    "E": "bf_emma"
+  },
+  "speaking/x6": {
+    "E": "bf_emma"
+  },
+  "speaking/x7": {
+    "E": "bf_emma"
+  },
+  "speaking/x8": {
+    "E": "bf_emma"
+  },
+  "speaking/x9": {
+    "E": "bf_emma"
   }
 }

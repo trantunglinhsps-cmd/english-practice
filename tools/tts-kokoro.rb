@@ -1,10 +1,10 @@
 # encoding: utf-8
-# Tạo giọng đọc Listening, Dictation và Hành trình bằng Kokoro-82M: miễn phí, mã nguồn mở (Apache 2.0), được phép đăng công khai.
+# Tạo giọng đọc Listening, Dictation, Hành trình, Từ vựng và giám khảo Speaking bằng Kokoro-82M: miễn phí, mã nguồn mở (Apache 2.0), được phép đăng công khai.
 # Kokoro chạy ngay trong trình duyệt trên máy này; file này là máy chủ nhỏ giao việc và lưu kết quả.
 #
 #   1. ruby tools/tts-kokoro.rb
 #   2. Mở http://localhost:8004 bằng Chrome/Edge, bấm "Bắt đầu". Dừng lúc nào cũng được, lần sau chạy tiếp câu còn thiếu.
-#      (?only=t3 chỉ làm đề 3; ?only=dict chỉ làm Dictation; ?only=journey chỉ làm Hành trình; ?limit=10 làm thử 10 câu)
+#      (?only=t3 chỉ làm đề 3; ?only=dict chỉ làm Dictation; ?only=journey, ?only=vocab, ?only=speaking: chỉ làm phần đó; ?limit=10 làm thử 10 câu)
 #
 # Lần đầu trình duyệt tải mô hình từ huggingface.co và thư viện kokoro-js từ cdn.jsdelivr.net (cần mạng).
 # Kết quả: audio/kokoro/<mã>.m4a, audio/manifest.js, audio/cast-kokoro.json (giọng của từng đoạn; sửa được).
@@ -25,6 +25,7 @@ FileUtils.mkdir_p(OUT)
 
 # Chỉ lấy các giọng được tác giả chấm từ C trở lên (thêm bm_lewis cho đủ giọng nam Anh). b = Anh, a = Mỹ; f = nữ, m = nam.
 NARRATOR = "bf_emma"
+WORD_VOICE = "bm_lewis"   # từ đơn (Từ vựng): thử 33 từ bằng máy nhận dạng, giọng Anh này đọc sạch nhất (32/33)
 VOICES = { "F" => %w[bf_isabella af_heart af_bella af_sarah af_aoede af_kore],
            "M" => %w[bm_george bm_fable bm_lewis am_michael am_fenrir am_puck] }
 # Hành trình: giọng cố định của người học (nữ/nam); nhân vật không dùng hai giọng này. Nước có giọng Anh/Mỹ hợp hơn thì ghi ở ACCENT.
@@ -36,17 +37,24 @@ SAY = { "phở" => "fuh", "Phở" => "Fuh", "nhà nghỉ" => "nah nee", "¡Muy b
         "Grüezi" => "Gruetsi", "N-G-U-Y-E-N" => "N, G, U, Y, E, N", "Nguyen" => "Win", "Kia ora" => "Kee-a ora", "Namaste" => "Namastay",
         "Buongiorno" => "Bonjorno", "Derinkuyu" => "Derrinkooyoo", "Aguas Calientes" => "Ahgwas Kally-entess", "Machu Picchu" => "Matchoo Peechoo",
         "Marrakech" => "Marra kesh", "milonga" => "meelonga", "Kyoto" => "Kee-oto", "Mmm" => "Hmm", "room 412" => "room four twelve",
-        "room 305" => "room three oh five", "087 555 1234" => "oh eight seven, triple five, one two three four" }
-spoken = ->(t) { SAY.inject(t) { |s, (a, b)| s.gsub(a, b) } }
+        "room 305" => "room three oh five", "087 555 1234" => "oh eight seven, triple five, one two three four", "full refund" => "full reefund",
+        "50 km/h" => "fifty kilometres an hour" }
+# Từ đứng một mình mà Kokoro nhấn sai trọng âm (danh từ/động từ viết giống nhau)
+SAY_WORD = { "refund" => "reefund", "graduate" => "gradjooate" }
+# Không thêm dấu chấm sau từ đơn: Kokoro sẽ chèn âm thừa ở cuối ("publish" → "publish it")
+spoken = lambda do |l|
+  SAY_WORD[l["text"]] || SAY.inject(l["text"]) { |s, (a, b)| s.gsub(a, b) }
+end
 
-plan = IO.popen([JSC, "-e", "var window=this;", *Dir["de/skills-*.js"].sort, "dictation-data.js", "dictation-data-2.js", "dictation-data-3.js", "journey-data.js", "journey-data-2.js", "journey-data-3.js", "tools/tts-plan.js"], &:read)
+plan = IO.popen([JSC, "-e", "var window=this;", *Dir["de/skills-*.js"].sort, "dictation-data.js", "dictation-data-2.js", "dictation-data-3.js", "journey-data.js", "journey-data-2.js", "journey-data-3.js",
+                 "vocab-data.js", "vocab-data-2.js", "vocab-defs.js", "vocab-data-3.js", "tools/tts-plan.js"], &:read)
 abort "Không đọc được dữ liệu đề (jsc lỗi)." unless $?.success? && plan.start_with?("{")
 EXTRACTS = JSON.parse(plan)["extracts"]
 
 # Chia giọng: trong một phần ưu tiên người chưa xuất hiện, rồi tới giọng đang ít dùng; giọng Anh dùng nhiều gấp đôi giọng Mỹ
 cast = File.exist?(CAST_FILE) ? JSON.parse(File.read(CAST_FILE, encoding: "utf-8")) : {}
 total = Hash.new(0); in_part = Hash.new { |h, k| h[k] = Hash.new(0) }
-part_of = ->(id) { id.start_with?("journey/") ? "journey" : id.split("/").first(2).join("/") }
+part_of = ->(id) { id[/\A(journey|vocab)(?=\/)/] || id.split("/").first(2).join("/") }
 cast.each { |id, c| c.each_value { |v| total[v] += 1; in_part[part_of.(id)][v] += 1 } }
 EXTRACTS.each do |e|
   next if e["id"] == "narrator"
@@ -55,6 +63,8 @@ EXTRACTS.each do |e|
     next if c[r]
     next c[r] = NARRATOR if r == "N"
     next c[r] = ME[r] if ME[r]
+    next c[r] = NARRATOR if r == "E"   # giám khảo Speaking
+    next c[r] = WORD_VOICE if r == "V" && e["id"].end_with?("/w")
     # Dictation (vai D): các câu trong bài xen kẽ nữ, nam
     sex = r == "D" ? (e["id"][/\d+\z/].to_i.odd? ? "F" : "M") : (r[0] == "M" ? "M" : "F")
     sex = e["lines"][0]["sex"] || sex
@@ -73,7 +83,7 @@ File.write(CAST_FILE, JSON.pretty_generate(cast))
 JOBS = {}
 EXTRACTS.each do |e|
   e["lines"].each do |l|
-    JOBS[l["key"]] ||= { key: l["key"], text: spoken.(l["text"]), ex: e["id"], voice: e["id"] == "narrator" ? NARRATOR : cast[e["id"]][l["role"]] }
+    JOBS[l["key"]] ||= { key: l["key"], text: spoken.(l), ex: e["id"], voice: e["id"] == "narrator" ? NARRATOR : cast[e["id"]][l["role"]] }
   end
 end
 done = ->(k) { File.size?(File.join(OUT, "#{k}.m4a")) }
@@ -95,6 +105,14 @@ srv.mount_proc("/") do |req, res|
     todo = todo.first(limit) if limit > 0
     res["Content-Type"] = "application/json; charset=utf-8"
     res.body = JSON.generate(total: JOBS.size, todo: todo)
+  when ["GET", "/all"]   # danh sách mọi câu và file đã tạo, để kiểm tra lại bằng máy nhận dạng giọng nói
+    res["Content-Type"] = "application/json; charset=utf-8"
+    res.body = JSON.generate(JOBS.values)
+  when ["GET", "/clip"]
+    k = req.query["key"].to_s
+    if JOBS[k] && done.(k)
+      res["Content-Type"] = "audio/mp4"; res.body = File.binread(File.join(OUT, "#{k}.m4a"))
+    else res.status = 404 end
   when ["POST", "/save"]
     key = req.query_string.to_s[/\Akey=([0-9a-z]+)\z/, 1]
     ok = req["Origin"] == "http://localhost:#{PORT}" && JOBS[key] && req.body.to_s.b.start_with?("RIFF")

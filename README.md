@@ -46,7 +46,7 @@ Khoảng 1–2 phút sau web tự cập nhật. Học viên đang mở web chỉ
 | `firestore.rules` | Quyền truy cập dữ liệu, dán vào Firebase Console |
 | `FIREBASE.md` | Hướng dẫn bật Firebase từng bước |
 | `GOOGLE-TTS.md` | Hướng dẫn tạo giọng đọc AI thu sẵn cho Listening (Google Cloud TTS) |
-| `tools/tts-kokoro.rb`, `tools/tts-kokoro.html`, `tools/tts-manifest.rb` | Tạo giọng Listening, Dictation và Hành trình bằng Kokoro (miễn phí, Apache 2.0, được đăng công khai): chạy `ruby tools/tts-kokoro.rb` rồi mở `http://localhost:8004`. Kết quả: `audio/kokoro/`, `audio/manifest.js`, `audio/cast-kokoro.json`. Từ nước ngoài bị đọc sai: thêm cách đọc vào `SAY` trong `tts-kokoro.rb`, xoá file của câu đó rồi chạy lại |
+| `tools/tts-kokoro.rb`, `tools/tts-kokoro.html`, `tools/tts-manifest.rb` | Tạo giọng Listening, Speaking (giám khảo), Từ vựng, Dictation và Hành trình bằng Kokoro (miễn phí, Apache 2.0, được đăng công khai): chạy `ruby tools/tts-kokoro.rb` rồi mở `http://localhost:8004`. Kết quả: `audio/kokoro/`, `audio/manifest.js`, `audio/cast-kokoro.json`. Từ nước ngoài bị đọc sai: thêm cách đọc vào `SAY` trong `tts-kokoro.rb`, xoá file của câu đó rồi chạy lại |
 | `tools/tts-gen.rb`, `tools/tts-plan.js` | Công cụ tạo file âm thanh bằng Google (trả phí sau phần miễn phí): `audio/<mã>.mp3`, `audio/manifest.js`, `audio/cast.json` |
 | `tools/tts-say.rb` | Giọng Mac miễn phí, **chỉ để tự học trên máy này** (giấy phép macOS không cho đăng công khai; đã có trong `.gitignore`): tạo `audio/<mã>.m4a` (`ruby tools/tts-say.rb --voices` để xem giọng) |
 | `steps.js` | Thanh tiến độ dạng ô số (bấm để xem lại câu đã làm) và khoá phím Enter sau khi chấm, dùng chung cho Dictation, Luyện viết câu, Từ vựng |

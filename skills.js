@@ -1,7 +1,7 @@
 /* FCE Practice AI – 3 bài thi còn lại của B2 First: Listening, Writing, Speaking.
    - Listening: âm thanh đọc bằng giọng máy của trình duyệt (Web Speech API) từ lời thoại trong dữ liệu đề.
    - Writing: viết bài, đếm từ, bài mẫu/gợi ý, tự chấm theo 4 tiêu chí của Cambridge (0–5 mỗi tiêu chí).
-   - Speaking: giám khảo (giọng máy) hỏi, đồng hồ đếm thời gian trả lời, ghi âm để nghe lại, tự chấm theo 5 tiêu chí.
+   - Speaking: giám khảo (giọng AI thu sẵn, vai E) hỏi, đồng hồ đếm thời gian trả lời, ghi âm để nghe lại, tự chấm theo 5 tiêu chí.
    Dữ liệu đề: window.FCE_SKILLS[testId] = { listening, writing, speaking } (file de/skills-*.js).
    Tiến độ: localStorage NS+"skills"; kết quả được thêm vào lịch sử chung qua window.FCEApp.addHistory. */
 (function () {
@@ -111,6 +111,7 @@
     function pick(role) {
       if (prefs[role]) { const v = byName(prefs[role]); if (v) return v; }
       if (role === "I") return pick("N");
+      if (role === "E") return pick("F");   // giám khảo Speaking, khi chưa có file thu sẵn
       return auto(role);
     }
     // Chỉ đổi cao độ khi hai vai buộc phải dùng chung một giọng, để vẫn phân biệt được người nói
@@ -216,6 +217,7 @@
   function stars(v) { const sc = TTS.voices.score(v); return sc >= 70 ? " ★★ tự nhiên" : sc >= 50 ? " ★ khá" : sc < 0 ? " (giọng máy cũ)" : ""; }
   // Trong bài làm chỉ hiện một dòng; chọn giọng ở Cài đặt → Giọng đọc (dùng cho cả web)
   function voiceLine(role) {
+    if (TTS.hasRecorded() && role === "E") return `<div class="sk-vline">🎧 Giọng giám khảo: <strong>giọng AI thu sẵn</strong>. Câu chưa thu sẽ đọc bằng giọng của trình duyệt.</div>`;
     if (TTS.hasRecorded() && (!role || role === "N")) return `<div class="sk-vline">🎧 Giọng đọc: <strong>giọng AI thu sẵn</strong> (nhiều người nói, nhiều giọng vùng). Câu chưa thu sẽ đọc bằng giọng của trình duyệt.</div>`;
     if (!TTS.ok) return "";
     const v = TTS.voices.current(role || "N");
@@ -759,7 +761,7 @@
       const st = Speak.steps;
       if (i >= st.length || (Speak.onlyPart && st[i] && st[i].part !== Speak.onlyPart)) { Speak.finish(); return; }
       Speak.idx = i; Speak.phase = "say"; render();
-      TTS.play([{ role: "F", text: st[i].say }], {
+      TTS.play([{ role: "E", text: st[i].say }], {   // E = giám khảo
         onEnd: () => {
           if (Speak.idx !== i || !Speak.running) return;
           if (!st[i].wait) { Speak.go(i + 1); return; }
@@ -817,8 +819,8 @@
         const stp = Speak.steps[i] || {}; return `<div class="sp-recrow"><span><span class="badge spk">P${stp.part || ""}</span> ${esc(stp.label || "")}</span><audio controls src="${url}"></audio></div>`; }).join("")}</div>` : "";
       const intro = `<div class="sk-card">
         <h2 class="rp-title">${dr ? `Speaking – Part ${dr.part}` : "Speaking – 4 phần (~14 phút)"}</h2>
-        <p class="muted">Giám khảo (giọng máy) đọc câu hỏi, sau đó đồng hồ đếm thời gian để bạn <strong>nói to</strong> câu trả lời. Bật ghi âm để nghe lại và tự đánh giá. ${exam ? "<strong>Thi thử:</strong> 4 phần chạy liên tục, không quay lại được." : ""}</p>
-        ${voiceLine("F")}
+        <p class="muted">Giám khảo (giọng AI) đọc câu hỏi, sau đó đồng hồ đếm thời gian để bạn <strong>nói to</strong> câu trả lời. Bật ghi âm để nghe lại và tự đánh giá. ${exam ? "<strong>Thi thử:</strong> 4 phần chạy liên tục, không quay lại được." : ""}</p>
+        ${voiceLine("E")}
         <p class="muted sp-trnote">${Speak.SR
           ? (Speak.micOn && Speak.trOn ? "📝 Web sẽ chuyển lời bạn nói thành chữ để <strong>chấm sơ bộ</strong> (Chrome/Edge gửi âm thanh tới dịch vụ nhận dạng giọng nói của Google/Microsoft để chuyển thành chữ; Safari xử lý trên máy)." : "📝 Bấm <strong>Bật ghi âm</strong> để web nghe và <strong>chấm sơ bộ</strong> phần nói của bạn.")
           : "📝 Trình duyệt này không hỗ trợ chuyển giọng nói thành chữ nên không chấm sơ bộ được – hãy dùng Chrome, Edge hoặc Safari."}</p>

@@ -51,7 +51,7 @@
     speak(text, opts) {
       opts = opts || {};
       this.stop();
-      // opts.rec: vai của file thu sẵn (D = Dictation, J… = Hành trình); câu chưa thu hoặc file lỗi thì đọc bằng giọng trình duyệt
+      // opts.rec: vai của file thu sẵn (D = Dictation, J… = Hành trình, V = Từ vựng); câu chưa thu hoặc file lỗi thì đọc bằng giọng trình duyệt
       const src = opts.rec && this.recorded(opts.rec, text);
       if (src) { playFile(src, opts.rate || 1, opts.onend, () => this.speak(text, Object.assign({}, opts, { rec: "" }))); return; }
       if (!synth) { toast("Trình duyệt không hỗ trợ đọc văn bản."); if (opts.onend) opts.onend(); return; }
@@ -67,7 +67,7 @@
     recorded: (role, text) => window.FCESkills && window.FCESkills.recorded ? window.FCESkills.recorded(role, text) : null,
     stop() { stopPlayer(); if (synth) synth.cancel(); }
   };
-  const speak = t => window.FCESpeak.speak(t, { rate: 0.9 });
+  const speak = t => window.FCESpeak.speak(t, { rec: "V", rate: window.FCESpeak.recorded("V", t) ? 1 : 0.9 });   // vai V: file thu sẵn của Từ vựng
 
   /* ---------- Tiến độ ---------- */
   let progress = store.get("vocab", {});
