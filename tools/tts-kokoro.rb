@@ -38,8 +38,9 @@ SAY = { "phở" => "fuh", "Phở" => "Fuh", "nhà nghỉ" => "nah nee", "¡Muy b
         "Buongiorno" => "Bonjorno", "Derinkuyu" => "Derrinkooyoo", "Aguas Calientes" => "Ahgwas Kally-entess", "Machu Picchu" => "Matchoo Peechoo",
         "Marrakech" => "Marra kesh", "milonga" => "meelonga", "Kyoto" => "Kee-oto", "Mmm" => "Hmm", "room 412" => "room four twelve",
         "room 305" => "room three oh five", "087 555 1234" => "oh eight seven, triple five, one two three four", "full refund" => "full reefund",
-        "50 km/h" => "fifty kilometres an hour" }
+        "50 km/h" => "fifty kilometres an hour", "4-4-7-1" => "four, four, seven, one" }
 # Từ đứng một mình mà Kokoro nhấn sai trọng âm (danh từ/động từ viết giống nhau)
+# Khoảng 100 từ/câu ngắn đã được chọn riêng giọng và tốc độ sau khi kiểm tra bằng máy nhận dạng (Whisper): đừng xoá file để tạo lại nếu không cần.
 SAY_WORD = { "refund" => "reefund", "graduate" => "gradjooate" }
 # Không thêm dấu chấm sau từ đơn: Kokoro sẽ chèn âm thừa ở cuối ("publish" → "publish it")
 spoken = lambda do |l|
