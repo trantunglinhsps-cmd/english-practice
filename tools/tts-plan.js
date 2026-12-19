@@ -63,13 +63,15 @@ if (window.FCE_JOURNEY) {
   });
   add("journey/me", me);
 }
-/* Từ vựng (vai "V"): từ, câu ví dụ, định nghĩa – mỗi loại của mỗi chủ đề một giọng. Không chia nhỏ câu (khớp với speak() trong vocab.js). */
+/* Từ vựng (vai "V"): mỗi từ một người đọc (từ, câu ví dụ, định nghĩa cùng một giọng), các từ trong chủ đề lần lượt đổi giọng,
+   xen kẽ nữ/nam. Không chia nhỏ câu (khớp với speak() trong vocab.js). */
 (window.FCE_VOCAB || []).forEach(function (t, i) {
-  var D = window.FCE_VOCAB_DEFS || {}, sx = i % 2 ? ["F", "M"] : ["M", "F"];
-  var ln = function (s, sex) { return { role: "V", sex: sex, text: s, key: key("V", s) }; };
-  add("vocab/" + t.id + "/w", t.words.map(function (w) { return ln(w.w, "F"); }));
-  add("vocab/" + t.id + "/x", t.words.map(function (w) { return ln(w.ex, sx[0]); }));
-  add("vocab/" + t.id + "/d", t.words.filter(function (w) { return D[w.w]; }).map(function (w) { return ln(D[w.w], sx[1]); }));
+  var D = window.FCE_VOCAB_DEFS || {};
+  t.words.forEach(function (w, n) {
+    var sex = (n + i) % 2 ? "M" : "F";
+    var ln = function (s) { return { role: "V", sex: sex, text: s, key: key("V", s) }; };
+    add("vocab/" + t.id + "/" + (n + 1), [ln(w.w), ln(w.ex)].concat(D[w.w] ? [ln(D[w.w])] : []));
+  });
 });
 /* Giám khảo Speaking (vai "E"): câu phải khớp với Speak.build trong skills.js. Chỉ làm khi nạp vocab-data*.js cùng lúc (tts-kokoro.rb). */
 if (window.FCE_VOCAB) Object.keys(window.FCE_SKILLS || {}).sort().forEach(function (tid) {

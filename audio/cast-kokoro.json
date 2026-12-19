@@ -2414,186 +2414,6 @@
     "JF": "bf_emma",
     "JM": "bm_george"
   },
-  "vocab/environment/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/environment/x": {
-    "V": "bm_george"
-  },
-  "vocab/environment/d": {
-    "V": "bf_isabella"
-  },
-  "vocab/technology/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/technology/x": {
-    "V": "af_sarah"
-  },
-  "vocab/technology/d": {
-    "V": "bm_fable"
-  },
-  "vocab/work/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/work/x": {
-    "V": "bm_lewis"
-  },
-  "vocab/work/d": {
-    "V": "af_aoede"
-  },
-  "vocab/health/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/health/x": {
-    "V": "af_bella"
-  },
-  "vocab/health/d": {
-    "V": "am_fenrir"
-  },
-  "vocab/travel/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/travel/x": {
-    "V": "am_michael"
-  },
-  "vocab/travel/d": {
-    "V": "af_heart"
-  },
-  "vocab/education/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/education/x": {
-    "V": "af_kore"
-  },
-  "vocab/education/d": {
-    "V": "am_puck"
-  },
-  "vocab/media/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/media/x": {
-    "V": "bm_george"
-  },
-  "vocab/media/d": {
-    "V": "bf_isabella"
-  },
-  "vocab/relationships/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/relationships/x": {
-    "V": "af_sarah"
-  },
-  "vocab/relationships/d": {
-    "V": "bm_fable"
-  },
-  "vocab/food/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/food/x": {
-    "V": "bm_lewis"
-  },
-  "vocab/food/d": {
-    "V": "af_aoede"
-  },
-  "vocab/shopping/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/shopping/x": {
-    "V": "af_bella"
-  },
-  "vocab/shopping/d": {
-    "V": "am_fenrir"
-  },
-  "vocab/home/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/home/x": {
-    "V": "am_michael"
-  },
-  "vocab/home/d": {
-    "V": "af_heart"
-  },
-  "vocab/sport/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/sport/x": {
-    "V": "af_kore"
-  },
-  "vocab/sport/d": {
-    "V": "am_puck"
-  },
-  "vocab/crime/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/crime/x": {
-    "V": "bm_george"
-  },
-  "vocab/crime/d": {
-    "V": "bf_isabella"
-  },
-  "vocab/science/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/science/x": {
-    "V": "af_sarah"
-  },
-  "vocab/science/d": {
-    "V": "bm_fable"
-  },
-  "vocab/arts/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/arts/x": {
-    "V": "bm_lewis"
-  },
-  "vocab/arts/d": {
-    "V": "af_aoede"
-  },
-  "vocab/city/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/city/x": {
-    "V": "af_bella"
-  },
-  "vocab/city/d": {
-    "V": "am_fenrir"
-  },
-  "vocab/personality/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/personality/x": {
-    "V": "am_michael"
-  },
-  "vocab/personality/d": {
-    "V": "af_heart"
-  },
-  "vocab/transport/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/transport/x": {
-    "V": "af_kore"
-  },
-  "vocab/transport/d": {
-    "V": "am_puck"
-  },
-  "vocab/phrasal/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/phrasal/x": {
-    "V": "bm_george"
-  },
-  "vocab/phrasal/d": {
-    "V": "bf_isabella"
-  },
-  "vocab/collocations/w": {
-    "V": "bm_lewis"
-  },
-  "vocab/collocations/x": {
-    "V": "af_sarah"
-  },
-  "vocab/collocations/d": {
-    "V": "bm_fable"
-  },
   "speaking/t1": {
     "E": "bf_emma"
   },
@@ -2683,5 +2503,1805 @@
   },
   "speaking/x9": {
     "E": "bf_emma"
+  },
+  "vocab/environment/1": {
+    "V": "bf_emma"
+  },
+  "vocab/environment/2": {
+    "V": "bm_lewis"
+  },
+  "vocab/environment/3": {
+    "V": "bf_isabella"
+  },
+  "vocab/environment/4": {
+    "V": "bm_fable"
+  },
+  "vocab/environment/5": {
+    "V": "af_sarah"
+  },
+  "vocab/environment/6": {
+    "V": "bm_lewis"
+  },
+  "vocab/environment/7": {
+    "V": "af_aoede"
+  },
+  "vocab/environment/8": {
+    "V": "am_fenrir"
+  },
+  "vocab/environment/9": {
+    "V": "af_bella"
+  },
+  "vocab/environment/10": {
+    "V": "am_michael"
+  },
+  "vocab/environment/11": {
+    "V": "af_heart"
+  },
+  "vocab/environment/12": {
+    "V": "am_puck"
+  },
+  "vocab/environment/13": {
+    "V": "af_kore"
+  },
+  "vocab/environment/14": {
+    "V": "bm_george"
+  },
+  "vocab/environment/15": {
+    "V": "bf_emma"
+  },
+  "vocab/environment/16": {
+    "V": "bm_fable"
+  },
+  "vocab/environment/17": {
+    "V": "bf_isabella"
+  },
+  "vocab/environment/18": {
+    "V": "bm_lewis"
+  },
+  "vocab/environment/19": {
+    "V": "af_sarah"
+  },
+  "vocab/environment/20": {
+    "V": "bm_lewis"
+  },
+  "vocab/environment/21": {
+    "V": "af_aoede"
+  },
+  "vocab/environment/22": {
+    "V": "am_michael"
+  },
+  "vocab/environment/23": {
+    "V": "af_bella"
+  },
+  "vocab/environment/24": {
+    "V": "am_puck"
+  },
+  "vocab/environment/25": {
+    "V": "af_heart"
+  },
+  "vocab/environment/26": {
+    "V": "bm_george"
+  },
+  "vocab/environment/27": {
+    "V": "af_kore"
+  },
+  "vocab/environment/28": {
+    "V": "bm_fable"
+  },
+  "vocab/environment/29": {
+    "V": "bf_emma"
+  },
+  "vocab/environment/30": {
+    "V": "bm_lewis"
+  },
+  "vocab/technology/1": {
+    "V": "bm_george"
+  },
+  "vocab/technology/2": {
+    "V": "bf_emma"
+  },
+  "vocab/technology/3": {
+    "V": "bm_fable"
+  },
+  "vocab/technology/4": {
+    "V": "bf_isabella"
+  },
+  "vocab/technology/5": {
+    "V": "am_michael"
+  },
+  "vocab/technology/6": {
+    "V": "af_sarah"
+  },
+  "vocab/technology/7": {
+    "V": "am_fenrir"
+  },
+  "vocab/technology/8": {
+    "V": "af_aoede"
+  },
+  "vocab/technology/9": {
+    "V": "am_michael"
+  },
+  "vocab/technology/10": {
+    "V": "af_bella"
+  },
+  "vocab/technology/11": {
+    "V": "am_puck"
+  },
+  "vocab/technology/12": {
+    "V": "af_heart"
+  },
+  "vocab/technology/13": {
+    "V": "bm_george"
+  },
+  "vocab/technology/14": {
+    "V": "af_kore"
+  },
+  "vocab/technology/15": {
+    "V": "bm_fable"
+  },
+  "vocab/technology/16": {
+    "V": "bf_emma"
+  },
+  "vocab/technology/17": {
+    "V": "bm_lewis"
+  },
+  "vocab/technology/18": {
+    "V": "bf_isabella"
+  },
+  "vocab/technology/19": {
+    "V": "am_fenrir"
+  },
+  "vocab/technology/20": {
+    "V": "bf_emma"
+  },
+  "vocab/technology/21": {
+    "V": "am_michael"
+  },
+  "vocab/technology/22": {
+    "V": "af_aoede"
+  },
+  "vocab/technology/23": {
+    "V": "am_puck"
+  },
+  "vocab/technology/24": {
+    "V": "af_bella"
+  },
+  "vocab/technology/25": {
+    "V": "bm_george"
+  },
+  "vocab/technology/26": {
+    "V": "af_heart"
+  },
+  "vocab/technology/27": {
+    "V": "bm_lewis"
+  },
+  "vocab/technology/28": {
+    "V": "af_kore"
+  },
+  "vocab/technology/29": {
+    "V": "bm_lewis"
+  },
+  "vocab/technology/30": {
+    "V": "bf_emma"
+  },
+  "vocab/work/1": {
+    "V": "bf_emma"
+  },
+  "vocab/work/2": {
+    "V": "bm_george"
+  },
+  "vocab/work/3": {
+    "V": "bf_isabella"
+  },
+  "vocab/work/4": {
+    "V": "bm_fable"
+  },
+  "vocab/work/5": {
+    "V": "af_sarah"
+  },
+  "vocab/work/6": {
+    "V": "bm_lewis"
+  },
+  "vocab/work/7": {
+    "V": "af_aoede"
+  },
+  "vocab/work/8": {
+    "V": "am_fenrir"
+  },
+  "vocab/work/9": {
+    "V": "af_bella"
+  },
+  "vocab/work/10": {
+    "V": "am_michael"
+  },
+  "vocab/work/11": {
+    "V": "af_heart"
+  },
+  "vocab/work/12": {
+    "V": "am_puck"
+  },
+  "vocab/work/13": {
+    "V": "af_kore"
+  },
+  "vocab/work/14": {
+    "V": "bm_george"
+  },
+  "vocab/work/15": {
+    "V": "bf_emma"
+  },
+  "vocab/work/16": {
+    "V": "bm_fable"
+  },
+  "vocab/work/17": {
+    "V": "af_heart"
+  },
+  "vocab/work/18": {
+    "V": "bm_lewis"
+  },
+  "vocab/work/19": {
+    "V": "af_sarah"
+  },
+  "vocab/work/20": {
+    "V": "am_fenrir"
+  },
+  "vocab/work/21": {
+    "V": "af_aoede"
+  },
+  "vocab/work/22": {
+    "V": "am_michael"
+  },
+  "vocab/work/23": {
+    "V": "af_bella"
+  },
+  "vocab/work/24": {
+    "V": "am_puck"
+  },
+  "vocab/work/25": {
+    "V": "af_heart"
+  },
+  "vocab/work/26": {
+    "V": "bm_george"
+  },
+  "vocab/work/27": {
+    "V": "af_kore"
+  },
+  "vocab/work/28": {
+    "V": "bm_fable"
+  },
+  "vocab/work/29": {
+    "V": "bf_emma"
+  },
+  "vocab/work/30": {
+    "V": "bm_lewis"
+  },
+  "vocab/health/1": {
+    "V": "bm_george"
+  },
+  "vocab/health/2": {
+    "V": "bf_emma"
+  },
+  "vocab/health/3": {
+    "V": "bm_george"
+  },
+  "vocab/health/4": {
+    "V": "bf_emma"
+  },
+  "vocab/health/5": {
+    "V": "bm_lewis"
+  },
+  "vocab/health/6": {
+    "V": "bf_isabella"
+  },
+  "vocab/health/7": {
+    "V": "am_fenrir"
+  },
+  "vocab/health/8": {
+    "V": "af_aoede"
+  },
+  "vocab/health/9": {
+    "V": "am_michael"
+  },
+  "vocab/health/10": {
+    "V": "af_bella"
+  },
+  "vocab/health/11": {
+    "V": "am_puck"
+  },
+  "vocab/health/12": {
+    "V": "af_heart"
+  },
+  "vocab/health/13": {
+    "V": "bm_george"
+  },
+  "vocab/health/14": {
+    "V": "af_kore"
+  },
+  "vocab/health/15": {
+    "V": "bm_fable"
+  },
+  "vocab/health/16": {
+    "V": "bf_emma"
+  },
+  "vocab/health/17": {
+    "V": "bm_george"
+  },
+  "vocab/health/18": {
+    "V": "bf_isabella"
+  },
+  "vocab/health/19": {
+    "V": "am_fenrir"
+  },
+  "vocab/health/20": {
+    "V": "af_sarah"
+  },
+  "vocab/health/21": {
+    "V": "am_michael"
+  },
+  "vocab/health/22": {
+    "V": "af_aoede"
+  },
+  "vocab/health/23": {
+    "V": "am_puck"
+  },
+  "vocab/health/24": {
+    "V": "af_bella"
+  },
+  "vocab/health/25": {
+    "V": "bm_fable"
+  },
+  "vocab/health/26": {
+    "V": "af_heart"
+  },
+  "vocab/health/27": {
+    "V": "bm_fable"
+  },
+  "vocab/health/28": {
+    "V": "af_kore"
+  },
+  "vocab/health/29": {
+    "V": "bm_lewis"
+  },
+  "vocab/health/30": {
+    "V": "bf_emma"
+  },
+  "vocab/travel/1": {
+    "V": "bf_emma"
+  },
+  "vocab/travel/2": {
+    "V": "bm_george"
+  },
+  "vocab/travel/3": {
+    "V": "bf_emma"
+  },
+  "vocab/travel/4": {
+    "V": "bm_fable"
+  },
+  "vocab/travel/5": {
+    "V": "af_sarah"
+  },
+  "vocab/travel/6": {
+    "V": "bm_lewis"
+  },
+  "vocab/travel/7": {
+    "V": "af_aoede"
+  },
+  "vocab/travel/8": {
+    "V": "am_fenrir"
+  },
+  "vocab/travel/9": {
+    "V": "af_bella"
+  },
+  "vocab/travel/10": {
+    "V": "am_michael"
+  },
+  "vocab/travel/11": {
+    "V": "af_heart"
+  },
+  "vocab/travel/12": {
+    "V": "bm_lewis"
+  },
+  "vocab/travel/13": {
+    "V": "af_kore"
+  },
+  "vocab/travel/14": {
+    "V": "bm_george"
+  },
+  "vocab/travel/15": {
+    "V": "bf_emma"
+  },
+  "vocab/travel/16": {
+    "V": "bm_fable"
+  },
+  "vocab/travel/17": {
+    "V": "bf_isabella"
+  },
+  "vocab/travel/18": {
+    "V": "bm_lewis"
+  },
+  "vocab/travel/19": {
+    "V": "af_sarah"
+  },
+  "vocab/travel/20": {
+    "V": "bm_george"
+  },
+  "vocab/travel/21": {
+    "V": "af_aoede"
+  },
+  "vocab/travel/22": {
+    "V": "am_michael"
+  },
+  "vocab/travel/23": {
+    "V": "af_bella"
+  },
+  "vocab/travel/24": {
+    "V": "am_puck"
+  },
+  "vocab/travel/25": {
+    "V": "af_heart"
+  },
+  "vocab/travel/26": {
+    "V": "bm_george"
+  },
+  "vocab/travel/27": {
+    "V": "af_kore"
+  },
+  "vocab/travel/28": {
+    "V": "bm_fable"
+  },
+  "vocab/travel/29": {
+    "V": "bf_emma"
+  },
+  "vocab/travel/30": {
+    "V": "bm_lewis"
+  },
+  "vocab/education/1": {
+    "V": "bm_george"
+  },
+  "vocab/education/2": {
+    "V": "bf_emma"
+  },
+  "vocab/education/3": {
+    "V": "bm_fable"
+  },
+  "vocab/education/4": {
+    "V": "bf_isabella"
+  },
+  "vocab/education/5": {
+    "V": "bm_lewis"
+  },
+  "vocab/education/6": {
+    "V": "af_sarah"
+  },
+  "vocab/education/7": {
+    "V": "am_fenrir"
+  },
+  "vocab/education/8": {
+    "V": "af_aoede"
+  },
+  "vocab/education/9": {
+    "V": "am_michael"
+  },
+  "vocab/education/10": {
+    "V": "af_bella"
+  },
+  "vocab/education/11": {
+    "V": "bm_lewis"
+  },
+  "vocab/education/12": {
+    "V": "af_heart"
+  },
+  "vocab/education/13": {
+    "V": "bm_george"
+  },
+  "vocab/education/14": {
+    "V": "af_kore"
+  },
+  "vocab/education/15": {
+    "V": "bm_fable"
+  },
+  "vocab/education/16": {
+    "V": "af_heart"
+  },
+  "vocab/education/17": {
+    "V": "bm_lewis"
+  },
+  "vocab/education/18": {
+    "V": "bf_isabella"
+  },
+  "vocab/education/19": {
+    "V": "am_fenrir"
+  },
+  "vocab/education/20": {
+    "V": "af_sarah"
+  },
+  "vocab/education/21": {
+    "V": "am_michael"
+  },
+  "vocab/education/22": {
+    "V": "bf_emma"
+  },
+  "vocab/education/23": {
+    "V": "am_puck"
+  },
+  "vocab/education/24": {
+    "V": "af_bella"
+  },
+  "vocab/education/25": {
+    "V": "bm_george"
+  },
+  "vocab/education/26": {
+    "V": "af_heart"
+  },
+  "vocab/education/27": {
+    "V": "bm_fable"
+  },
+  "vocab/education/28": {
+    "V": "af_kore"
+  },
+  "vocab/education/29": {
+    "V": "bm_lewis"
+  },
+  "vocab/education/30": {
+    "V": "bf_emma"
+  },
+  "vocab/media/1": {
+    "V": "bf_emma"
+  },
+  "vocab/media/2": {
+    "V": "bm_george"
+  },
+  "vocab/media/3": {
+    "V": "bf_isabella"
+  },
+  "vocab/media/4": {
+    "V": "bm_fable"
+  },
+  "vocab/media/5": {
+    "V": "af_sarah"
+  },
+  "vocab/media/6": {
+    "V": "bm_lewis"
+  },
+  "vocab/media/7": {
+    "V": "af_heart"
+  },
+  "vocab/media/8": {
+    "V": "am_fenrir"
+  },
+  "vocab/media/9": {
+    "V": "af_bella"
+  },
+  "vocab/media/10": {
+    "V": "am_michael"
+  },
+  "vocab/media/11": {
+    "V": "af_heart"
+  },
+  "vocab/media/12": {
+    "V": "am_puck"
+  },
+  "vocab/media/13": {
+    "V": "af_kore"
+  },
+  "vocab/media/14": {
+    "V": "bm_george"
+  },
+  "vocab/media/15": {
+    "V": "bf_emma"
+  },
+  "vocab/media/16": {
+    "V": "bm_fable"
+  },
+  "vocab/media/17": {
+    "V": "bf_emma"
+  },
+  "vocab/media/18": {
+    "V": "bm_lewis"
+  },
+  "vocab/media/19": {
+    "V": "af_sarah"
+  },
+  "vocab/media/20": {
+    "V": "am_fenrir"
+  },
+  "vocab/media/21": {
+    "V": "af_aoede"
+  },
+  "vocab/media/22": {
+    "V": "am_michael"
+  },
+  "vocab/media/23": {
+    "V": "af_bella"
+  },
+  "vocab/media/24": {
+    "V": "bm_george"
+  },
+  "vocab/media/25": {
+    "V": "af_heart"
+  },
+  "vocab/media/26": {
+    "V": "bm_george"
+  },
+  "vocab/media/27": {
+    "V": "af_bella"
+  },
+  "vocab/media/28": {
+    "V": "bm_fable"
+  },
+  "vocab/media/29": {
+    "V": "bf_emma"
+  },
+  "vocab/media/30": {
+    "V": "bm_lewis"
+  },
+  "vocab/relationships/1": {
+    "V": "bm_george"
+  },
+  "vocab/relationships/2": {
+    "V": "bf_emma"
+  },
+  "vocab/relationships/3": {
+    "V": "bm_fable"
+  },
+  "vocab/relationships/4": {
+    "V": "bf_isabella"
+  },
+  "vocab/relationships/5": {
+    "V": "bm_lewis"
+  },
+  "vocab/relationships/6": {
+    "V": "af_sarah"
+  },
+  "vocab/relationships/7": {
+    "V": "am_fenrir"
+  },
+  "vocab/relationships/8": {
+    "V": "af_aoede"
+  },
+  "vocab/relationships/9": {
+    "V": "am_michael"
+  },
+  "vocab/relationships/10": {
+    "V": "af_bella"
+  },
+  "vocab/relationships/11": {
+    "V": "am_puck"
+  },
+  "vocab/relationships/12": {
+    "V": "af_heart"
+  },
+  "vocab/relationships/13": {
+    "V": "bm_fable"
+  },
+  "vocab/relationships/14": {
+    "V": "af_kore"
+  },
+  "vocab/relationships/15": {
+    "V": "bm_fable"
+  },
+  "vocab/relationships/16": {
+    "V": "bf_emma"
+  },
+  "vocab/relationships/17": {
+    "V": "bm_lewis"
+  },
+  "vocab/relationships/18": {
+    "V": "bf_emma"
+  },
+  "vocab/relationships/19": {
+    "V": "am_fenrir"
+  },
+  "vocab/relationships/20": {
+    "V": "af_sarah"
+  },
+  "vocab/relationships/21": {
+    "V": "am_michael"
+  },
+  "vocab/relationships/22": {
+    "V": "af_aoede"
+  },
+  "vocab/relationships/23": {
+    "V": "bm_fable"
+  },
+  "vocab/relationships/24": {
+    "V": "af_bella"
+  },
+  "vocab/relationships/25": {
+    "V": "bm_george"
+  },
+  "vocab/relationships/26": {
+    "V": "af_heart"
+  },
+  "vocab/relationships/27": {
+    "V": "bm_fable"
+  },
+  "vocab/relationships/28": {
+    "V": "af_kore"
+  },
+  "vocab/relationships/29": {
+    "V": "bm_lewis"
+  },
+  "vocab/relationships/30": {
+    "V": "bf_emma"
+  },
+  "vocab/food/1": {
+    "V": "bf_emma"
+  },
+  "vocab/food/2": {
+    "V": "bm_george"
+  },
+  "vocab/food/3": {
+    "V": "bf_isabella"
+  },
+  "vocab/food/4": {
+    "V": "bm_fable"
+  },
+  "vocab/food/5": {
+    "V": "af_sarah"
+  },
+  "vocab/food/6": {
+    "V": "bm_fable"
+  },
+  "vocab/food/7": {
+    "V": "af_aoede"
+  },
+  "vocab/food/8": {
+    "V": "am_fenrir"
+  },
+  "vocab/food/9": {
+    "V": "af_bella"
+  },
+  "vocab/food/10": {
+    "V": "am_michael"
+  },
+  "vocab/food/11": {
+    "V": "af_heart"
+  },
+  "vocab/food/12": {
+    "V": "am_puck"
+  },
+  "vocab/food/13": {
+    "V": "af_kore"
+  },
+  "vocab/food/14": {
+    "V": "bm_george"
+  },
+  "vocab/food/15": {
+    "V": "bf_emma"
+  },
+  "vocab/food/16": {
+    "V": "bm_fable"
+  },
+  "vocab/food/17": {
+    "V": "bf_emma"
+  },
+  "vocab/food/18": {
+    "V": "am_michael"
+  },
+  "vocab/food/19": {
+    "V": "af_sarah"
+  },
+  "vocab/food/20": {
+    "V": "am_fenrir"
+  },
+  "vocab/food/21": {
+    "V": "af_aoede"
+  },
+  "vocab/food/22": {
+    "V": "bm_fable"
+  },
+  "vocab/food/23": {
+    "V": "af_bella"
+  },
+  "vocab/food/24": {
+    "V": "am_puck"
+  },
+  "vocab/food/25": {
+    "V": "af_heart"
+  },
+  "vocab/food/26": {
+    "V": "bm_george"
+  },
+  "vocab/food/27": {
+    "V": "af_kore"
+  },
+  "vocab/food/28": {
+    "V": "bm_fable"
+  },
+  "vocab/food/29": {
+    "V": "bf_emma"
+  },
+  "vocab/food/30": {
+    "V": "bm_lewis"
+  },
+  "vocab/shopping/1": {
+    "V": "bm_george"
+  },
+  "vocab/shopping/2": {
+    "V": "af_heart"
+  },
+  "vocab/shopping/3": {
+    "V": "bm_fable"
+  },
+  "vocab/shopping/4": {
+    "V": "bf_isabella"
+  },
+  "vocab/shopping/5": {
+    "V": "bm_lewis"
+  },
+  "vocab/shopping/6": {
+    "V": "af_sarah"
+  },
+  "vocab/shopping/7": {
+    "V": "am_fenrir"
+  },
+  "vocab/shopping/8": {
+    "V": "af_aoede"
+  },
+  "vocab/shopping/9": {
+    "V": "am_michael"
+  },
+  "vocab/shopping/10": {
+    "V": "af_bella"
+  },
+  "vocab/shopping/11": {
+    "V": "am_puck"
+  },
+  "vocab/shopping/12": {
+    "V": "af_heart"
+  },
+  "vocab/shopping/13": {
+    "V": "bm_george"
+  },
+  "vocab/shopping/14": {
+    "V": "af_kore"
+  },
+  "vocab/shopping/15": {
+    "V": "bm_lewis"
+  },
+  "vocab/shopping/16": {
+    "V": "bf_emma"
+  },
+  "vocab/shopping/17": {
+    "V": "bm_lewis"
+  },
+  "vocab/shopping/18": {
+    "V": "bf_emma"
+  },
+  "vocab/shopping/19": {
+    "V": "am_fenrir"
+  },
+  "vocab/shopping/20": {
+    "V": "af_sarah"
+  },
+  "vocab/shopping/21": {
+    "V": "am_michael"
+  },
+  "vocab/shopping/22": {
+    "V": "af_aoede"
+  },
+  "vocab/shopping/23": {
+    "V": "am_puck"
+  },
+  "vocab/shopping/24": {
+    "V": "af_bella"
+  },
+  "vocab/shopping/25": {
+    "V": "bm_george"
+  },
+  "vocab/shopping/26": {
+    "V": "af_heart"
+  },
+  "vocab/shopping/27": {
+    "V": "bm_fable"
+  },
+  "vocab/shopping/28": {
+    "V": "af_kore"
+  },
+  "vocab/shopping/29": {
+    "V": "bm_lewis"
+  },
+  "vocab/shopping/30": {
+    "V": "bf_emma"
+  },
+  "vocab/home/1": {
+    "V": "bf_emma"
+  },
+  "vocab/home/2": {
+    "V": "bm_fable"
+  },
+  "vocab/home/3": {
+    "V": "bf_isabella"
+  },
+  "vocab/home/4": {
+    "V": "bm_fable"
+  },
+  "vocab/home/5": {
+    "V": "af_sarah"
+  },
+  "vocab/home/6": {
+    "V": "bm_lewis"
+  },
+  "vocab/home/7": {
+    "V": "af_aoede"
+  },
+  "vocab/home/8": {
+    "V": "am_fenrir"
+  },
+  "vocab/home/9": {
+    "V": "af_bella"
+  },
+  "vocab/home/10": {
+    "V": "am_michael"
+  },
+  "vocab/home/11": {
+    "V": "af_heart"
+  },
+  "vocab/home/12": {
+    "V": "bm_fable"
+  },
+  "vocab/home/13": {
+    "V": "af_kore"
+  },
+  "vocab/home/14": {
+    "V": "bm_george"
+  },
+  "vocab/home/15": {
+    "V": "bf_emma"
+  },
+  "vocab/home/16": {
+    "V": "bm_fable"
+  },
+  "vocab/home/17": {
+    "V": "bf_isabella"
+  },
+  "vocab/home/18": {
+    "V": "bm_lewis"
+  },
+  "vocab/home/19": {
+    "V": "bf_isabella"
+  },
+  "vocab/home/20": {
+    "V": "am_fenrir"
+  },
+  "vocab/home/21": {
+    "V": "af_aoede"
+  },
+  "vocab/home/22": {
+    "V": "am_michael"
+  },
+  "vocab/home/23": {
+    "V": "af_bella"
+  },
+  "vocab/home/24": {
+    "V": "am_puck"
+  },
+  "vocab/home/25": {
+    "V": "af_heart"
+  },
+  "vocab/home/26": {
+    "V": "bm_george"
+  },
+  "vocab/home/27": {
+    "V": "af_kore"
+  },
+  "vocab/home/28": {
+    "V": "bm_fable"
+  },
+  "vocab/home/29": {
+    "V": "bf_emma"
+  },
+  "vocab/home/30": {
+    "V": "bm_lewis"
+  },
+  "vocab/sport/1": {
+    "V": "bm_george"
+  },
+  "vocab/sport/2": {
+    "V": "bf_emma"
+  },
+  "vocab/sport/3": {
+    "V": "bm_fable"
+  },
+  "vocab/sport/4": {
+    "V": "bf_isabella"
+  },
+  "vocab/sport/5": {
+    "V": "bm_lewis"
+  },
+  "vocab/sport/6": {
+    "V": "af_sarah"
+  },
+  "vocab/sport/7": {
+    "V": "am_fenrir"
+  },
+  "vocab/sport/8": {
+    "V": "af_aoede"
+  },
+  "vocab/sport/9": {
+    "V": "am_michael"
+  },
+  "vocab/sport/10": {
+    "V": "af_bella"
+  },
+  "vocab/sport/11": {
+    "V": "am_puck"
+  },
+  "vocab/sport/12": {
+    "V": "af_heart"
+  },
+  "vocab/sport/13": {
+    "V": "bm_george"
+  },
+  "vocab/sport/14": {
+    "V": "af_kore"
+  },
+  "vocab/sport/15": {
+    "V": "bm_fable"
+  },
+  "vocab/sport/16": {
+    "V": "bf_emma"
+  },
+  "vocab/sport/17": {
+    "V": "bm_lewis"
+  },
+  "vocab/sport/18": {
+    "V": "af_heart"
+  },
+  "vocab/sport/19": {
+    "V": "am_fenrir"
+  },
+  "vocab/sport/20": {
+    "V": "af_sarah"
+  },
+  "vocab/sport/21": {
+    "V": "am_michael"
+  },
+  "vocab/sport/22": {
+    "V": "af_aoede"
+  },
+  "vocab/sport/23": {
+    "V": "am_puck"
+  },
+  "vocab/sport/24": {
+    "V": "af_bella"
+  },
+  "vocab/sport/25": {
+    "V": "bm_fable"
+  },
+  "vocab/sport/26": {
+    "V": "af_heart"
+  },
+  "vocab/sport/27": {
+    "V": "bm_george"
+  },
+  "vocab/sport/28": {
+    "V": "af_kore"
+  },
+  "vocab/sport/29": {
+    "V": "bm_george"
+  },
+  "vocab/sport/30": {
+    "V": "bf_emma"
+  },
+  "vocab/crime/1": {
+    "V": "bf_emma"
+  },
+  "vocab/crime/2": {
+    "V": "am_michael"
+  },
+  "vocab/crime/3": {
+    "V": "bf_emma"
+  },
+  "vocab/crime/4": {
+    "V": "bm_fable"
+  },
+  "vocab/crime/5": {
+    "V": "af_sarah"
+  },
+  "vocab/crime/6": {
+    "V": "bm_lewis"
+  },
+  "vocab/crime/7": {
+    "V": "bf_emma"
+  },
+  "vocab/crime/8": {
+    "V": "am_fenrir"
+  },
+  "vocab/crime/9": {
+    "V": "af_bella"
+  },
+  "vocab/crime/10": {
+    "V": "am_michael"
+  },
+  "vocab/crime/11": {
+    "V": "af_heart"
+  },
+  "vocab/crime/12": {
+    "V": "am_puck"
+  },
+  "vocab/crime/13": {
+    "V": "bf_isabella"
+  },
+  "vocab/crime/14": {
+    "V": "bm_george"
+  },
+  "vocab/crime/15": {
+    "V": "bf_emma"
+  },
+  "vocab/crime/16": {
+    "V": "bm_fable"
+  },
+  "vocab/crime/17": {
+    "V": "bf_isabella"
+  },
+  "vocab/crime/18": {
+    "V": "bm_lewis"
+  },
+  "vocab/crime/19": {
+    "V": "af_sarah"
+  },
+  "vocab/crime/20": {
+    "V": "am_fenrir"
+  },
+  "vocab/crime/21": {
+    "V": "af_aoede"
+  },
+  "vocab/crime/22": {
+    "V": "am_michael"
+  },
+  "vocab/crime/23": {
+    "V": "af_bella"
+  },
+  "vocab/crime/24": {
+    "V": "am_puck"
+  },
+  "vocab/crime/25": {
+    "V": "af_heart"
+  },
+  "vocab/crime/26": {
+    "V": "bm_george"
+  },
+  "vocab/crime/27": {
+    "V": "af_kore"
+  },
+  "vocab/crime/28": {
+    "V": "bm_fable"
+  },
+  "vocab/crime/29": {
+    "V": "bf_emma"
+  },
+  "vocab/crime/30": {
+    "V": "bm_lewis"
+  },
+  "vocab/science/1": {
+    "V": "bm_george"
+  },
+  "vocab/science/2": {
+    "V": "bf_emma"
+  },
+  "vocab/science/3": {
+    "V": "bm_fable"
+  },
+  "vocab/science/4": {
+    "V": "bf_isabella"
+  },
+  "vocab/science/5": {
+    "V": "bm_lewis"
+  },
+  "vocab/science/6": {
+    "V": "af_sarah"
+  },
+  "vocab/science/7": {
+    "V": "am_fenrir"
+  },
+  "vocab/science/8": {
+    "V": "af_aoede"
+  },
+  "vocab/science/9": {
+    "V": "am_michael"
+  },
+  "vocab/science/10": {
+    "V": "af_bella"
+  },
+  "vocab/science/11": {
+    "V": "am_puck"
+  },
+  "vocab/science/12": {
+    "V": "af_heart"
+  },
+  "vocab/science/13": {
+    "V": "bm_george"
+  },
+  "vocab/science/14": {
+    "V": "af_kore"
+  },
+  "vocab/science/15": {
+    "V": "bm_fable"
+  },
+  "vocab/science/16": {
+    "V": "bf_emma"
+  },
+  "vocab/science/17": {
+    "V": "bm_lewis"
+  },
+  "vocab/science/18": {
+    "V": "bf_isabella"
+  },
+  "vocab/science/19": {
+    "V": "am_fenrir"
+  },
+  "vocab/science/20": {
+    "V": "af_sarah"
+  },
+  "vocab/science/21": {
+    "V": "am_michael"
+  },
+  "vocab/science/22": {
+    "V": "af_aoede"
+  },
+  "vocab/science/23": {
+    "V": "am_puck"
+  },
+  "vocab/science/24": {
+    "V": "af_bella"
+  },
+  "vocab/science/25": {
+    "V": "bm_george"
+  },
+  "vocab/science/26": {
+    "V": "af_heart"
+  },
+  "vocab/science/27": {
+    "V": "bm_fable"
+  },
+  "vocab/science/28": {
+    "V": "af_kore"
+  },
+  "vocab/science/29": {
+    "V": "bm_lewis"
+  },
+  "vocab/science/30": {
+    "V": "bf_emma"
+  },
+  "vocab/arts/1": {
+    "V": "bf_emma"
+  },
+  "vocab/arts/2": {
+    "V": "bm_george"
+  },
+  "vocab/arts/3": {
+    "V": "bf_isabella"
+  },
+  "vocab/arts/4": {
+    "V": "bm_fable"
+  },
+  "vocab/arts/5": {
+    "V": "af_sarah"
+  },
+  "vocab/arts/6": {
+    "V": "bm_lewis"
+  },
+  "vocab/arts/7": {
+    "V": "af_aoede"
+  },
+  "vocab/arts/8": {
+    "V": "am_fenrir"
+  },
+  "vocab/arts/9": {
+    "V": "af_bella"
+  },
+  "vocab/arts/10": {
+    "V": "am_michael"
+  },
+  "vocab/arts/11": {
+    "V": "af_heart"
+  },
+  "vocab/arts/12": {
+    "V": "am_puck"
+  },
+  "vocab/arts/13": {
+    "V": "af_kore"
+  },
+  "vocab/arts/14": {
+    "V": "bm_george"
+  },
+  "vocab/arts/15": {
+    "V": "bf_emma"
+  },
+  "vocab/arts/16": {
+    "V": "bm_george"
+  },
+  "vocab/arts/17": {
+    "V": "af_heart"
+  },
+  "vocab/arts/18": {
+    "V": "bm_lewis"
+  },
+  "vocab/arts/19": {
+    "V": "af_sarah"
+  },
+  "vocab/arts/20": {
+    "V": "am_fenrir"
+  },
+  "vocab/arts/21": {
+    "V": "af_aoede"
+  },
+  "vocab/arts/22": {
+    "V": "am_michael"
+  },
+  "vocab/arts/23": {
+    "V": "af_bella"
+  },
+  "vocab/arts/24": {
+    "V": "am_puck"
+  },
+  "vocab/arts/25": {
+    "V": "af_heart"
+  },
+  "vocab/arts/26": {
+    "V": "bm_george"
+  },
+  "vocab/arts/27": {
+    "V": "bf_emma"
+  },
+  "vocab/arts/28": {
+    "V": "bm_fable"
+  },
+  "vocab/arts/29": {
+    "V": "bf_isabella"
+  },
+  "vocab/arts/30": {
+    "V": "bm_lewis"
+  },
+  "vocab/city/1": {
+    "V": "bm_george"
+  },
+  "vocab/city/2": {
+    "V": "af_aoede"
+  },
+  "vocab/city/3": {
+    "V": "bm_fable"
+  },
+  "vocab/city/4": {
+    "V": "bf_isabella"
+  },
+  "vocab/city/5": {
+    "V": "bm_lewis"
+  },
+  "vocab/city/6": {
+    "V": "af_sarah"
+  },
+  "vocab/city/7": {
+    "V": "am_fenrir"
+  },
+  "vocab/city/8": {
+    "V": "af_aoede"
+  },
+  "vocab/city/9": {
+    "V": "am_michael"
+  },
+  "vocab/city/10": {
+    "V": "af_bella"
+  },
+  "vocab/city/11": {
+    "V": "am_puck"
+  },
+  "vocab/city/12": {
+    "V": "af_heart"
+  },
+  "vocab/city/13": {
+    "V": "bm_george"
+  },
+  "vocab/city/14": {
+    "V": "af_kore"
+  },
+  "vocab/city/15": {
+    "V": "bm_fable"
+  },
+  "vocab/city/16": {
+    "V": "bf_emma"
+  },
+  "vocab/city/17": {
+    "V": "bm_lewis"
+  },
+  "vocab/city/18": {
+    "V": "bf_isabella"
+  },
+  "vocab/city/19": {
+    "V": "bm_george"
+  },
+  "vocab/city/20": {
+    "V": "af_sarah"
+  },
+  "vocab/city/21": {
+    "V": "am_michael"
+  },
+  "vocab/city/22": {
+    "V": "af_aoede"
+  },
+  "vocab/city/23": {
+    "V": "am_puck"
+  },
+  "vocab/city/24": {
+    "V": "af_bella"
+  },
+  "vocab/city/25": {
+    "V": "bm_george"
+  },
+  "vocab/city/26": {
+    "V": "af_heart"
+  },
+  "vocab/city/27": {
+    "V": "bm_fable"
+  },
+  "vocab/city/28": {
+    "V": "af_kore"
+  },
+  "vocab/city/29": {
+    "V": "bm_lewis"
+  },
+  "vocab/city/30": {
+    "V": "bf_emma"
+  },
+  "vocab/personality/1": {
+    "V": "bf_emma"
+  },
+  "vocab/personality/2": {
+    "V": "bm_lewis"
+  },
+  "vocab/personality/3": {
+    "V": "bf_isabella"
+  },
+  "vocab/personality/4": {
+    "V": "bm_fable"
+  },
+  "vocab/personality/5": {
+    "V": "af_sarah"
+  },
+  "vocab/personality/6": {
+    "V": "bm_lewis"
+  },
+  "vocab/personality/7": {
+    "V": "af_aoede"
+  },
+  "vocab/personality/8": {
+    "V": "am_fenrir"
+  },
+  "vocab/personality/9": {
+    "V": "af_bella"
+  },
+  "vocab/personality/10": {
+    "V": "am_michael"
+  },
+  "vocab/personality/11": {
+    "V": "af_heart"
+  },
+  "vocab/personality/12": {
+    "V": "bm_george"
+  },
+  "vocab/personality/13": {
+    "V": "af_kore"
+  },
+  "vocab/personality/14": {
+    "V": "bm_george"
+  },
+  "vocab/personality/15": {
+    "V": "bf_emma"
+  },
+  "vocab/personality/16": {
+    "V": "bm_fable"
+  },
+  "vocab/personality/17": {
+    "V": "af_heart"
+  },
+  "vocab/personality/18": {
+    "V": "bm_lewis"
+  },
+  "vocab/personality/19": {
+    "V": "af_sarah"
+  },
+  "vocab/personality/20": {
+    "V": "am_fenrir"
+  },
+  "vocab/personality/21": {
+    "V": "af_aoede"
+  },
+  "vocab/personality/22": {
+    "V": "am_michael"
+  },
+  "vocab/personality/23": {
+    "V": "af_bella"
+  },
+  "vocab/personality/24": {
+    "V": "am_puck"
+  },
+  "vocab/personality/25": {
+    "V": "af_heart"
+  },
+  "vocab/personality/26": {
+    "V": "bm_george"
+  },
+  "vocab/personality/27": {
+    "V": "af_kore"
+  },
+  "vocab/personality/28": {
+    "V": "bm_fable"
+  },
+  "vocab/personality/29": {
+    "V": "bf_emma"
+  },
+  "vocab/personality/30": {
+    "V": "bm_lewis"
+  },
+  "vocab/transport/1": {
+    "V": "bm_george"
+  },
+  "vocab/transport/2": {
+    "V": "bf_emma"
+  },
+  "vocab/transport/3": {
+    "V": "bm_fable"
+  },
+  "vocab/transport/4": {
+    "V": "bf_isabella"
+  },
+  "vocab/transport/5": {
+    "V": "bm_lewis"
+  },
+  "vocab/transport/6": {
+    "V": "af_sarah"
+  },
+  "vocab/transport/7": {
+    "V": "am_fenrir"
+  },
+  "vocab/transport/8": {
+    "V": "af_aoede"
+  },
+  "vocab/transport/9": {
+    "V": "am_michael"
+  },
+  "vocab/transport/10": {
+    "V": "af_bella"
+  },
+  "vocab/transport/11": {
+    "V": "am_puck"
+  },
+  "vocab/transport/12": {
+    "V": "af_heart"
+  },
+  "vocab/transport/13": {
+    "V": "bm_george"
+  },
+  "vocab/transport/14": {
+    "V": "af_kore"
+  },
+  "vocab/transport/15": {
+    "V": "bm_fable"
+  },
+  "vocab/transport/16": {
+    "V": "bf_emma"
+  },
+  "vocab/transport/17": {
+    "V": "bm_lewis"
+  },
+  "vocab/transport/18": {
+    "V": "bf_isabella"
+  },
+  "vocab/transport/19": {
+    "V": "am_fenrir"
+  },
+  "vocab/transport/20": {
+    "V": "af_sarah"
+  },
+  "vocab/transport/21": {
+    "V": "am_michael"
+  },
+  "vocab/transport/22": {
+    "V": "af_aoede"
+  },
+  "vocab/transport/23": {
+    "V": "am_puck"
+  },
+  "vocab/transport/24": {
+    "V": "af_bella"
+  },
+  "vocab/transport/25": {
+    "V": "bm_fable"
+  },
+  "vocab/transport/26": {
+    "V": "af_heart"
+  },
+  "vocab/transport/27": {
+    "V": "bm_fable"
+  },
+  "vocab/transport/28": {
+    "V": "af_kore"
+  },
+  "vocab/transport/29": {
+    "V": "bm_lewis"
+  },
+  "vocab/transport/30": {
+    "V": "bf_emma"
+  },
+  "vocab/phrasal/1": {
+    "V": "bf_emma"
+  },
+  "vocab/phrasal/2": {
+    "V": "bm_george"
+  },
+  "vocab/phrasal/3": {
+    "V": "bf_isabella"
+  },
+  "vocab/phrasal/4": {
+    "V": "bm_fable"
+  },
+  "vocab/phrasal/5": {
+    "V": "af_sarah"
+  },
+  "vocab/phrasal/6": {
+    "V": "bm_lewis"
+  },
+  "vocab/phrasal/7": {
+    "V": "af_aoede"
+  },
+  "vocab/phrasal/8": {
+    "V": "am_fenrir"
+  },
+  "vocab/phrasal/9": {
+    "V": "af_bella"
+  },
+  "vocab/phrasal/10": {
+    "V": "am_michael"
+  },
+  "vocab/phrasal/11": {
+    "V": "af_heart"
+  },
+  "vocab/phrasal/12": {
+    "V": "am_puck"
+  },
+  "vocab/phrasal/13": {
+    "V": "af_kore"
+  },
+  "vocab/phrasal/14": {
+    "V": "bm_george"
+  },
+  "vocab/phrasal/15": {
+    "V": "af_heart"
+  },
+  "vocab/phrasal/16": {
+    "V": "bm_fable"
+  },
+  "vocab/phrasal/17": {
+    "V": "bf_isabella"
+  },
+  "vocab/phrasal/18": {
+    "V": "bm_george"
+  },
+  "vocab/phrasal/19": {
+    "V": "af_sarah"
+  },
+  "vocab/phrasal/20": {
+    "V": "am_fenrir"
+  },
+  "vocab/phrasal/21": {
+    "V": "af_aoede"
+  },
+  "vocab/phrasal/22": {
+    "V": "am_michael"
+  },
+  "vocab/phrasal/23": {
+    "V": "af_bella"
+  },
+  "vocab/phrasal/24": {
+    "V": "am_puck"
+  },
+  "vocab/phrasal/25": {
+    "V": "af_heart"
+  },
+  "vocab/phrasal/26": {
+    "V": "bm_george"
+  },
+  "vocab/phrasal/27": {
+    "V": "af_kore"
+  },
+  "vocab/phrasal/28": {
+    "V": "bm_fable"
+  },
+  "vocab/phrasal/29": {
+    "V": "bf_isabella"
+  },
+  "vocab/phrasal/30": {
+    "V": "bm_lewis"
+  },
+  "vocab/collocations/1": {
+    "V": "bm_george"
+  },
+  "vocab/collocations/2": {
+    "V": "bf_emma"
+  },
+  "vocab/collocations/3": {
+    "V": "bm_fable"
+  },
+  "vocab/collocations/4": {
+    "V": "bf_isabella"
+  },
+  "vocab/collocations/5": {
+    "V": "bm_lewis"
+  },
+  "vocab/collocations/6": {
+    "V": "af_sarah"
+  },
+  "vocab/collocations/7": {
+    "V": "am_fenrir"
+  },
+  "vocab/collocations/8": {
+    "V": "af_aoede"
+  },
+  "vocab/collocations/9": {
+    "V": "am_michael"
+  },
+  "vocab/collocations/10": {
+    "V": "af_bella"
+  },
+  "vocab/collocations/11": {
+    "V": "am_puck"
+  },
+  "vocab/collocations/12": {
+    "V": "af_heart"
+  },
+  "vocab/collocations/13": {
+    "V": "bm_george"
+  },
+  "vocab/collocations/14": {
+    "V": "af_kore"
+  },
+  "vocab/collocations/15": {
+    "V": "bm_fable"
+  },
+  "vocab/collocations/16": {
+    "V": "bf_emma"
+  },
+  "vocab/collocations/17": {
+    "V": "bm_lewis"
+  },
+  "vocab/collocations/18": {
+    "V": "bf_isabella"
+  },
+  "vocab/collocations/19": {
+    "V": "am_fenrir"
+  },
+  "vocab/collocations/20": {
+    "V": "af_sarah"
+  },
+  "vocab/collocations/21": {
+    "V": "am_michael"
+  },
+  "vocab/collocations/22": {
+    "V": "af_aoede"
+  },
+  "vocab/collocations/23": {
+    "V": "am_puck"
+  },
+  "vocab/collocations/24": {
+    "V": "af_bella"
+  },
+  "vocab/collocations/25": {
+    "V": "bm_george"
+  },
+  "vocab/collocations/26": {
+    "V": "af_heart"
+  },
+  "vocab/collocations/27": {
+    "V": "bm_fable"
+  },
+  "vocab/collocations/28": {
+    "V": "af_kore"
+  },
+  "vocab/collocations/29": {
+    "V": "bm_lewis"
+  },
+  "vocab/collocations/30": {
+    "V": "bf_emma"
   }
 }

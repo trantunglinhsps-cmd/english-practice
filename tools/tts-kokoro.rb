@@ -25,7 +25,9 @@ FileUtils.mkdir_p(OUT)
 
 # Chỉ lấy các giọng được tác giả chấm từ C trở lên (thêm bm_lewis cho đủ giọng nam Anh). b = Anh, a = Mỹ; f = nữ, m = nam.
 NARRATOR = "bf_emma"
-WORD_VOICE = "bm_lewis"   # từ đơn (Từ vựng): thử 33 từ bằng máy nhận dạng, giọng Anh này đọc sạch nhất (32/33)
+# Từ vựng: mỗi từ một giọng, đổi lần lượt trong chủ đề; thêm bf_emma cho đủ giọng nữ Anh.
+# Sau khi tạo, các từ máy nhận dạng nghe sai được tạo lại bằng giọng khác và ghi vào cast-kokoro.json.
+VOCAB_EXTRA = { "F" => %w[bf_emma] }
 VOICES = { "F" => %w[bf_isabella af_heart af_bella af_sarah af_aoede af_kore],
            "M" => %w[bm_george bm_fable bm_lewis am_michael am_fenrir am_puck] }
 # Hành trình: giọng cố định của người học (nữ/nam); nhân vật không dùng hai giọng này. Nước có giọng Anh/Mỹ hợp hơn thì ghi ở ACCENT.
@@ -38,7 +40,7 @@ SAY = { "phở" => "fuh", "Phở" => "Fuh", "nhà nghỉ" => "nah nee", "¡Muy b
         "Buongiorno" => "Bonjorno", "Derinkuyu" => "Derrinkooyoo", "Aguas Calientes" => "Ahgwas Kally-entess", "Machu Picchu" => "Matchoo Peechoo",
         "Marrakech" => "Marra kesh", "milonga" => "meelonga", "Kyoto" => "Kee-oto", "Mmm" => "Hmm", "room 412" => "room four twelve",
         "room 305" => "room three oh five", "087 555 1234" => "oh eight seven, triple five, one two three four", "full refund" => "full reefund",
-        "50 km/h" => "fifty kilometres an hour", "4-4-7-1" => "four, four, seven, one" }
+        "50 km/h" => "fifty kilometres an hour", "4-4-7-1" => "four, four, seven, one", "Ho Chi Minh" => "Hoe Chee Min" }
 # Từ đứng một mình mà Kokoro nhấn sai trọng âm (danh từ/động từ viết giống nhau)
 # Khoảng 100 từ/câu ngắn đã được chọn riêng giọng và tốc độ sau khi kiểm tra bằng máy nhận dạng (Whisper): đừng xoá file để tạo lại nếu không cần.
 SAY_WORD = { "refund" => "reefund", "graduate" => "gradjooate" }
@@ -55,7 +57,7 @@ EXTRACTS = JSON.parse(plan)["extracts"]
 # Chia giọng: trong một phần ưu tiên người chưa xuất hiện, rồi tới giọng đang ít dùng; giọng Anh dùng nhiều gấp đôi giọng Mỹ
 cast = File.exist?(CAST_FILE) ? JSON.parse(File.read(CAST_FILE, encoding: "utf-8")) : {}
 total = Hash.new(0); in_part = Hash.new { |h, k| h[k] = Hash.new(0) }
-part_of = ->(id) { id[/\A(journey|vocab)(?=\/)/] || id.split("/").first(2).join("/") }
+part_of = ->(id) { id[/\Ajourney(?=\/)/] || id.split("/").first(2).join("/") }   # vocab/<chủ đề>: chia giọng trong từng chủ đề
 cast.each { |id, c| c.each_value { |v| total[v] += 1; in_part[part_of.(id)][v] += 1 } }
 EXTRACTS.each do |e|
   next if e["id"] == "narrator"
@@ -65,11 +67,11 @@ EXTRACTS.each do |e|
     next c[r] = NARRATOR if r == "N"
     next c[r] = ME[r] if ME[r]
     next c[r] = NARRATOR if r == "E"   # giám khảo Speaking
-    next c[r] = WORD_VOICE if r == "V" && e["id"].end_with?("/w")
     # Dictation (vai D): các câu trong bài xen kẽ nữ, nam
     sex = r == "D" ? (e["id"][/\d+\z/].to_i.odd? ? "F" : "M") : (r[0] == "M" ? "M" : "F")
     sex = e["lines"][0]["sex"] || sex
     list = VOICES[sex] - c.values
+    list += VOCAB_EXTRA[sex].to_a if e["id"].start_with?("vocab/")
     if e["id"].start_with?("journey/")
       list -= ME.values
       acc = ACCENT[e["id"].split("/")[1]]
