@@ -336,6 +336,18 @@ textarea.input { resize: vertical; line-height: 1.6; font-family: inherit; }
 
 /* ---------- Khung ứng dụng & thanh bên ---------- */
 body.booting > * { visibility: hidden; }
+/* Chờ kiểm tra đăng nhập / tải bài học: hiện vòng xoay thay cho trang trắng */
+body.booting::before, .content:has(> main.view):not(:has(> main.view:not([hidden])))::before {
+  content: "Đang tải…"; display: flex; align-items: center; justify-content: center; gap: 10px;
+  color: var(--muted); font-weight: 600; font-size: 15px;
+}
+body.booting::before { position: fixed; inset: 0; }
+.content:has(> main.view):not(:has(> main.view:not([hidden])))::before { min-height: 60vh; }
+body.booting::after, .content:has(> main.view):not(:has(> main.view:not([hidden])))::after {
+  content: ""; position: fixed; left: 50%; top: calc(50% - 44px); width: 28px; height: 28px; margin-left: -14px;
+  border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: boot-spin .8s linear infinite;
+}
+@keyframes boot-spin { to { transform: rotate(360deg); } }
 #appShell { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .shell { flex: 1; display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 0; }
 .sidebar { background: var(--surface); border-right: 1px solid var(--border); overflow-y: auto; padding: 18px 12px; }

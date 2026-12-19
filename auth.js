@@ -12,7 +12,7 @@
   const EMBEDDED = /\/fce\//.test(location.pathname);
   const API_BASE = window.FCE_API_BASE = EMBEDDED ? "../api/" : "api/";
   const API = API_BASE + "auth.php";
-  const VER = "20261216a"; // tăng số này mỗi lần sửa để trình duyệt tải bản mới
+  const VER = "20261219b"; // tăng số này mỗi lần sửa để trình duyệt tải bản mới
   const NAME_RE = /^[A-Za-z0-9._-]{3,30}$/;
   const MODULES = ["levels.js", "steps.js", "data.js", "de/de4.js", "de/de5.js", "de/de6.js", "de/de7.js", "de/de8.js", "de/de9.js", "de/de10.js", "de/de11.js", "de/de12.js", "de/de13.js", "de/de14.js", "de/de15.js", "de/de16.js", "de/de17.js", "de/de18.js", "de/de19.js", "de/de20.js", "de/thi1.js", "de/thi2.js", "de/thi3.js", "de/thi4.js", "de/thi5.js", "de/thi6.js", "de/thi7.js", "de/thi8.js", "de/thi9.js", "de/thi10.js", "de/skills-t1.js", "de/skills-t2.js", "de/skills-t3.js", "de/skills-t4.js", "de/skills-t5.js", "de/skills-t6.js", "de/skills-t7.js", "de/skills-t8.js", "de/skills-t9.js", "de/skills-t10.js", "de/skills-t11.js", "de/skills-t12.js", "de/skills-t13.js", "de/skills-t14.js", "de/skills-t15.js", "de/skills-t16.js", "de/skills-t17.js", "de/skills-t18.js", "de/skills-t19.js", "de/skills-t20.js", "de/skills-x1.js", "de/skills-x2.js", "de/skills-x3.js", "de/skills-x4.js", "de/skills-x5.js", "de/skills-x6.js", "de/skills-x7.js", "de/skills-x8.js", "de/skills-x9.js", "de/skills-x10.js", "vocab-data.js", "vocab-data-2.js", "dictation-data.js", "dictation-data-2.js","dictation-data-3.js", "vocab-defs.js","vocab-data-3.js", "write-data.js","write-data-2.js", "vi-data.js", "grammar-data.js", "grammar-data-2.js", "grammar.js", "vocab.js", "dictation.js", "write.js", "grader.js", "audio/manifest.js", "skills.js", "editor.js", "buddy.js", "journey-data.js", "journey-data-2.js", "journey-data-3.js", "journey-scene.js", "journey.js", "app.js"];
   const $ = s => document.querySelector(s);
@@ -271,12 +271,23 @@
   }
 
   /* ---------- Vào ứng dụng ---------- */
+  // Tải song song mọi file, nhưng chạy đúng thứ tự trong danh sách (async = false).
+  // Trước đây tải lần lượt từng file: 87 file × một lượt mạng ≈ hàng chục giây trên GitHub Pages.
   function loadScripts(list) {
-    return list.reduce((p, src) => p.then(() => new Promise((res, rej) => {
+    return Promise.all(list.map(src => new Promise((res, rej) => {
       const s = document.createElement("script");
-      s.src = src + "?v=" + VER; s.onload = res; s.onerror = () => rej(new Error(src));
+      s.src = src + "?v=" + VER; s.async = false;
+      s.onload = res; s.onerror = () => rej(new Error(src));
       document.body.appendChild(s);
-    })), Promise.resolve());
+    })));
+  }
+  // Tải trước (chưa chạy) trong lúc chờ kiểm tra đăng nhập và tải tiến độ, để lúc vào học file đã có sẵn
+  function preload(list) {
+    list.forEach(src => {
+      const l = document.createElement("link");
+      l.rel = "preload"; l.as = "script"; l.href = src + "?v=" + VER;
+      document.head.appendChild(l);
+    });
   }
   let started = false;
   function start(user) {
@@ -396,7 +407,7 @@
       try {
         await loadScripts(["cloud.js"]);
         const u = await window.FCECloud.currentUser();
-        if (u) return start(u);
+        if (u) { preload(["sync.js"].concat(MODULES)); return start(u); }
       } catch (err) {
         setTab("login"); showLogin(); showError(err.message === "account_disabled" ? "account_disabled" : "cloud_load"); return;
       }
