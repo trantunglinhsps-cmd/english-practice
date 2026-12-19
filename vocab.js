@@ -156,6 +156,7 @@
     </div>`;
     const inp = root.querySelector("#spellInput"); if (inp && !st.spell.checked) inp.focus();
     const gi = root.querySelector("#guessInput"); if (gi && !st.guess.checked) gi.focus();
+    mountShark();
   }
 
   function renderTopics() {
@@ -354,14 +355,40 @@
   const GAMES = [
     ["match", "🧩", "Nối từ", "Nối 6 từ tiếng Anh với nghĩa tiếng Việt nhanh nhất có thể."],
     ["scramble", "🔤", "Xếp chữ", "Sắp xếp các chữ cái bị xáo trộn thành từ đúng, có gợi ý nghĩa."],
-    ["speed", "⚡", "Thử thách 60 giây", "Chọn nghĩa đúng cho càng nhiều từ càng tốt trong 60 giây."]
+    ["speed", "⚡", "Thử thách 60 giây", "Chọn nghĩa đúng cho càng nhiều từ càng tốt trong 60 giây."],
+    ["shark", "🦈", "Bắn cá mập", "Gõ thật nhanh từ trên lưng cá mập để bắn trước khi chúng bơi tới vạch an toàn."]
   ];
   let gameTimer = null;
-  function stopGame() { clearInterval(gameTimer); gameTimer = null; }
+  const Shark = () => window.FCEShark;
+  function stopGame() { clearInterval(gameTimer); gameTimer = null; if (Shark()) Shark().stop(); }
   const lettersOf = s => s.toLowerCase().replace(/[^a-z]/g, "");
+  // Bắn cá mập tự vẽ và chạy trong khung riêng; render() chỉ tạo chỗ trống #sharkBox rồi gắn khung vào
+  function mountShark() {
+    const g = st.game, box = root.querySelector("#sharkBox");
+    if (!g || g.kind !== "shark" || g.res || !box || !Shark()) return;
+    if (g.started) { Shark().mount(box); return; }
+    g.started = true;
+    const t = topic();
+    Shark().start(box, t.words, {
+      sound: store.get("sharkSound", true),
+      onSound: on => store.set("sharkSound", on),
+      speak,
+      isActive: () => view() === "vocab" && st.game === g,
+      onWord: (w, ok) => { mark(t, w, ok); if (ok) XP(1, "V|" + t.id + "|" + w.w + "|shark"); },
+      onEnd: res => {
+        if (st.game !== g) return;
+        const best = store.get("sharkBest", 0);
+        if (res.score > best) store.set("sharkBest", res.score);
+        res.best = Math.max(best, res.score);
+        if (res.win) { XP(5, "VS|" + t.id); if (!res.missed.length && res.total >= 5) BADGE("perfect"); }
+        g.res = res; Shark().stop(); render();
+      }
+    });
+  }
   function newGame(t, kind) {
     stopGame();
-    if (kind === "match") {
+    if (kind === "shark") st.game = { kind };
+    else if (kind === "match") {
       const ws = shuffle(t.words).slice(0, 6);
       st.game = { kind, left: shuffle(ws), right: shuffle(ws), sel: null, done: [], wrong: null, mistakes: 0, start: Date.now(), end: null };
     } else if (kind === "scramble") {
@@ -389,8 +416,18 @@
   }
   function gamesHTML(t) {
     const g = st.game;
-    if (!g) return `<div class="game-grid">${GAMES.map(([k, ic, n, d]) => `<button class="game-card" data-v="gameStart" data-game="${k}"><span class="ic">${ic}</span><strong>${n}</strong><span class="muted">${d}</span>${k === "speed" && store.get("speedBest", 0) ? `<span class="best">Kỷ lục: ${store.get("speedBest", 0)} từ</span>` : ""}</button>`).join("")}</div>`;
+    if (!g) return `<div class="game-grid">${GAMES.map(([k, ic, n, d]) => `<button class="game-card" data-v="gameStart" data-game="${k}"><span class="ic">${ic}</span><strong>${n}</strong><span class="muted">${d}</span>${k === "speed" && store.get("speedBest", 0) ? `<span class="best">Kỷ lục: ${store.get("speedBest", 0)} từ</span>` : ""}${k === "shark" && store.get("sharkBest", 0) ? `<span class="best">Kỷ lục: ${store.get("sharkBest", 0)} điểm</span>` : ""}</button>`).join("")}</div>`;
     const head = `<div class="game-head"><button class="link" data-v="gameMenu">← Chọn trò chơi khác</button><strong>${GAMES.find(x => x[0] === g.kind).slice(1, 3).join(" ")}</strong></div>`;
+    if (g.kind === "shark") {
+      if (!g.res) return `<div class="panel sg-panel">${head}<div id="sharkBox"></div></div>`;
+      const r = g.res;
+      const row = w => `<li><button class="link" data-v="say" data-text="${esc(w.w)}" aria-label="Nghe">🔊</button> <strong>${esc(w.w)}</strong> <span class="muted">${esc(w.vi)}</span></li>`;
+      return `<div class="panel result-big">${head}
+        <div class="v">${r.win ? "🏆" : "🦈"} ${r.score} điểm</div>
+        <p>${r.win ? "Bạn đã bắn hết đàn cá mập!" : "Cá mập đã vượt vạch an toàn."} Bắn trúng <strong>${r.caught.length}/${r.total}</strong> từ • ${r.wpm} từ/phút • gõ chính xác ${r.acc}%.<br>Kỷ lục của bạn: <strong>${r.best}</strong> điểm.</p>
+        ${r.missed.length ? `<div class="sg-missed"><p><strong>Các từ cần ôn lại:</strong></p><ul>${r.missed.map(row).join("")}</ul></div>` : ""}
+        <button class="btn btn-primary" data-v="gameStart" data-game="shark">Chơi lại</button></div>`;
+    }
     if (g.kind === "match") {
       if (g.end) {
         const sec = Math.round((g.end - g.start) / 1000);
