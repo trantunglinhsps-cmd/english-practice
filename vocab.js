@@ -370,21 +370,30 @@
     g.started = true;
     const t = topic();
     Shark().start(box, t.words, {
-      sound: store.get("sharkSound", true),
-      onSound: on => store.set("sharkSound", on),
+      sfx: store.get("sharkSfx", true), onSfx: on => store.set("sharkSfx", on),
+      voice: store.get("sharkSound", true), onVoice: on => store.set("sharkSound", on),
+      speed: store.get("sharkSpeed", "mid"), onSpeed: sp => store.set("sharkSpeed", sp),
       speak,
       isActive: () => view() === "vocab" && st.game === g,
       onWord: (w, ok) => { mark(t, w, ok); if (ok) XP(1, "V|" + t.id + "|" + w.w + "|shark"); },
       onEnd: res => {
         if (st.game !== g) return;
-        const best = store.get("sharkBest", 0);
-        if (res.score > best) store.set("sharkBest", res.score);
+        // kỷ lục riêng cho từng tốc độ: { slow, mid, fast }
+        const bests = sharkBests(), best = bests[res.speed] || 0;
+        if (res.score > best) { bests[res.speed] = res.score; store.set("sharkBests", bests); }
         res.best = Math.max(best, res.score);
         if (res.win) { XP(5, "VS|" + t.id); if (!res.missed.length && res.total >= 5) BADGE("perfect"); }
         g.res = res; Shark().stop(); render();
       }
     });
   }
+  function sharkBests() {
+    const b = store.get("sharkBests", null);
+    if (b && typeof b === "object") return b;
+    const old = store.get("sharkBest", 0);           // bản đầu chỉ có một kỷ lục (tốc độ Vừa)
+    return old ? { mid: old } : {};
+  }
+  const sharkTop = () => Math.max(0, ...Object.values(sharkBests()).map(Number).filter(n => n > 0));
   function newGame(t, kind) {
     stopGame();
     if (kind === "shark") st.game = { kind };
@@ -416,7 +425,7 @@
   }
   function gamesHTML(t) {
     const g = st.game;
-    if (!g) return `<div class="game-grid">${GAMES.map(([k, ic, n, d]) => `<button class="game-card" data-v="gameStart" data-game="${k}"><span class="ic">${ic}</span><strong>${n}</strong><span class="muted">${d}</span>${k === "speed" && store.get("speedBest", 0) ? `<span class="best">Kỷ lục: ${store.get("speedBest", 0)} từ</span>` : ""}${k === "shark" && store.get("sharkBest", 0) ? `<span class="best">Kỷ lục: ${store.get("sharkBest", 0)} điểm</span>` : ""}</button>`).join("")}</div>`;
+    if (!g) return `<div class="game-grid">${GAMES.map(([k, ic, n, d]) => `<button class="game-card" data-v="gameStart" data-game="${k}"><span class="ic">${ic}</span><strong>${n}</strong><span class="muted">${d}</span>${k === "speed" && store.get("speedBest", 0) ? `<span class="best">Kỷ lục: ${store.get("speedBest", 0)} từ</span>` : ""}${k === "shark" && sharkTop() ? `<span class="best">Kỷ lục: ${sharkTop()} điểm</span>` : ""}</button>`).join("")}</div>`;
     const head = `<div class="game-head"><button class="link" data-v="gameMenu">← Chọn trò chơi khác</button><strong>${GAMES.find(x => x[0] === g.kind).slice(1, 3).join(" ")}</strong></div>`;
     if (g.kind === "shark") {
       if (!g.res) return `<div class="panel sg-panel">${head}<div id="sharkBox"></div></div>`;
@@ -424,7 +433,7 @@
       const row = w => `<li><button class="link" data-v="say" data-text="${esc(w.w)}" aria-label="Nghe">🔊</button> <strong>${esc(w.w)}</strong> <span class="muted">${esc(w.vi)}</span></li>`;
       return `<div class="panel result-big">${head}
         <div class="v">${r.win ? "🏆" : "🦈"} ${r.score} điểm</div>
-        <p>${r.win ? "Bạn đã bắn hết đàn cá mập!" : "Cá mập đã vượt vạch an toàn."} Bắn trúng <strong>${r.caught.length}/${r.total}</strong> từ • ${r.wpm} từ/phút • gõ chính xác ${r.acc}%.<br>Kỷ lục của bạn: <strong>${r.best}</strong> điểm.</p>
+        <p>${r.win ? "Bạn đã bắn hết đàn cá mập!" : "Cá mập đã vượt vạch an toàn."} Bắn trúng <strong>${r.caught.length}/${r.total}</strong> từ • ${r.wpm} từ/phút • gõ chính xác ${r.acc}%.<br>Kỷ lục ở tốc độ ${esc(r.speedLabel)}: <strong>${r.best}</strong> điểm.</p>
         ${r.missed.length ? `<div class="sg-missed"><p><strong>Các từ cần ôn lại:</strong></p><ul>${r.missed.map(row).join("")}</ul></div>` : ""}
         <button class="btn btn-primary" data-v="gameStart" data-game="shark">Chơi lại</button></div>`;
     }

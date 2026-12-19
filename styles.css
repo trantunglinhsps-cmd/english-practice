@@ -1151,23 +1151,24 @@ body.booting::after, .content:has(> main.view):not(:has(> main.view:not([hidden]
   background: radial-gradient(ellipse at 20% 100%, #c2a36b 0 40%, transparent 41%), radial-gradient(ellipse at 75% 100%, #b8975f 0 45%, transparent 46%); opacity: .55; }
 .sg-sea.hurt { animation: sg-hurt .45s; }
 @keyframes sg-hurt { 0%, 100% { box-shadow: inset 0 0 0 0 rgba(239,68,68,0); } 30% { box-shadow: inset 0 0 0 6px rgba(239,68,68,.85); } }
-.sg-line { position: absolute; top: 0; bottom: 0; left: 64px; width: 0; border-left: 2px dashed rgba(253,224,71,.65); pointer-events: none; }
+.sg-line { position: absolute; top: 0; bottom: 0; left: 100px; width: 0; border-left: 2px dashed rgba(253,224,71,.65); pointer-events: none; }
 .sg-line span { position: absolute; left: 6px; bottom: 56px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 700; letter-spacing: 2px; color: rgba(253,224,71,.8); }
-.sg-boat { position: absolute; left: 4px; top: calc(50% - 20px); line-height: 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
 .sg-shark { position: absolute; left: 0; top: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 2px; will-change: transform; pointer-events: none; }
 .sg-fish { font-size: 38px; line-height: 1; min-height: 41px; display: grid; place-items: center; filter: drop-shadow(0 4px 4px rgba(0,0,0,.3)); }
 .sg-word { font: 700 17px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 3px; color: #fff; white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,.6); padding: 4px 6px; border-radius: 8px; }
 .sg-word b, .sg-word i { font-weight: 700; font-style: normal; }
 .sg-word .on { color: #fde047; }
 .sg-shark.aim .sg-word { background: rgba(15,34,54,.75); box-shadow: 0 0 0 2px #fde047; }
-.sg-shark.boom { transition: opacity .45s, scale .45s; opacity: 0; scale: 1.4; }
+.sg-shark.boom { transition: opacity .45s; opacity: 0; }
+.sg-shark.boom .sg-fish { transition: scale .45s; scale: 1.6; }
 .sg-shark.escaped { transition: opacity .6s; opacity: 0; }
 .sg-shark.escaped .sg-word { color: #fca5a5; }
 .shake { animation: sg-shake .3s; }
-.sg-boat.shake { animation: sg-shake-boat .3s; }
+.sg-ship.shake { animation: sg-shake-boat .3s; }
 @keyframes sg-shake { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
 @keyframes sg-shake-boat { 25% { translate: 0 -5px; } 75% { translate: 0 5px; } }
-.sg-shot { position: absolute; left: 0; top: 0; width: 18px; height: 6px; border-radius: 6px; background: #fde047; box-shadow: 0 0 10px #fde047; transition: transform .16s linear; pointer-events: none; }
+.sg-shot { position: absolute; left: 0; top: 0; z-index: 3; width: 12px; height: 4px; border-radius: 4px; background: #fde047; box-shadow: 0 0 8px #fde047; transition: transform .11s linear; pointer-events: none; }
+.sg-shot.big { width: 22px; height: 8px; border-radius: 8px; background: #fb923c; box-shadow: 0 0 14px #fb923c, 0 0 4px #fff inset; transition-duration: .15s; }
 .sg-mean { position: absolute; left: 0; top: 0; z-index: 1; opacity: .95; max-width: 230px; padding: 8px 12px; border-radius: 12px; background: #22c55e; color: #fff; font-size: 14px; line-height: 1.35; box-shadow: 0 6px 16px -6px rgba(0,0,0,.5); pointer-events: none; transition: opacity .4s; }
 .sg-mean strong { display: block; font-size: 12px; opacity: .85; }
 .sg-mean.out { opacity: 0; }
@@ -1186,3 +1187,25 @@ body.booting::after, .content:has(> main.view):not(:has(> main.view:not([hidden]
   .sg-word { font-size: 15px; letter-spacing: 2px; }
   .sg-hud { gap: 10px; font-size: 13px; }
 }
+/* Tàu vũ trụ chở nhân vật của tài khoản */
+.sg-ship { position: absolute; left: 2px; top: calc(50% - 48px); width: 96px; z-index: 3; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); animation: sg-bob 2.6s ease-in-out infinite; }
+.sg-dome { position: relative; width: 54px; height: 48px; margin: 0 0 -12px 18px; border-radius: 27px 27px 8px 8px; overflow: hidden; border: 2px solid rgba(255,255,255,.75);
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.6), rgba(186,230,253,.28) 55%, rgba(125,211,252,.18)); }
+.sg-pilot { position: absolute; width: 62px; height: 62px; left: -6px; bottom: -16px; }
+.sg-pilot-txt { position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; }
+.sg-saucer { position: relative; display: block; width: 96px; height: 30px; }
+.sg-ship.recoil .sg-saucer { animation: sg-recoil .12s; }
+@keyframes sg-bob { 50% { translate: 0 -6px; } }
+@keyframes sg-recoil { 50% { translate: -3px 0; } }
+.sg-spark { position: absolute; left: 0; top: 0; z-index: 3; width: 22px; height: 22px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 20%, #fde047 35%, rgba(251,146,60,.6) 55%, transparent 70%); animation: sg-spark .32s ease-out forwards; }
+@keyframes sg-spark { from { scale: .4; opacity: 1; } to { scale: 1.8; opacity: 0; } }
+.sg-shark.hit .sg-fish { animation: sg-hit .18s; }
+@keyframes sg-hit { 40% { translate: 5px 0; filter: brightness(1.8); } }
+.sg-speed { font-size: 13px; background: rgba(255,255,255,.1); border-radius: 999px; padding: 3px 10px; }
+.sg-btn.off { opacity: .4; }
+.sg-speeds { display: flex; justify-content: center; gap: 6px; margin: 0 0 14px; flex-wrap: wrap; }
+.sg-spd { border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.sg-spd:hover { border-color: var(--primary); }
+.sg-spd.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+@media (max-width: 720px) { .sg-speed { display: none; } }
